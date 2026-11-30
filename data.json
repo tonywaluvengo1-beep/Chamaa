@@ -41,6 +41,486 @@
    "k": "ah0pii"
   }
  ],
- "savings": [],
- "loans": []
+ "savings": [
+  {
+   "member": "BRENDA KARANI",
+   "amount": 100,
+   "date": "2026-09-28"
+  },
+  {
+   "member": "BRENDA KARANI",
+   "amount": 100,
+   "date": "2026-10-14"
+  },
+  {
+   "member": "BRENDA KARANI",
+   "amount": 100,
+   "date": "2026-10-28"
+  },
+  {
+   "member": "BRENDA KARANI",
+   "amount": 100,
+   "date": "2026-11-28"
+  },
+  {
+   "member": "BRENDA KARANI",
+   "amount": 100,
+   "date": "2026-11-14"
+  },
+  {
+   "member": "TONY BUNYOLIA",
+   "amount": 100,
+   "date": "2026-09-28"
+  },
+  {
+   "member": "TONY BUNYOLIA",
+   "amount": 100,
+   "date": "2026-10-14"
+  },
+  {
+   "member": "TONY BUNYOLIA",
+   "amount": 100,
+   "date": "2026-10-28"
+  },
+  {
+   "member": "JOB WAFULA",
+   "amount": 100,
+   "date": "2026-10-28"
+  },
+  {
+   "member": "JOB WAFULA",
+   "amount": 100,
+   "date": "2026-10-14"
+  },
+  {
+   "member": "JOB WAFULA",
+   "amount": 100,
+   "date": "2026-10-14"
+  },
+  {
+   "member": "JOB WAFULA",
+   "amount": 100,
+   "date": "2026-09-28"
+  },
+  {
+   "member": "JOB WAFULA",
+   "amount": 100,
+   "date": "2026-11-14"
+  },
+  {
+   "member": "JOB WAFULA",
+   "amount": 100,
+   "date": "2026-11-28"
+  },
+  {
+   "member": "CONSOLATA WAFULA",
+   "amount": 100,
+   "date": "2026-11-28"
+  },
+  {
+   "member": "CONSOLATA WAFULA",
+   "amount": 100,
+   "date": "2026-11-14"
+  },
+  {
+   "member": "CONSOLATA WAFULA",
+   "amount": 100,
+   "date": "2026-10-14"
+  },
+  {
+   "member": "CONSOLATA WAFULA",
+   "amount": 100,
+   "date": "2026-10-28"
+  },
+  {
+   "member": "CONSOLATA WAFULA",
+   "amount": 100,
+   "date": "2026-09-28"
+  },
+  {
+   "member": "CONSOLATA WAFULA",
+   "amount": 100,
+   "date": "2026-12-14"
+  },
+  {
+   "member": "CONSOLATA WAFULA",
+   "amount": 100,
+   "date": "2026-12-14"
+  },
+  {
+   "member": "STACY SASI",
+   "amount": 100,
+   "date": "2026-11-28"
+  },
+  {
+   "member": "STACY SASI",
+   "amount": 100,
+   "date": "2026-11-14"
+  },
+  {
+   "member": "STACY SASI",
+   "amount": 100,
+   "date": "2026-10-28"
+  },
+  {
+   "member": "STACY SASI",
+   "amount": 100,
+   "date": "2026-10-14"
+  },
+  {
+   "member": "STACY SASI",
+   "amount": 100,
+   "date": "2026-09-28"
+  },
+  {
+   "member": "MERCY WAFULA",
+   "amount": 100,
+   "date": "2026-09-28"
+  },
+  {
+   "member": "MERCY WAFULA",
+   "amount": 100,
+   "date": "2026-10-14"
+  },
+  {
+   "member": "MERCY WAFULA",
+   "amount": 100,
+   "date": "2026-10-28"
+  },
+  {
+   "member": "MERCY WAFULA",
+   "amount": 100,
+   "date": "2026-11-14"
+  },
+  {
+   "member": "MERCY WAFULA",
+   "amount": 100,
+   "date": "2026-11-14"
+  },
+  {
+   "member": "GLORIA SANIA",
+   "amount": 100,
+   "date": "2026-11-14"
+  },
+  {
+   "member": "GLORIA SANIA",
+   "amount": 100,
+   "date": "2026-12-14"
+  },
+  {
+   "member": "GLORIA SANIA",
+   "amount": 100,
+   "date": "2026-11-28"
+  },
+  {
+   "member": "GLORIA SANIA",
+   "amount": 100,
+   "date": "2026-10-14"
+  },
+  {
+   "member": "GLORIA SANIA",
+   "amount": 100,
+   "date": "2026-09-14"
+  },
+  {
+   "member": "GLORIA SANIA",
+   "amount": 100,
+   "date": "2026-10-28"
+  },
+  {
+   "member": "BENARD MULUNDA",
+   "amount": 100,
+   "date": "2026-10-28"
+  },
+  {
+   "member": "BENARD MULUNDA",
+   "amount": 100,
+   "date": "2026-10-14"
+  },
+  {
+   "member": "BENARD MULUNDA",
+   "amount": 100,
+   "date": "2026-11-28"
+  },
+  {
+   "member": "BENARD MULUNDA",
+   "amount": 100,
+   "date": "2026-11-14"
+  },
+  {
+   "member": "BENARD MULUNDA",
+   "amount": 100,
+   "date": "2026-09-28"
+  },
+  {
+   "member": "DICKSON JUMA",
+   "amount": 100,
+   "date": "2026-09-28"
+  },
+  {
+   "member": "DICKSON JUMA",
+   "amount": 100,
+   "date": "2026-10-14"
+  },
+  {
+   "member": "DICKSON JUMA",
+   "amount": 100,
+   "date": "2026-10-28"
+  },
+  {
+   "member": "DICKSON JUMA",
+   "amount": 100,
+   "date": "2026-11-14"
+  },
+  {
+   "member": "DICKSON JUMA",
+   "amount": 100,
+   "date": "2026-11-28"
+  },
+  {
+   "member": "JOB WALELA",
+   "amount": 100,
+   "date": "2026-11-28"
+  },
+  {
+   "member": "JOB WALELA",
+   "amount": 100,
+   "date": "2026-11-14"
+  },
+  {
+   "member": "JOB WALELA",
+   "amount": 100,
+   "date": "2026-10-28"
+  },
+  {
+   "member": "JOB WALELA",
+   "amount": 100,
+   "date": "2026-10-14"
+  },
+  {
+   "member": "JOB WALELA",
+   "amount": 100,
+   "date": "2026-09-28"
+  },
+  {
+   "member": "CONSOLATA WAFULA",
+   "amount": 150,
+   "date": "2026-09-28"
+  },
+  {
+   "member": "BRENDA KARANI",
+   "amount": 150,
+   "date": "2026-09-28"
+  },
+  {
+   "member": "TONY BUNYOLIA",
+   "amount": 150,
+   "date": "2026-09-28"
+  },
+  {
+   "member": "JOB WAFULA",
+   "amount": 150,
+   "date": "2026-09-28"
+  },
+  {
+   "member": "STACY SASI",
+   "amount": 150,
+   "date": "2026-09-28"
+  },
+  {
+   "member": "MERCY WAFULA",
+   "amount": 150,
+   "date": "2026-09-28"
+  },
+  {
+   "member": "GLORIA SANIA",
+   "amount": 150,
+   "date": "2026-09-28"
+  },
+  {
+   "member": "BENARD MULUNDA",
+   "amount": 150,
+   "date": "2026-09-28"
+  },
+  {
+   "member": "DICKSON JUMA",
+   "amount": 150,
+   "date": "2026-09-28"
+  },
+  {
+   "member": "JOB WALELA",
+   "amount": 150,
+   "date": "2026-09-28"
+  }
+ ],
+ "loans": [
+  {
+   "type": "member",
+   "borrower": "BRENDA KARANI",
+   "referredBy": "",
+   "amount": 500,
+   "interest": 50,
+   "commission": 0,
+   "requestedOn": "2026-11-30",
+   "dueOn": "2026-11-21",
+   "paidOn": "2026-11-30",
+   "status": "repaid"
+  },
+  {
+   "type": "member",
+   "borrower": "TONY BUNYOLIA",
+   "referredBy": "",
+   "amount": 670,
+   "interest": 67,
+   "commission": 0,
+   "requestedOn": "2026-11-30",
+   "dueOn": "2026-11-11",
+   "paidOn": "2026-11-30",
+   "status": "repaid"
+  },
+  {
+   "type": "member",
+   "borrower": "TONY BUNYOLIA",
+   "referredBy": "",
+   "amount": 1000,
+   "interest": 100,
+   "commission": 0,
+   "requestedOn": "2026-11-30",
+   "dueOn": "2026-11-25",
+   "paidOn": "",
+   "status": "approved"
+  },
+  {
+   "type": "member",
+   "borrower": "TONY BUNYOLIA",
+   "referredBy": "",
+   "amount": 450,
+   "interest": 45,
+   "commission": 0,
+   "requestedOn": "2026-11-30",
+   "dueOn": "2026-11-17",
+   "paidOn": "",
+   "status": "approved"
+  },
+  {
+   "type": "member",
+   "borrower": "TONY BUNYOLIA",
+   "referredBy": "",
+   "amount": 500,
+   "interest": 50,
+   "commission": 0,
+   "requestedOn": "2026-11-30",
+   "dueOn": "2026-10-16",
+   "paidOn": "",
+   "status": "rejected"
+  },
+  {
+   "type": "member",
+   "borrower": "BENARD MULUNDA",
+   "referredBy": "",
+   "amount": 500,
+   "interest": 50,
+   "commission": 0,
+   "requestedOn": "2026-11-30",
+   "dueOn": "2026-10-16",
+   "paidOn": "2026-11-30",
+   "status": "repaid"
+  },
+  {
+   "type": "member",
+   "borrower": "BRENDA KARANI",
+   "referredBy": "",
+   "amount": 500,
+   "interest": 50,
+   "commission": 0,
+   "requestedOn": "2026-11-30",
+   "dueOn": "2026-10-16",
+   "paidOn": "2026-11-30",
+   "status": "repaid"
+  },
+  {
+   "type": "member",
+   "borrower": "JOB WALELA",
+   "referredBy": "",
+   "amount": 500,
+   "interest": 50,
+   "commission": 0,
+   "requestedOn": "2026-11-30",
+   "dueOn": "2026-11-18",
+   "paidOn": "2026-11-30",
+   "status": "repaid"
+  },
+  {
+   "type": "nonmember",
+   "borrower": "Davis Ngare",
+   "referredBy": "TONY BUNYOLIA",
+   "amount": 2000,
+   "interest": 400,
+   "commission": 40,
+   "requestedOn": "2026-11-30",
+   "dueOn": "2026-10-16",
+   "paidOn": "",
+   "status": "approved"
+  },
+  {
+   "type": "nonmember",
+   "borrower": "Victor Kipkurui",
+   "referredBy": "TONY BUNYOLIA",
+   "amount": 580,
+   "interest": 116,
+   "commission": 12,
+   "requestedOn": "2026-11-30",
+   "dueOn": "2026-10-16",
+   "paidOn": "2026-11-30",
+   "status": "repaid"
+  },
+  {
+   "type": "nonmember",
+   "borrower": "Victor Kipkurui",
+   "referredBy": "TONY BUNYOLIA",
+   "amount": 300,
+   "interest": 60,
+   "commission": 6,
+   "requestedOn": "2026-11-30",
+   "dueOn": "2026-10-16",
+   "paidOn": "",
+   "status": "approved"
+  },
+  {
+   "type": "nonmember",
+   "borrower": "Japheth Achekulwa",
+   "referredBy": "TONY BUNYOLIA",
+   "amount": 200,
+   "interest": 40,
+   "commission": 4,
+   "requestedOn": "2026-11-30",
+   "dueOn": "2026-10-28",
+   "paidOn": "",
+   "status": "approved"
+  },
+  {
+   "type": "nonmember",
+   "borrower": "Ruth Barasa",
+   "referredBy": "CONSOLATA WAFULA",
+   "amount": 500,
+   "interest": 100,
+   "commission": 10,
+   "requestedOn": "2026-11-30",
+   "dueOn": "2026-10-28",
+   "paidOn": "2026-11-30",
+   "status": "repaid"
+  },
+  {
+   "type": "nonmember",
+   "borrower": "Linda Wangila",
+   "referredBy": "CONSOLATA WAFULA",
+   "amount": 1500,
+   "interest": 300,
+   "commission": 30,
+   "requestedOn": "2026-11-30",
+   "dueOn": "2026-11-18",
+   "paidOn": "2026-11-30",
+   "status": "repaid"
+  }
+ ]
 }

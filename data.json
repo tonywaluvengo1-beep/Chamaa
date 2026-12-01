@@ -1,497 +1,65 @@
 {
+ "v": 2,
  "members": [
   {
    "name": "BRENDA KARANI",
-   "k": "ah2z4l"
+   "s": "FTuwvigioRe0IvkyWW5qow==",
+   "i": "jswm3qH25DuogDDC",
+   "c": "Uoud+dnzCUdPbLygxIa+aC81GtOqJKIULn6MfTeLWK48wKowiBbTMhvWmL7TRq8TnVDYxXKoakPFA4s+vLKOB20vWkY9fBgUDYm1a30f+cH6MrB2CwS2xSWMCVN0wSD0gcZ0FI4Mrvy/RjW5jb1//hrGkw9UR6+j0ZFkRaW46k4/FE03Axk+6tiREz3vwMEMKw9TOLDrwOWkSlrx1IT0+WyEhvJVfOoxFwRUo74hMTKHjpDQLYiUzlXGxeJQW+4hZAXzsTO95+LEECkPudUeJMageuP4/+Iaq2VfE4/9x5sZcPdGJTKBMi+nqnI+stRjPZcqkvfThMzkLp/0AMzI2G2jEfU5tPb0s0LiO5A+fIFY3sYC7UdaFzzXCQpAH9Uik1doEasTHj/Uygbt7XFxIo67f0fnwYcueyx2FDiv1NEPYHZM3+OL6zm8cuzQRVoevXAKhuNusxgleQZFa4xJ08m6iz1/88YrcIDlzS9FlkiAuRM0TrQeszjPbUX/xWZo4gz4UXPgM5eB51aAKzLzy+uqXUkqSx9BRvMzhQxSTN4YtyH6HBWyXap7E8Lyk4m7iHcoGJFiTulRKQBaiqlZGJmJMIU1xR5VwklwBX0M9tNdwo2d6hf1n6b5/h+PqMd/kSdg+X4FsRHowMHHbagG10loBhlulwMHffxqehqF6kmOBOGbR1g38dyRAm02sl6GOkgqLSdWsc7Hc0v+JWksebwr7KmLFC6lXManke1k1OAHxC06JY7UWpLbwpU2M2xvGO0dInUMn1vIOe/2Kbx0BBT1rARob4fagYxD7oq/Gzjb9SHyzxiNWg=="
   },
   {
    "name": "TONY BUNYOLIA",
-   "k": "agzvea"
+   "s": "i7NgWDgoeIJnTKlAKrAPRA==",
+   "i": "wVTk3KpYqIIuCTz2",
+   "c": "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"
   },
   {
    "name": "JOB WAFULA",
-   "k": "ah57sg"
+   "s": "DsDI9BDqU5m7gS2FuFTANQ==",
+   "i": "8kg6gNQLG1by3ZFa",
+   "c": "7fHCVcyIEjHlj83qkgDw4bbxmlXHKbyTm1oA+bstDL0nT0hFoOM9vGiNep7V1GxM9SXCi27GP/rig6veOU/f8snRxNWVmgv4vF4vIyXsA7gFl0fsQ8Yr8rNV0VEcilcXVsCaAUjd8yVl7gH4LApLpZo8KwqlNvmxSOYiOtqVX3baw/NAcKpT8hlZcoyA4I0pNUfZtg+LRZVaPPtWVt4g69s7ErU4BUFZo1SNa84X8QwEBuc2h+iukdKot4Pt16zeZQBe1pHOcYjIvZ2+YTDzPSXfV2u4Ri0i06cPqzRkW3AxW80x0dx4Lpz3R6cl04NTPI6NSktavRWobnaFwHOJzjuQ+FxkuX2fnXF5tcegafiT4jGmM958Wgzr7NvfTclyGiC4ZZzMqrVzEbfHM9hzyHOpr0ktAt3YaGrSOzhihMN7itKpKzdn/CIm4/fxu5YpIZUcsonl3EFWWiHLn/obTmG3eU8fn4magLGRoUpVbow/rgNl+iH2CQSYdj3HX3B1ioGD7lYppcdaSYKwxz/b1a61bBGoou7P5WFUXI2RssqVulSYQ5GMMskivtfh61hpj3EAaPnO8b4etVAh1tVFzJpfk0Dd3sVXsR9/9iOKeYrn"
   },
   {
    "name": "CONSOLATA WAFULA",
-   "k": "ah4l4t"
+   "s": "WrI3U9H+lwNm1geQk2u2tA==",
+   "i": "MJDG51liO1AMu6gs",
+   "c": "kVsxjb/b5SQD49CpgqslyWs1LiEOMaojMA0knbq+hqtiOaPBkxbK/jYlIn1uB+3BL69rqGF19ZSy6GX+HQYoxe1hJ5yzbFPhacttd+G0UaLBlBmflXjxf7a8wIaw36QtjszQ9jp8dkpmq7t0EWOquTZEu8V6xEGo6OZSdd5NoE7+o7Pk8S6B8pX7zuliQvTcgGZxsYogXm0nPM2DlLebDManJlw6qswh9gMMRhNp7cz+Canrh9byx3otCrVqI70Vo751mB5xs6CUp3W822iv0eWAdu/KDkZuXXcpY/22tMBYcJVGK8soRdFChibROz8fA1C8BhWVsqKch90VVm2ce0TmS9kemGWl7sLpQYBWJw3oPI1ZNHaXFrbPh5U/FIqDnKX2KJG4Upu2kW1OaHwyECsIR79sW7yl/bKKWSzVAGvOv1vmY1Imu/VZ59VSm0/JvtRAvdy5W/i+uYkEK+l2nEyJO8wg6zWFXbebFkzax5zvMX2Udp+K+XzABHam9df1LmH9/+Ntc7X1H4+HgOsA+4HUKaj1JS3gABe8B9MhgXkxXckNlMQxgwFAIXwGR/G3vVGdi5s2nKl7VfllYG6JSlfmBgmzr+2UzXyTQ/hypWx2aXoCEZ/Ox99CYvSk35TeLeB2lmgPb5BulDGpmVCT+ZFc+8OTKn2ROZr2RK5k5SHTv6i6g83h7p6Q5pznNTE6fv5Wtm05hDNGoft0T7tcn4WEPk0Lv9pyMv0XY98AKwaLHC6/h75d4HyJQoqLo33eXEYtqNUn+59duqCfuy2BdPf7P0voQHUpG0+A0jOEPgHBAuZCE4xzEJxpz9TqiEjaH/Tdj1XJldgYHhHYoCrdBDh8lgkM+W+PrYtjyMN5/WAU/hWDX12OZcetFBBOz9pYkuRwjXq4QLur/xyOBW5dsBUMCOHHafP/zZkIdoAfvNQQvBsLTTHQpLxbcnH+iaolE9TCGURu1idQXTp6laG72MT/7OrIpw2SU9P7jQI9UbZqLqzlmPZpSyu2WAPv0xhV3oghOKtx51oyTS2suddWb59/GNSQJAfKHdGhxwoUmsGBtagJ+5KsA4FzeDORLFw858MLYZskh8TUspAgJZM6fFnS8lfx7hraT5nt5gYgnsyjQLs+AQcxhMVL598ZbzcdwXVJKiq8riwSkJJwrHxwR4GHt0T6tzrowMOPNJGCYp4KbBKfiXkAc0mUeU6y058F0sw65VQjV0mjMd0YEPv6oqA="
   },
   {
    "name": "STACY SASI",
-   "k": "ah2wnp"
+   "s": "5ppgNKAe+DlDogV/bylg/A==",
+   "i": "p5VMb/zXFJdqUayg",
+   "c": "Iz7mhwecF8V+U0oX5tY8Q0cLUthSQqhOGEW8kBZ6SHxjBNasr0EBCWBDSP3i9gbgLOBONIpDoaOpHeNAdFGjkypk9bxq9NuZieQk2OJ50UutFVf3GyXGp/HaMlWw0osVogw0BhZEsmP0q4w0yU3kZJc5iR28xu7VUoDyqYuPfVbjqKePH10zGd75hKc9Tjpf/wgyb2L/CsfrPNLerUrytuAug241p5eT5pA+LKQZ6JdnPhiX3Wi53jqNMBDtxl0Pk6Jc+fckQo4gcgCNxP2pn5X1BrlurpUIGPuahXQwhrvPudg/q935RSmD96ufbk0HJl4W1cuj0DEtkW5IncCDAfQe3va3DC0WQoOg+9n1k5gtl4bMTyjQgImq/7Mj65cV/nQ/f1Y2SuUdRHkls0y95/XobL/AqUtNk7ub6iov6ej34FZ04uyrlNXT497ksDuSS7nb4sUGTTegmo5eJwZUekH46OfnZBDMhvYo7BoIqf6rFbmIeVDrw7Qwt1I32gxntancOH1TyGL0yhlPDYBCHOwQLWiPy8sD"
   },
   {
    "name": "MERCY WAFULA",
-   "k": "ah4mnn"
+   "s": "Wefoo8mhe4+yKPGbL1QsUw==",
+   "i": "/y88CpwV3PiWX3lA",
+   "c": "B+lyifpIR5j/xcNpvmirVSnx17aynYR1FAlfo/SfWuqD6cyBafK/mZXnJIZguJp8FWy600FJVDd/MpHacvYGgWpIrtibrtQ2EdPga654Tctd7WKKYIDcOlP9o69f313/0rTN4h+VS4ao/nUGhuVSybtoeWm24ELlsCu1R4D96PgTizIuKNhRrNTY6sU4Rz5CkcvOk8F4kACxtfuw/n0DSMYBsavz15CIqzjQ25BOBKIFRdMMRxYdAo8EXmWcii60mSDMfXL1Ts1RwtY7D198UkE/3DPMoLdzJylQIHKq9MspMhg4fIwftIOUh+VbR2yiyGJMHQnMBhOgROEu6me1p+NQjviE87Evw+HoQByLqsQGYLFpa+nz8pPSlG9XXeYi2SItCHU2gLNGM5U9vRCf2Wx79f6QPhsXRobs4NQiZy5ocMYJ5oH/rhZg1/1C+Pz1cJziVitkfD0N6efLvZdpg5ATW+ZpmCTkYnEsuDD6Z97iDCi8TS/dUGOM66Cu3pTQ9777m04xJICUjDqz2u31lNil9CNLDmIFWn5hAg7w2pUZ036a"
   },
   {
    "name": "GLORIA SANIA",
-   "k": "ah0t09"
+   "s": "Q00nmoPdhbPD/gDm15sPvQ==",
+   "i": "wov93TcZ4blqSBdq",
+   "c": "b9vLzKr7Rq6cD2dG42g7WZdmdFIdPpZbBUV4tbtB/fUGc1d8ue3au+LKFR4Gqs2zrbW9j3jVzQ5ISgyO3c02/PFWzwdqeEqVR66vYytQmwtfTzqSFTsc4Aks0SqQY8Qnni9Q8Q2ogGhqjRu+t4BFNu9hhPOOr27V2fBHNnc3CXYVPE2prf30o6p/3sLWsdTM4pe1idRE47V0bpie8KxzpL5w0LQey8tmX+Vs+7ROfP562+p0foAse/TwdvY1uLGnuNBCRsiie3NDYezCMgi3VvWpo95jsV6qi6pLm/6qwII1JEJiGo8Mcm7As71S9CL4JHE0z6c26wI2JII9dPjbHG5byNj8KPjrXRBjRelCLgssoU7vNJoF8brc/OEGTzmcVUzuf9C0vmXTIJ848wnZuZaDNoQvtXcRkovted/E34iLXqDVUD3NV0RGE5SgRy0EbdYxDqjo3/9NIcmEmtAoA1l3VvyoXWuqhanxTbacnl9H8/iJWDXhKEruyXQWvC9M4bkuNLja4UbWmP1pvfh/vi9yHnAkEtC19T7XIrvKFbbe+MurbHqTvNQBPHyzFO27iOjZV5Vbl1e4JdKcFRQu9mXWGYThccLB8Ftlk3drLfTqhoVYhdGKDslA4psRNzo="
   },
   {
    "name": "BENARD MULUNDA",
-   "k": "ah4lub"
+   "s": "4jcZKsVlj/iYBsTkxmzKaA==",
+   "i": "0JjuSPacphF+bHH+",
+   "c": "lx5iVHOBa+iihYHktgy0RcMoRVjaEL0VyhBrFAO3pMK15KlOb+I4YllaAu8zAJwPC99TzcQ9eXHm0bCJd9uXvlYJNJEYDVMwVGK7F9yTydbIJWhayCMwXUlczpewMWhjOjaPXJeU3aStiIo872SIA6qzjFhYBJTpO4nUiwXY4EhU3lQYFUjPH7bgiv/XMTRBj6HhlTvjrYyQin16/ps/7n96o06glAGnjX4qTGbUMXl17W7XVU+RnWUfVCkmHCj6APpnPLeTpdI7bo/luTJ5WlgFfyLv7186fwC+LMR2kTMswpy+i1mMB5UPSV5fV9u3eTFefDhfd93i8mVRcf68COyiYocfQfX6lm8BuN0YNiTpjCxMFdbt5uRFuI/WCrawqlqDaJtJWY8bYTBzq9ECIAxCyij7kevorhdI9TnOXAoY+eQa2qgtsDOqhxjeML1b8C+4Sc563iSJQHfpVP6vnEOniuDTn8ZiehYAnf+65nuhfKqImgFR8SgpNlz+66UwwZTup+MRg1p8kw+kPd1WpTJIMjmrn9CJBEBYPSvRCqzG7twZtsy19U41HC18ZdDq+pn6iFUgaGJtMgF/6ffNUzeODcDgbUXqL+0RJL77U6dgFXvtOQ5J4OsFRbgld5u+BrWDS25kpmPeEfTkmjOVyvvAxCXnJv/GN4ZNY/DZ2i22RLkWuSgoJvnzP73ZlAN/i8aeFWccHMS7emEyf7awJyk/Lxl0sT6kWRujxxgQKZm4uVQ7cOP63y6uTDaaJ4z39Vd2bxXOdyq8WA28OKW2Ns43exXByDfNom7PwSA5CMzFEXgdO/3hn2Snsv1+Z50="
   },
   {
    "name": "DICKSON JUMA",
-   "k": "ah1j01"
+   "s": "b5XidC7xY1MEvApfBoa/4w==",
+   "i": "1+/Zyg1ZOdOYKbf+",
+   "c": "zrB9eUx4IOtDH+TTUlj0kb87IwHSneOCAFtmUJ1VlB58OQ4x+8kYos3NuxkHL9jR8IRw7Jbp0IIrf+ScCqEdilXv1+5/I+WEGfc1o10GpSxnAqU0gZbEEOOZPjaaj9UmmBe9gZk4RuhQDhWlTZToHPWpiMJPb2rgKFGrLhXhRbYZQLn3Qqak9KN7d3Mm3EdwWIijlPSOqcSQFgyKX/g7/QQdcRgutTbUCPdkh0CWkRH70vTf6oliVOcUIlEBL8jTUXClvivQu1IT4MF+iwJIBxNeqH1Neh1eJko5e5YjItY/i48AgcITPUxntkncg6buwhU+3bkdegI5yhlGsvpx6c0r9hNkocJ/k89SuZp/K6kONV9di48ChREIwwrZh73JJjZc7t9a7nRmj9/aczMHdgml57K+9d7JQvRSVqDAizIdAgvqQ/TQSg+vDvKgrlNqIjRdd/wRq+y3J10tiNhTATsHDNeUxHOYsiyNb/3qBQzg8z771VIjd9OMz7e48h+slNmgUqA3rfz92V9lHM8l07jqtwnZ4H4l5gWqzPy6TVwrwMjy"
   },
   {
    "name": "JOB WALELA",
-   "k": "ah0pii"
-  }
- ],
- "savings": [
-  {
-   "member": "BRENDA KARANI",
-   "amount": 100,
-   "date": "2026-11-28"
-  },
-  {
-   "member": "BRENDA KARANI",
-   "amount": 100,
-   "date": "2026-11-14"
-  },
-  {
-   "member": "BRENDA KARANI",
-   "amount": 100,
-   "date": "2026-10-28"
-  },
-  {
-   "member": "BRENDA KARANI",
-   "amount": 100,
-   "date": "2026-10-14"
-  },
-  {
-   "member": "BRENDA KARANI",
-   "amount": 100,
-   "date": "2026-09-28"
-  },
-  {
-   "member": "TONY BUNYOLIA",
-   "amount": 100,
-   "date": "2026-10-28"
-  },
-  {
-   "member": "TONY BUNYOLIA",
-   "amount": 100,
-   "date": "2026-10-14"
-  },
-  {
-   "member": "TONY BUNYOLIA",
-   "amount": 100,
-   "date": "2026-09-28"
-  },
-  {
-   "member": "JOB WAFULA",
-   "amount": 100,
-   "date": "2026-12-14"
-  },
-  {
-   "member": "JOB WAFULA",
-   "amount": 100,
-   "date": "2026-11-28"
-  },
-  {
-   "member": "JOB WAFULA",
-   "amount": 100,
-   "date": "2026-11-14"
-  },
-  {
-   "member": "JOB WAFULA",
-   "amount": 100,
-   "date": "2026-10-28"
-  },
-  {
-   "member": "JOB WAFULA",
-   "amount": 100,
-   "date": "2026-10-14"
-  },
-  {
-   "member": "JOB WAFULA",
-   "amount": 100,
-   "date": "2026-09-28"
-  },
-  {
-   "member": "CONSOLATA WAFULA",
-   "amount": 100,
-   "date": "2026-11-28"
-  },
-  {
-   "member": "CONSOLATA WAFULA",
-   "amount": 100,
-   "date": "2026-11-14"
-  },
-  {
-   "member": "CONSOLATA WAFULA",
-   "amount": 100,
-   "date": "2026-10-28"
-  },
-  {
-   "member": "CONSOLATA WAFULA",
-   "amount": 100,
-   "date": "2026-10-14"
-  },
-  {
-   "member": "CONSOLATA WAFULA",
-   "amount": 100,
-   "date": "2026-09-28"
-  },
-  {
-   "member": "STACY SASI",
-   "amount": 100,
-   "date": "2026-11-28"
-  },
-  {
-   "member": "STACY SASI",
-   "amount": 100,
-   "date": "2026-11-14"
-  },
-  {
-   "member": "STACY SASI",
-   "amount": 100,
-   "date": "2026-10-28"
-  },
-  {
-   "member": "STACY SASI",
-   "amount": 100,
-   "date": "2026-10-14"
-  },
-  {
-   "member": "STACY SASI",
-   "amount": 100,
-   "date": "2026-09-28"
-  },
-  {
-   "member": "MERCY WAFULA",
-   "amount": 100,
-   "date": "2026-11-28"
-  },
-  {
-   "member": "MERCY WAFULA",
-   "amount": 100,
-   "date": "2026-11-14"
-  },
-  {
-   "member": "MERCY WAFULA",
-   "amount": 100,
-   "date": "2026-10-28"
-  },
-  {
-   "member": "MERCY WAFULA",
-   "amount": 100,
-   "date": "2026-10-14"
-  },
-  {
-   "member": "MERCY WAFULA",
-   "amount": 100,
-   "date": "2026-09-28"
-  },
-  {
-   "member": "GLORIA SANIA",
-   "amount": 100,
-   "date": "2026-12-14"
-  },
-  {
-   "member": "GLORIA SANIA",
-   "amount": 100,
-   "date": "2026-11-28"
-  },
-  {
-   "member": "GLORIA SANIA",
-   "amount": 100,
-   "date": "2026-11-14"
-  },
-  {
-   "member": "GLORIA SANIA",
-   "amount": 100,
-   "date": "2026-10-28"
-  },
-  {
-   "member": "GLORIA SANIA",
-   "amount": 100,
-   "date": "2026-10-14"
-  },
-  {
-   "member": "GLORIA SANIA",
-   "amount": 100,
-   "date": "2026-09-28"
-  },
-  {
-   "member": "BENARD MULUNDA",
-   "amount": 100,
-   "date": "2026-11-28"
-  },
-  {
-   "member": "BENARD MULUNDA",
-   "amount": 100,
-   "date": "2026-11-14"
-  },
-  {
-   "member": "BENARD MULUNDA",
-   "amount": 100,
-   "date": "2026-10-28"
-  },
-  {
-   "member": "BENARD MULUNDA",
-   "amount": 100,
-   "date": "2026-10-14"
-  },
-  {
-   "member": "BENARD MULUNDA",
-   "amount": 100,
-   "date": "2026-09-28"
-  },
-  {
-   "member": "DICKSON JUMA",
-   "amount": 100,
-   "date": "2026-11-28"
-  },
-  {
-   "member": "DICKSON JUMA",
-   "amount": 100,
-   "date": "2026-11-14"
-  },
-  {
-   "member": "DICKSON JUMA",
-   "amount": 100,
-   "date": "2026-10-28"
-  },
-  {
-   "member": "DICKSON JUMA",
-   "amount": 100,
-   "date": "2026-10-14"
-  },
-  {
-   "member": "DICKSON JUMA",
-   "amount": 100,
-   "date": "2026-09-28"
-  },
-  {
-   "member": "JOB WALELA",
-   "amount": 100,
-   "date": "2026-11-28"
-  },
-  {
-   "member": "JOB WALELA",
-   "amount": 100,
-   "date": "2026-11-14"
-  },
-  {
-   "member": "JOB WALELA",
-   "amount": 100,
-   "date": "2026-10-28"
-  },
-  {
-   "member": "JOB WALELA",
-   "amount": 100,
-   "date": "2026-10-14"
-  },
-  {
-   "member": "JOB WALELA",
-   "amount": 100,
-   "date": "2026-09-28"
-  },
-  {
-   "member": "CONSOLATA WAFULA",
-   "amount": 150,
-   "date": "2026-09-28"
-  },
-  {
-   "member": "BRENDA KARANI",
-   "amount": 150,
-   "date": "2026-09-28"
-  },
-  {
-   "member": "TONY BUNYOLIA",
-   "amount": 150,
-   "date": "2026-09-28"
-  },
-  {
-   "member": "JOB WAFULA",
-   "amount": 150,
-   "date": "2026-09-28"
-  },
-  {
-   "member": "STACY SASI",
-   "amount": 150,
-   "date": "2026-09-28"
-  },
-  {
-   "member": "MERCY WAFULA",
-   "amount": 150,
-   "date": "2026-09-28"
-  },
-  {
-   "member": "GLORIA SANIA",
-   "amount": 150,
-   "date": "2026-09-28"
-  },
-  {
-   "member": "BENARD MULUNDA",
-   "amount": 150,
-   "date": "2026-09-28"
-  },
-  {
-   "member": "DICKSON JUMA",
-   "amount": 150,
-   "date": "2026-09-28"
-  },
-  {
-   "member": "JOB WALELA",
-   "amount": 150,
-   "date": "2026-09-28"
-  },
-  {
-   "member": "CONSOLATA WAFULA",
-   "amount": 100,
-   "date": "2026-12-14"
-  }
- ],
- "loans": [
-  {
-   "type": "member",
-   "borrower": "TONY BUNYOLIA",
-   "referredBy": "",
-   "amount": 670,
-   "interest": 67,
-   "commission": 0,
-   "requestedOn": "2026-11-30",
-   "dueOn": "2026-11-11",
-   "paidOn": "2026-11-30",
-   "status": "repaid"
-  },
-  {
-   "type": "member",
-   "borrower": "TONY BUNYOLIA",
-   "referredBy": "",
-   "amount": 1000,
-   "interest": 100,
-   "commission": 0,
-   "requestedOn": "2026-11-30",
-   "dueOn": "2026-11-25",
-   "paidOn": "",
-   "status": "approved"
-  },
-  {
-   "type": "member",
-   "borrower": "TONY BUNYOLIA",
-   "referredBy": "",
-   "amount": 450,
-   "interest": 45,
-   "commission": 0,
-   "requestedOn": "2026-11-30",
-   "dueOn": "2026-11-17",
-   "paidOn": "",
-   "status": "approved"
-  },
-  {
-   "type": "member",
-   "borrower": "BENARD MULUNDA",
-   "referredBy": "",
-   "amount": 500,
-   "interest": 50,
-   "commission": 0,
-   "requestedOn": "2026-11-30",
-   "dueOn": "2026-10-16",
-   "paidOn": "2026-11-30",
-   "status": "repaid"
-  },
-  {
-   "type": "member",
-   "borrower": "BRENDA KARANI",
-   "referredBy": "",
-   "amount": 500,
-   "interest": 50,
-   "commission": 0,
-   "requestedOn": "2026-11-30",
-   "dueOn": "2026-10-16",
-   "paidOn": "2026-11-30",
-   "status": "repaid"
-  },
-  {
-   "type": "member",
-   "borrower": "JOB WALELA",
-   "referredBy": "",
-   "amount": 500,
-   "interest": 50,
-   "commission": 0,
-   "requestedOn": "2026-11-30",
-   "dueOn": "2026-11-18",
-   "paidOn": "2026-11-30",
-   "status": "repaid"
-  },
-  {
-   "type": "nonmember",
-   "borrower": "Davis Ngare",
-   "referredBy": "TONY BUNYOLIA",
-   "amount": 2000,
-   "interest": 400,
-   "commission": 40,
-   "requestedOn": "2026-11-30",
-   "dueOn": "2026-10-16",
-   "paidOn": "",
-   "status": "approved"
-  },
-  {
-   "type": "nonmember",
-   "borrower": "Victor Kipkurui",
-   "referredBy": "TONY BUNYOLIA",
-   "amount": 580,
-   "interest": 116,
-   "commission": 12,
-   "requestedOn": "2026-11-30",
-   "dueOn": "2026-10-16",
-   "paidOn": "2026-11-30",
-   "status": "repaid"
-  },
-  {
-   "type": "nonmember",
-   "borrower": "Victor Kipkurui",
-   "referredBy": "TONY BUNYOLIA",
-   "amount": 300,
-   "interest": 60,
-   "commission": 6,
-   "requestedOn": "2026-11-30",
-   "dueOn": "2026-10-16",
-   "paidOn": "",
-   "status": "approved"
-  },
-  {
-   "type": "nonmember",
-   "borrower": "Japheth Achekulwa",
-   "referredBy": "TONY BUNYOLIA",
-   "amount": 200,
-   "interest": 40,
-   "commission": 4,
-   "requestedOn": "2026-11-30",
-   "dueOn": "2026-10-28",
-   "paidOn": "",
-   "status": "approved"
-  },
-  {
-   "type": "nonmember",
-   "borrower": "Ruth Barasa",
-   "referredBy": "CONSOLATA WAFULA",
-   "amount": 500,
-   "interest": 100,
-   "commission": 10,
-   "requestedOn": "2026-11-30",
-   "dueOn": "2026-10-28",
-   "paidOn": "2026-11-30",
-   "status": "repaid"
-  },
-  {
-   "type": "nonmember",
-   "borrower": "Linda Wangila",
-   "referredBy": "CONSOLATA WAFULA",
-   "amount": 1500,
-   "interest": 300,
-   "commission": 30,
-   "requestedOn": "2026-11-30",
-   "dueOn": "2026-11-18",
-   "paidOn": "2026-11-30",
-   "status": "repaid"
+   "s": "rEmbEdifbqRXw5wdrfQaDA==",
+   "i": "IEUXDew+CV7wKFiY",
+   "c": "n6JNqgO7+5mb1v3/daaVXZRrHXfNzbi3SARpGoymvYlcCXoDAjuh7ztwkKrlc9R5c4PP+wGQqDmU6nCbPP4o1vPzCgKNtGhsekgYD04SZNpElE79h8NWLX+N1YRxn+zHI8YZkHK3j3GkbdrIIrLp5rPx3wKaaoBdu1KqG3IMSHMWGxYREmK+yE3kL314W4BogRJ+fYSvvJXprOY9yft5CEINVFehHUiuIoc/3p+01MoZiY9zKx8cBl7nFV1WAf07tX1pykXGLqAfijOneqEiTyiiqXS5i2xvRN+5cOWxqQxMLc1y4LjDakKamUSiEtwJ8juwk8CoLJbiAgq2/Sl82DHIFOrPN/cxGT1/K2FAPdUAFRqvLx0CLFNMFc6ehiECMKpKT/24RsKRFzXcP6ZDQGJfPu6gCNZkUNkREXfhp1ITAb2V152JYxzudsddtSr0puIBgYYFnw0nlZcg85Jaf7WUJvv5jwBJeUlZ7Fcnmz16+AntuYdUU2XoesRV9Et5KDdopf2DYXT7cXur+PIR+So/Ci9qhF2RA4/hL5dsuljWJIkYHSpXBC3fCdLsTYLlRsLkhot005aa637jEyVYCKf5rv4dhy3+PPZyReb+7ggGGlscNw6XtWi4MYdjoyK4rD16J1GsG34BJDGV9K3cOhnneWYZKtTCs2os26Kl+6VA/g+cnK1rkTYQSnfNe/o3Q+wMCCFMtf549Bt2qbl8z7+qHoWjk2R3ItT7JsaDU8Nzsspm5jEf0jBIpep+qAOrjrqcOKbaA2PgM9nyjpA8GQKHww=="
   }
  ]
 }

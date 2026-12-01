@@ -143,6 +143,7 @@ footer h4{margin-bottom:12px}
 footer a{display:block;color:var(--mut);padding:5px 0}
 footer a:hover{color:var(--acc)}
 .copy{margin-top:40px;color:var(--mut);font-size:.875rem}
+.steps b{color:var(--ink)}
 .steps{padding-left:22px;color:var(--mut)}.steps li{margin:8px 0}
 .copied{color:var(--acc);font-size:.875rem;min-height:1.2em;margin-top:8px}
 .late td{color:#fca5a5}
@@ -258,6 +259,8 @@ footer a:hover{color:var(--acc)}
   <div class="card tilt rv"><div class="big">10%</div><h3>Loans to members</h3><p>Loans to members attract an interest of 10%. The loan amount and interest are paid within two weeks, unless negotiated.</p></div>
   <div class="card tilt rv"><div class="big">20%</div><h3>Loans to non-members</h3><p>Loans to non-members attract an interest of 20%, payable within two weeks unless negotiated. A non-member must have a guarantor who is a member.</p></div>
   <div class="card tilt rv"><div class="big">10%</div><h3>The guarantor</h3><p>The guarantor is liable for the loan to a non-member if it is not paid. The guarantor benefits 10% of the interest earned from that loan.</p></div>
+  <div class="card tilt rv"><div class="big" style="font-size:1.6rem">30 / 35 / 35</div><h3>Sharing member loan interest</h3><p>The interest on member loans is shared as follows:</p>
+   <ul class="steps"><li><b>30%</b> to transaction cost and management</li><li><b>35%</b> to the member who took the loan</li><li><b>35%</b> shared equally among members</li></ul></div>
  </div>
 </div></section>
 
@@ -340,6 +343,14 @@ footer a:hover{color:var(--acc)}
    <div class="card"><p>Total interest</p><div class="big" id="aIt">-</div></div>
    <div class="card"><p>Referral rewards owed</p><div class="big" id="aRw">-</div></div>
   </div>
+  <h3 style="margin-bottom:4px">Member loan interest sharing</h3>
+  <p id="shInfo"></p>
+  <div class="grid" style="margin:14px 0 22px">
+   <div class="card"><p>30% Transaction cost and management</p><div class="big" id="aS30">-</div></div>
+   <div class="card"><p>35% To the members who took loans</p><div class="big" id="aS35a">-</div></div>
+   <div class="card"><p>35% Shared equally among members</p><div class="big" id="aS35b">-</div></div>
+   <div class="card"><p>Equal share for each member</p><div class="big" id="aSeach">-</div></div>
+  </div>
   <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(300px,1fr));align-items:start">
    <form class="card" id="sf" novalidate>
     <h3>Record savings</h3>
@@ -411,6 +422,7 @@ footer a:hover{color:var(--acc)}
  <div class="rv">
   <details><summary>How do I pay my contributions?</summary><p>Pay to Paybill 522522 with account number 1315329506, then confirm in the Pay section so the treasurer can record it.</p></details>
   <details><summary>When do I save, and how much?</summary><p>Each member saves Ksh 100 twice a month, on the 14th and the 28th. The joining amount is Ksh 150.</p></details>
+  <details><summary>How is the interest on member loans shared?</summary><p>30% goes to transaction cost and management, 35% to the member who took the loan, and 35% is shared equally among all members.</p></details>
   <details><summary>Who can borrow from the chamaa?</summary><p>Members borrow at 10% interest. A member can also request a loan for a non-member they trust, at 20% interest.</p></details>
   <details><summary>How is the referral reward worked out?</summary><p>If a non-member's loan you referred is approved, you earn 10% of the interest that loan produces. It shows in your referral earnings.</p></details>
   <details><summary>Who approves loans?</summary><p>The admin officials review every request and approve or decline it. They also mark it repaid when the money comes back.</p></details>
@@ -663,6 +675,11 @@ function renderAdmin(){
  const ok=D.loans.filter(counts),im=sum(ok.filter(x=>x.type==="member"),x=>x.interest),inn=sum(ok.filter(x=>x.type==="nonmember"),x=>x.interest);
  $("#aTot").textContent=money(sum(D.savings,r=>r.amount));$("#aLent").textContent=money(sum(ok,x=>x.amount));
  $("#aIm").textContent=money(im);$("#aIn").textContent=money(inn);$("#aIt").textContent=money(im+inn);$("#aRw").textContent=money(sum(ok,x=>x.commission));
+ /* Member loan interest is split 30 / 35 / 35; the equal pool is what is left, so the three parts always add up exactly */
+ const cost=Math.round(im*.30),toBorrowers=Math.round(im*.35),pool=im-cost-toBorrowers,nm=D.members.length||1;
+ $("#aS30").textContent=money(cost);$("#aS35a").textContent=money(toBorrowers);$("#aS35b").textContent=money(pool);
+ $("#aSeach").textContent="KSh "+(pool/nm).toLocaleString("en-KE",{maximumFractionDigits:2});
+ $("#shInfo").textContent="Worked out from "+money(im)+" of member loan interest (approved and repaid loans), shared equally among "+nm+" members.";
  const tb=$("#aMem");tb.replaceChildren();
  row(tb,D.members.map(x=>{
   const act=h("td",{});

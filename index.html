@@ -257,7 +257,7 @@ footer a:hover{color:var(--acc)}
   <div class="card tilt rv"><div class="big">Ksh 150</div><h3>Joining amount</h3><p>Every member contributes an initial amount of Ksh 150. The SACCO has a total of 10 members.</p></div>
   <div class="card tilt rv"><div class="big">Ksh 100</div><h3>Savings twice a month</h3><p>Each member saves Ksh 100 twice a month, on the 14th and the 28th of every month.</p></div>
   <div class="card tilt rv"><div class="big">10%</div><h3>Loans to members</h3><p>Loans to members attract an interest of 10%. The loan amount and interest are paid within two weeks, unless negotiated.</p></div>
-  <div class="card tilt rv"><div class="big">20%</div><h3>Loans to non-members</h3><p>Loans to non-members attract an interest of 20%, payable within two weeks unless negotiated. A non-member must have a guarantor who is a member.</p></div>
+  <div class="card tilt rv"><div class="big">20%</div><h3>Loans to non-members</h3><p>Loans to non-members attract an interest of 20%, payable within two weeks unless negotiated. A non-member can negotiate to pay the loan in installments. A non-member must have a guarantor who is a member.</p></div>
   <div class="card tilt rv"><div class="big">10%</div><h3>The guarantor</h3><p>The guarantor is liable for the loan to a non-member if it is not paid. The guarantor benefits 10% of the interest earned from that loan.</p></div>
   <div class="card tilt rv"><div class="big" style="font-size:1.6rem">30 / 35 / 35</div><h3>Sharing member loan interest</h3><p>The interest on member loans is shared as follows:</p>
    <ul class="steps"><li><b>30%</b> to transaction cost and management</li><li><b>35%</b> to the member who took the loan</li><li><b>35%</b> shared equally among members</li></ul></div>
@@ -311,7 +311,7 @@ footer a:hover{color:var(--acc)}
    <form class="card" id="lf" novalidate>
     <h3>Request a loan</h3>
     <label for="lt">Loan for</label><select id="lt"><option value="member">Myself (10% interest)</option><option value="nonmember">A non-member I refer (20% interest)</option></select>
-    <div id="nmw" hidden><label for="ln">Non-member's full name</label><input id="ln" autocomplete="off"><p style="margin-top:10px;font-size:.9rem">You will be the guarantor. If the loan is not paid, you are liable for it. You earn 10% of its interest.</p></div>
+    <div id="nmw" hidden><label for="ln">Non-member's full name</label><input id="ln" autocomplete="off"><p style="margin-top:10px;font-size:.9rem">You will be the guarantor. If the loan is not paid, you are liable for it. You earn 10% of its interest. The non-member can negotiate with the officials to pay in installments.</p></div>
     <div class="row2"><div><label for="la">Amount</label><input id="la" type="number" min="1" step="100"></div><div><label for="ld">Payment due date</label><input id="ld" type="date"></div></div>
     <p style="margin-top:12px;font-size:.9rem">Loans are due within two weeks unless negotiated with the officials.</p>
     <div class="err" id="le"></div>
@@ -321,7 +321,7 @@ footer a:hover{color:var(--acc)}
    <div class="card"><h3>My savings entries</h3><div class="tw"><table><thead><tr><th>Date</th><th>Type</th><th>Amount</th></tr></thead><tbody id="pSt"></tbody></table></div></div>
   </div>
   <h3 style="margin-top:34px">My loans</h3>
-  <div class="tw"><table><thead><tr><th>Borrower</th><th>Amount</th><th>Interest</th><th>Requested</th><th>Due</th><th>Paid</th><th>Status</th></tr></thead><tbody id="pLn"></tbody></table></div>
+  <div class="tw"><table><thead><tr><th>Borrower</th><th>Amount</th><th>Interest</th><th>Paid so far</th><th>Balance</th><th>Requested</th><th>Due</th><th>Repaid on</th><th>Status</th></tr></thead><tbody id="pLn"></tbody></table></div>
  </div>
 </div></section>
 
@@ -335,6 +335,7 @@ footer a:hover{color:var(--acc)}
  </form>
  <div id="adBox" hidden>
   <div id="bk" class="note" hidden style="margin-bottom:22px;border-style:solid;border-color:#fcd34d"><b style="color:#fcd34d">Backup needed.</b> <span id="bkt"></span> <button class="btn pri sm" id="bkb" style="margin-left:8px">Back up now</button></div>
+  <div id="pq" class="note" hidden style="margin-bottom:22px;border-style:solid;border-color:var(--acc)"><b style="color:var(--acc)">Loan requests waiting.</b> <span id="pqt"></span> <button class="btn pri sm" id="pqb" style="margin-left:8px">Review</button></div>
   <div class="grid" style="margin-bottom:22px">
    <div class="card"><p>Total savings</p><div class="big" id="aTot">-</div></div>
    <div class="card"><p>Loans issued</p><div class="big" id="aLent">-</div></div>
@@ -360,6 +361,12 @@ footer a:hover{color:var(--acc)}
     <div class="err" id="se"></div>
     <div class="btns"><button class="btn pri" id="sb">Save entry</button><button type="button" class="btn" id="sc" hidden>Cancel edit</button></div>
    </form>
+   <div class="card">
+    <h3>Paste a loan request</h3>
+    <p>Copy the member's WhatsApp or SMS request and paste it here. It fills the loan form below for you to check.</p>
+    <label for="pr">Request message</label><textarea id="pr" placeholder="Loan request - Best Investment Sacco&#10;Member: ...&#10;Amount: ...&#10;Pay by: ..."></textarea>
+    <div class="err" id="pre"></div><button class="btn pri sm" id="prb" style="margin-top:12px">Fill the loan form</button>
+   </div>
    <form class="card" id="nf" novalidate>
     <h3>Record a loan request</h3>
     <label for="nt">Borrower type</label><select id="nt"><option value="member">Member (10%)</option><option value="nonmember">Non-member (20%)</option></select>
@@ -400,7 +407,9 @@ footer a:hover{color:var(--acc)}
   <div class="tw"><table><thead><tr><th>Member</th><th>Type</th><th>Amount</th><th>Date</th><th>Action</th></tr></thead><tbody id="aSv"></tbody></table></div>
   <h3 style="margin-top:34px">All loans</h3>
   <div class="err" id="od"></div>
-  <div class="tw"><table><thead><tr><th>Borrower</th><th>Type</th><th>Referred by</th><th>Amount</th><th>Interest</th><th>Requested</th><th>Due</th><th>Paid</th><th>Status</th><th>Action</th></tr></thead><tbody id="aLn"></tbody></table></div>
+  <div class="tw"><table><thead><tr><th>Borrower</th><th>Type</th><th>Referred by</th><th>Amount</th><th>Interest</th><th>Paid so far</th><th>Balance</th><th>Requested</th><th>Due</th><th>Repaid on</th><th>Status</th><th>Action</th></tr></thead><tbody id="aLn"></tbody></table></div>
+  <h3 style="margin-top:34px">Loan payments</h3>
+  <div class="tw"><table><thead><tr><th>Borrower</th><th>Amount</th><th>Date</th><th>Action</th></tr></thead><tbody id="aPay"></tbody></table></div>
   <div class="btns"><button class="btn sm" id="alock">Lock admin</button></div>
  </div>
 </div></section>
@@ -423,6 +432,7 @@ footer a:hover{color:var(--acc)}
   <details><summary>How do I pay my contributions?</summary><p>Pay to Paybill 522522 with account number 1315329506, then confirm in the Pay section so the treasurer can record it.</p></details>
   <details><summary>When do I save, and how much?</summary><p>Each member saves Ksh 100 twice a month, on the 14th and the 28th. The joining amount is Ksh 150.</p></details>
   <details><summary>How is the interest on member loans shared?</summary><p>30% goes to transaction cost and management, 35% to the member who took the loan, and 35% is shared equally among all members.</p></details>
+  <details><summary>Can a loan be paid in installments?</summary><p>Loans are due within two weeks unless negotiated. A non-member can negotiate with the officials to pay in installments. Each payment is recorded by the admin, and the balance shows on the loan.</p></details>
   <details><summary>Who can borrow from the chamaa?</summary><p>Members borrow at 10% interest. A member can also request a loan for a non-member they trust, at 20% interest.</p></details>
   <details><summary>How is the referral reward worked out?</summary><p>If a non-member's loan you referred is approved, you earn 10% of the interest that loan produces. It shows in your referral earnings.</p></details>
   <details><summary>Who approves loans?</summary><p>The admin officials review every request and approve or decline it. They also mark it repaid when the money comes back.</p></details>
@@ -470,6 +480,12 @@ function dueDates(from,to){const out=[];let[y,m]=from.split("-").map(Number);
 function nextDue(from){let[y,m]=from.split("-").map(Number);
  for(let k=0;k<3;k++){for(const d of[14,28]){const t=y+"-"+pad(m)+"-"+d;if(t>=from)return t}m++;if(m>12){m=1;y++}}}
 /* A loan that was approved and is past its due date is overdue */
+const totalOf=x=>(Number(x.amount)||0)+(Number(x.interest)||0);
+const paidOf=x=>x.payments&&x.payments.length?sum(x.payments,q=>q.amount):(x.status==="repaid"?totalOf(x):0);   // older "repaid" loans count as fully paid
+const balanceOf=x=>Math.max(0,totalOf(x)-paidOf(x));
+function syncLoan(x){const ps=x.payments||[],paid=sum(ps,q=>q.amount),total=totalOf(x);   // fully paid = repaid, otherwise back to approved
+ if(total>0&&paid>=total){x.status="repaid";x.paidOn=ps.map(q=>q.date).sort().pop()}
+ else if(x.status==="repaid"&&ps.length){x.status="approved";x.paidOn=""}}
 const eff=r=>r.status==="approved"&&r.dueOn&&r.dueOn<today()?"overdue":r.status;
 const sum=(a,f)=>a.reduce((s,x)=>s+(Number(f(x))||0),0);
 const same=(a,b)=>String(a||"").trim().toLowerCase()===String(b||"").trim().toLowerCase();
@@ -623,7 +639,7 @@ function renderMember(){
  const st=$("#pSt");st.replaceChildren();
  row(st,mine.map(r=>h("tr",{},h("td",{},r.date),h("td",{},r.kind==="initial"?"Joining":"Savings"),h("td",{},money(r.amount)))),"No savings recorded yet.",3);
  const lb=$("#pLn");lb.replaceChildren();
- row(lb,ln.map(r=>h("tr",{},h("td",{},r.borrower),h("td",{},money(r.amount)),h("td",{},money(r.interest)),h("td",{},r.requestedOn),h("td",{},r.dueOn),h("td",{},r.paidOn||"-"),h("td",{},pill(eff(r))))),"No loans yet.",7);
+ row(lb,ln.map(r=>h("tr",{},h("td",{},r.borrower),h("td",{},money(r.amount)),h("td",{},money(r.interest)),h("td",{},money(paidOf(r))),h("td",{},money(balanceOf(r))),h("td",{},r.requestedOn),h("td",{},r.dueOn),h("td",{},r.paidOn||"-"),h("td",{},pill(eff(r))))),"No loans yet.",9);
 }
 $("#pf").addEventListener("submit",async e=>{e.preventDefault();
  const m=D.members.find(x=>x.name===$("#pm").value),er=$("#pe"),pin=$("#pk").value.trim(),btn=$("#pbtn");er.className="err";
@@ -652,7 +668,7 @@ $("#lf").addEventListener("submit",e=>{e.preventDefault();
  if(!(a>0)){er.textContent="Enter an amount above zero.";return}
  if(!d||d<=today()){er.textContent="Choose a due date after today.";return}
  er.className="err ok";er.textContent="Almost done. Send it to the secretary:";
- const msg="Loan request. Member: "+cur+". "+(t==="nonmember"?"For non-member: "+nm+". ":"For myself. ")+"Amount: "+money(a)+". Pay by: "+d+".";
+ const msg="Loan request - Best Investment Sacco\nMember: "+cur+"\nBorrower: "+(t==="nonmember"?"non-member "+nm:"myself")+"\nAmount: "+money(a)+"\nPay by: "+d;
  $("#lsend").replaceChildren(h("div",{class:"btns"},h("a",{class:"btn pri sm",href:wa(msg),target:"_blank",rel:"noopener"},"Send on WhatsApp"),h("a",{class:"btn sm",href:sms(msg)},"Send by SMS")));
 });
 
@@ -666,7 +682,7 @@ $("#pinf").addEventListener("submit",e=>{e.preventDefault();
  if(!hasPin())lsSet(PK,hk(p));else if(lsGet(PK)!==hk(p)){er.textContent="Wrong PIN.";return}
  er.textContent="";$("#pin").value="";unlocked=true;LOCAL=true;renderAdmin();
 });
-$("#alock").onclick=()=>{unlocked=false;$("#adBox").hidden=true;$("#pinf").hidden=false;pinUi()};
+$("#alock").onclick=()=>{$("#links a[href='#admin']").textContent="Admin";unlocked=false;$("#adBox").hidden=true;$("#pinf").hidden=false;pinUi()};
 /* Non-member loans show "Referred by"; member loans show the member list */
 $("#nt").onchange=()=>{const n=$("#nt").value==="nonmember";$("#nnw").hidden=!n;$("#nbw").hidden=n};
 function renderAdmin(){
@@ -692,21 +708,34 @@ function renderAdmin(){
  row(sv,D.savings.map((r,i)=>h("tr",{},h("td",{},r.member),h("td",{},r.kind==="initial"?"Joining":"Savings"),h("td",{},money(r.amount)),h("td",{},r.date),
   h("td",{},h("button",{class:"btn sm",style:"margin-right:6px",onclick:()=>startEdit(i)},"Edit"),
   h("button",{class:"btn sm",onclick:()=>{if(confirm("Delete this savings entry?")){D.savings.splice(i,1);stopEdit();save();renderAdmin()}}},"Delete")))),"No savings recorded yet.",5);
+ const pend=D.loans.filter(x=>x.status==="pending").length;   // notification: requests waiting for approval
+ $("#pq").hidden=!pend;$("#pqt").textContent=pend+" loan request(s) need approval or rejection.";
+ $("#links a[href='#admin']").textContent=pend?"Admin ("+pend+")":"Admin";
  const od=D.loans.filter(x=>eff(x)==="overdue");
- $("#od").textContent=od.length?od.length+" overdue loan(s). Total owed: "+money(sum(od,x=>Number(x.amount)+Number(x.interest)))+".":"";
+ $("#od").textContent=od.length?od.length+" overdue loan(s). Total owed: "+money(sum(od,balanceOf))+".":"";
  const lb=$("#aLn");lb.replaceChildren();
  row(lb,D.loans.map(x=>{
   const act=h("td",{});
   const btn=(t,st,extra)=>h("button",{class:"btn sm",style:"margin-right:6px",onclick:()=>{x.status=st;Object.assign(x,extra||{});save();renderAdmin()}},t);
   if(x.status==="pending")act.append(btn("Approve","approved"),btn("Reject","rejected"));
-  if(x.status==="approved")act.append(btn("Mark repaid","repaid",{paidOn:today()}));
+  if(x.status==="approved"){   // installments: record each payment; Mark repaid records the whole balance
+   act.append(h("button",{class:"btn sm",style:"margin-right:6px",onclick:()=>{
+    const a=+prompt("Amount received (balance "+money(balanceOf(x))+")",balanceOf(x));if(!(a>0))return;
+    const d=prompt("Date received (YYYY-MM-DD)",today());if(!/^\d{4}-\d{2}-\d{2}$/.test(d||"")){alert("Use the date format YYYY-MM-DD");return}
+    (x.payments=x.payments||[]).push({amount:a,date:d});syncLoan(x);save();renderAdmin()}},"Record payment"));
+   act.append(h("button",{class:"btn sm",style:"margin-right:6px",onclick:()=>{const b=balanceOf(x);if(b>0)(x.payments=x.payments||[]).push({amount:b,date:today()});syncLoan(x);x.status="repaid";x.paidOn=x.paidOn||today();save();renderAdmin()}},"Mark repaid"))}
   if(eff(x)==="overdue"){   // WhatsApp reminder: to the member, or to the guarantor for a non-member loan
-   const who=x.type==="member"?x.borrower:x.referredBy,pm=D.members.find(m=>same(m.name,who)),tot=Number(x.amount)+Number(x.interest);
-   const msg=x.type==="member"?"Hello "+x.borrower+", a reminder from Best Investment Sacco: your loan of "+money(x.amount)+" plus interest of "+money(x.interest)+" (total "+money(tot)+") was due on "+fmtDate(x.dueOn)+". Please pay to Paybill 522522, account number 1315329506, then confirm on our website. Thank you.":"Hello "+x.referredBy+", a reminder from Best Investment Sacco: the loan to "+x.borrower+" that you guarantee ("+money(tot)+" with interest) was due on "+fmtDate(x.dueOn)+". As guarantor you are liable if it is not paid. Please follow up. Paybill 522522, account number 1315329506.";
+   const who=x.type==="member"?x.borrower:x.referredBy,pm=D.members.find(m=>same(m.name,who)),tot=balanceOf(x);
+   const msg=x.type==="member"?"Hello "+x.borrower+", a reminder from Best Investment Sacco: your loan of "+money(x.amount)+" plus interest of "+money(x.interest)+" (total "+money(totalOf(x))+", balance "+money(tot)+") was due on "+fmtDate(x.dueOn)+". Please pay to Paybill 522522, account number 1315329506, then confirm on our website. Thank you.":"Hello "+x.referredBy+", a reminder from Best Investment Sacco: the loan to "+x.borrower+" that you guarantee (balance "+money(tot)+" including interest) was due on "+fmtDate(x.dueOn)+". As guarantor you are liable if it is not paid. Please follow up. Paybill 522522, account number 1315329506.";
    const lk=pm?waTo(pm.phone,msg):"";if(lk)act.append(h("a",{class:"btn sm",style:"margin-right:6px",href:lk,target:"_blank",rel:"noopener"},"Remind"))}
   act.append(h("button",{class:"btn sm",style:"margin-right:6px",onclick:()=>startLoanEdit(D.loans.indexOf(x))},"Edit"));
   act.append(h("button",{class:"btn sm",onclick:()=>{if(confirm("Delete this loan?")){D.loans.splice(D.loans.indexOf(x),1);stopLoanEdit();save();renderAdmin()}}},"Delete"));
-  return h("tr",{class:eff(x)==="overdue"?"late":""},h("td",{},x.borrower),h("td",{},x.type==="member"?"Member":"Non-member"),h("td",{},x.referredBy||"-"),h("td",{},money(x.amount)),h("td",{},money(x.interest)),h("td",{},x.requestedOn),h("td",{},x.dueOn),h("td",{},x.paidOn||"-"),h("td",{},pill(eff(x))),act)}),"No loans yet.",10);
+  return h("tr",{class:eff(x)==="overdue"?"late":""},h("td",{},x.borrower),h("td",{},x.type==="member"?"Member":"Non-member"),h("td",{},x.referredBy||"-"),h("td",{},money(x.amount)),h("td",{},money(x.interest)),h("td",{},money(paidOf(x))),h("td",{},money(balanceOf(x))),h("td",{},x.requestedOn),h("td",{},x.dueOn),h("td",{},x.paidOn||"-"),h("td",{},pill(eff(x))),act)}),"No loans yet.",12);
+
+ const pt=$("#aPay");pt.replaceChildren();const prs=[];
+ D.loans.forEach(x=>(x.payments||[]).forEach((pm,i)=>prs.push(h("tr",{},h("td",{},x.borrower),h("td",{},money(pm.amount)),h("td",{},pm.date),
+  h("td",{},h("button",{class:"btn sm",onclick:()=>{if(!confirm("Delete this payment?"))return;x.payments.splice(i,1);if(!x.payments.length&&x.status==="repaid"){x.status="approved";x.paidOn=""}else syncLoan(x);save();renderAdmin()}},"Delete"))))));
+ row(pt,prs,"No payments recorded yet.",4);
  if(cur&&LOCAL){AC=forMember(cur);renderMember()}
 }
 $("#sd").value=today();$("#nd").value=plus14();$("#ld").value=plus14();
@@ -734,7 +763,7 @@ $("#nf").addEventListener("submit",e=>{e.preventDefault();
  const interest=Math.round(a*rate(t));      // interest and referral reward are worked out again on every save
  const L={type:t,borrower:t==="member"?member:nm,referredBy:t==="nonmember"?ref:"",amount:a,interest,commission:t==="nonmember"?Math.round(interest*.1):0,requestedOn:today(),dueOn:d,paidOn:"",status:"pending"};
  const was=editLn>=0;
- if(was){const o=D.loans[editLn];L.requestedOn=o.requestedOn;L.paidOn=o.paidOn;L.status=o.status;D.loans[editLn]=L;stopLoanEdit()}   // editing: keep the old dates and status
+ if(was){const o=D.loans[editLn];L.requestedOn=o.requestedOn;L.paidOn=o.paidOn;L.status=o.status;L.payments=o.payments||[];if(L.payments.length)syncLoan(L);D.loans[editLn]=L;stopLoanEdit()}   // editing: keep the old dates and status
  else D.loans.push(L);
  save();er.className="err ok";er.textContent=was?"Loan updated.":"Loan added as pending.";$("#na").value="";$("#nd").value=plus14();renderAdmin();
 });
@@ -785,6 +814,19 @@ function fillSettings(){$("#gl").value=D.settings.group||"";$("#gs").value=D.set
 $("#gsb").onclick=()=>{const g=$("#gl").value.trim(),st=$("#gs").value,er=$("#gse");er.className="err";
  if(g&&!g.startsWith("https://chat.whatsapp.com/")){er.textContent="The link must start with https://chat.whatsapp.com/";return}
  D.settings={group:g,start:st};save();renderAdmin();er.className="err ok";er.textContent="Saved. Download a new data.json so members get the group link."};
+$("#pqb").onclick=()=>$("#aLn").scrollIntoView({behavior:RM?"auto":"smooth"});
+/* Read a pasted loan request message into the loan form (the admin still checks it and taps Add loan) */
+$("#prb").onclick=()=>{const t=$("#pr").value,er=$("#pre");er.className="err";
+ const g=re=>{const m=t.match(re);return m?m[1].trim():""};
+ const who=g(/Member:\s*(.+)/i),bor=g(/Borrower:\s*(.+)/i),amt=Number(g(/Amount:\s*(?:KSh\s*)?([\d,.]+)/i).replace(/,/g,"")),due=g(/Pay by:\s*(\d{4}-\d{2}-\d{2})/i);
+ const mem=D.members.find(m=>same(m.name,who));
+ if(!mem){er.textContent="Could not find that member. Check the name in the message.";return}
+ if(!(amt>0)||!due){er.textContent="Could not read the amount or the pay-by date.";return}
+ stopLoanEdit();const non=/^non-member\s+/i.test(bor);
+ $("#nt").value=non?"nonmember":"member";$("#nt").onchange();
+ if(non){$("#nn").value=bor.replace(/^non-member\s+/i,"");$("#nr").value=mem.name}else $("#nb").value=mem.name;
+ $("#na").value=amt;$("#nd").value=due;er.className="err ok";er.textContent="Form filled. Check it, then tap Add loan.";
+ $("#nf").scrollIntoView({behavior:RM?"auto":"smooth"})};
 /* Backup reminder: remembers when Full backup was last used and warns after 7 days */
 const BK=KEY+"-lastbackup";
 function bkUi(){const t=+lsGet(BK)||0,days=t?Math.floor((Date.now()-t)/864e5):0,has=D.savings.length||D.loans.length;

@@ -382,6 +382,18 @@ footer a:hover{color:var(--acc)}
     <div class="err" id="re"></div><button class="btn" style="margin-top:12px">Add to roster</button>
    </form>
    <div class="card">
+    <h3>Use Admin on several devices (sync)</h3>
+    <p id="syS">Not connected. Each device keeps its own copy until you connect it. Only officials you create in Firebase can connect.</p>
+    <div id="syF">
+     <label for="syk">Firebase API key</label><input id="syk" autocomplete="off">
+     <label for="syd">Database URL</label><input id="syd" placeholder="https://your-project-default-rtdb.firebaseio.com" autocomplete="off">
+     <label for="sye">Official's email</label><input id="sye" type="email" autocomplete="off">
+     <label for="syp">Password</label><input id="syp" type="password" autocomplete="off">
+    </div>
+    <div class="btns"><button class="btn pri sm" id="syc">Connect this device</button><button class="btn sm" id="syn">Sync now</button><button class="btn sm" id="syx">Disconnect</button></div>
+    <div class="err" id="syE"></div>
+   </div>
+   <div class="card">
     <h3>Publish and back up</h3>
     <p>Download <b>data.json</b> and upload it next to index.html. Each member's savings and loans inside it are locked with that member's PIN. The full backup holds everything including PINs, so keep it private.</p>
     <div class="btns"><button class="btn pri sm" id="xp">Download data.json</button><button class="btn sm" id="xb">Full backup</button><button class="btn pri sm" id="xd">Back up to Google Drive</button></div>
@@ -599,7 +611,7 @@ const SEED=["BRENDA KARANI","TONY BUNYOLIA","JOB WAFULA","CONSOLATA WAFULA","STA
 let D={members:SEED.map(n=>({name:n,phone:"",pin:""})),savings:[],loans:[],settings:{group:"",start:""}},LOCAL=false;   // LOCAL = this browser holds the admin's own full data
 const lsGet=k=>{try{return localStorage.getItem(k)}catch(e){return null}};
 const lsSet=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
-const save=()=>{LOCAL=true;lsSet(KEY,JSON.stringify(D))};   // saving makes this browser the admin copy
+const save=()=>{LOCAL=true;lsSet(KEY,JSON.stringify(D));try{window.__sy&&window.__sy()}catch(e){}};   // saving makes this browser the admin copy
 async function load(){
  const s=lsGet(KEY);                                   // admin's own copy wins
  if(s){try{D=JSON.parse(s);LOCAL=true;D.settings=D.settings||{group:"",start:""};D.members.forEach(m=>{m.pin=m.pin||"";delete m.k});return}catch(e){}}
@@ -684,8 +696,54 @@ $("#pinf").addEventListener("submit",e=>{e.preventDefault();
  const p=$("#pin").value.trim(),er=$("#pine");
  if(p.length<4){er.textContent="Use at least 4 characters.";return}
  if(!hasPin())lsSet(PK,hk(p));else if(lsGet(PK)!==hk(p)){er.textContent="Wrong PIN.";return}
- er.textContent="";$("#pin").value="";unlocked=true;LOCAL=true;renderAdmin();
+ er.textContent="";$("#pin").value="";unlocked=true;LOCAL=true;renderAdmin();try{window.__syNow&&window.__syNow()}catch(x){}
 });
+
+/* Sync between officials' devices: one shared copy in a Firebase Realtime Database, reached with plain fetch (REST).
+   Officials sign in with an email and password created in Firebase; the database rules decide who may read or write. */
+const SY=KEY+"-sync",SR=KEY+"-rev",SD=KEY+"-dirty";
+let sy=null;try{sy=JSON.parse(lsGet(SY)||"null")}catch(e){}
+let syBusy=false,syT=null,dirty=lsGet(SD)==="1";
+const syMsg=(t,ok)=>{const e=$("#syE");e.className="err"+(ok?" ok":"");e.textContent=t};
+function syUi(){const on=!!sy;$("#syF").hidden=on;$("#syc").hidden=on;$("#syn").hidden=!on;$("#syx").hidden=!on;
+ $("#syS").textContent=on?"Connected as "+sy.email+". Changes sync automatically; use Sync now to check at once.":"Not connected. Each device keeps its own copy until you connect it. Only officials you create in Firebase can connect."}
+async function syTok(){if(!sy)throw Error("Not connected.");
+ if(sy.id&&Date.now()<sy.exp-60000)return sy.id;
+ const r=await fetch("https://securetoken.googleapis.com/v1/token?key="+encodeURIComponent(sy.key),{method:"POST",headers:{"Content-Type":"application/x-www-form-urlencoded"},body:"grant_type=refresh_token&refresh_token="+encodeURIComponent(sy.refresh)});
+ const j=await r.json();if(!r.ok)throw Error("Sign-in expired. Disconnect and connect again.");
+ sy.id=j.id_token;sy.refresh=j.refresh_token;sy.exp=Date.now()+(+j.expires_in)*1000;lsSet(SY,JSON.stringify(sy));return sy.id}
+const syUrl=async()=>sy.db.replace(/\/+$/,"")+"/chamaa.json?auth="+encodeURIComponent(await syTok());
+async function syGet(){const r=await fetch(await syUrl(),{cache:"no-store"});if(!r.ok)throw Error("Could not read the shared copy ("+r.status+"). Check the database rules and that your email is allowed.");return r.json()}
+async function syPut(o){const r=await fetch(await syUrl(),{method:"PUT",body:JSON.stringify(o)});if(!r.ok)throw Error("Could not save to the shared copy ("+r.status+").")}
+async function syPush(base){const rev=base+1;await syPut({rev,at:new Date().toISOString(),data:D});lsSet(SR,String(rev));dirty=false;lsSet(SD,"0")}
+function syTake(rem){const d=rem.data||{};D={members:d.members||[],savings:d.savings||[],loans:d.loans||[],settings:Object.assign({group:"",start:""},d.settings||{})};
+ D.members.forEach(m=>{m.pin=m.pin||"";m.phone=m.phone||""});D.loans.forEach(x=>{if(x.payments&&!Array.isArray(x.payments))x.payments=Object.values(x.payments)});
+ LOCAL=true;lsSet(KEY,JSON.stringify(D));lsSet(SR,String(rem.rev||0));dirty=false;lsSet(SD,"0");if(unlocked)renderAdmin()}
+async function syncNow(manual){if(!sy||syBusy)return;syBusy=true;
+ try{const rem=await syGet(),lr=+lsGet(SR)||0,rr=(rem&&rem.rev)||0;
+  if(rem&&rr>lr){
+   if(dirty&&!confirm("Another device saved newer data, and you also have changes on this device.\n\nOK = use the other device's data (your recent changes here are lost).\nCancel = keep this device's data and overwrite the shared copy."))await syPush(rr);
+   else syTake(rem)}
+  else if(dirty||!rem)await syPush(rr);
+  syMsg("Synced at "+new Date().toLocaleTimeString()+".",true)}
+ catch(e){syMsg(e.message)}finally{syBusy=false}}
+window.__syNow=()=>syncNow(false);
+window.__sy=()=>{dirty=true;lsSet(SD,"1");if(!sy)return;clearTimeout(syT);syT=setTimeout(()=>syncNow(false),1500)};
+setInterval(()=>{if(sy&&unlocked)syncNow(false)},30000);
+$("#syn").onclick=()=>syncNow(true);
+$("#syx").onclick=()=>{if(!confirm("Disconnect this device? Its data stays here, but it stops syncing."))return;sy=null;lsSet(SY,"");syUi();syMsg("Disconnected.",true)};
+$("#syc").onclick=async()=>{const key=$("#syk").value.trim(),db=$("#syd").value.trim(),em=$("#sye").value.trim(),pw=$("#syp").value;
+ if(!key||!/^https:\/\//.test(db)||!em||!pw){syMsg("Fill in all four boxes. The database URL starts with https://");return}
+ try{const r=await fetch("https://identitytoolkit.googleapis.com/v1/accounts:signInWithPassword?key="+encodeURIComponent(key),{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({email:em,password:pw,returnSecureToken:true})});
+  const j=await r.json();if(!r.ok)throw Error("Sign-in failed: "+String((j.error&&j.error.message)||r.status).replace(/_/g," ").toLowerCase());
+  sy={key,db,email:em,id:j.idToken,refresh:j.refreshToken,exp:Date.now()+(+j.expiresIn)*1000};lsSet(SY,JSON.stringify(sy));$("#syp").value="";
+  const rem=await syGet(),has=D.savings.length||D.loans.length;
+  if(rem&&rem.data){if(has&&!confirm("The shared copy already has data. OK = replace the data on this device with it. Cancel = stop.")){sy=null;lsSet(SY,"");syUi();return}syTake(rem)}
+  else await syPush(0);
+  syUi();syMsg("Connected. This device is now synced.",true)}
+ catch(e){sy=null;lsSet(SY,"");syUi();syMsg(e.message)}};
+if(sy){$("#syk").value=sy.key;$("#syd").value=sy.db;$("#sye").value=sy.email}
+syUi();
 $("#alock").onclick=()=>{$("#links a[href='#admin']").textContent="Admin";unlocked=false;$("#adBox").hidden=true;$("#pinf").hidden=false;pinUi()};
 /* Non-member loans show "Referred by"; member loans show the member list */
 $("#nt").onchange=()=>{const n=$("#nt").value==="nonmember";$("#nnw").hidden=!n;$("#nbw").hidden=n};

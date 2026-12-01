@@ -45,21 +45,6 @@
   {
    "member": "BRENDA KARANI",
    "amount": 100,
-   "date": "2026-09-28"
-  },
-  {
-   "member": "BRENDA KARANI",
-   "amount": 100,
-   "date": "2026-10-14"
-  },
-  {
-   "member": "BRENDA KARANI",
-   "amount": 100,
-   "date": "2026-10-28"
-  },
-  {
-   "member": "BRENDA KARANI",
-   "amount": 100,
    "date": "2026-11-28"
   },
   {
@@ -68,14 +53,19 @@
    "date": "2026-11-14"
   },
   {
-   "member": "TONY BUNYOLIA",
+   "member": "BRENDA KARANI",
    "amount": 100,
-   "date": "2026-09-28"
+   "date": "2026-10-28"
   },
   {
-   "member": "TONY BUNYOLIA",
+   "member": "BRENDA KARANI",
    "amount": 100,
    "date": "2026-10-14"
+  },
+  {
+   "member": "BRENDA KARANI",
+   "amount": 100,
+   "date": "2026-09-28"
   },
   {
    "member": "TONY BUNYOLIA",
@@ -83,69 +73,69 @@
    "date": "2026-10-28"
   },
   {
-   "member": "JOB WAFULA",
-   "amount": 100,
-   "date": "2026-10-28"
-  },
-  {
-   "member": "JOB WAFULA",
+   "member": "TONY BUNYOLIA",
    "amount": 100,
    "date": "2026-10-14"
   },
   {
-   "member": "JOB WAFULA",
-   "amount": 100,
-   "date": "2026-10-14"
-  },
-  {
-   "member": "JOB WAFULA",
+   "member": "TONY BUNYOLIA",
    "amount": 100,
    "date": "2026-09-28"
   },
   {
    "member": "JOB WAFULA",
-   "amount": 100,
-   "date": "2026-11-14"
-  },
-  {
-   "member": "JOB WAFULA",
-   "amount": 100,
-   "date": "2026-11-28"
-  },
-  {
-   "member": "CONSOLATA WAFULA",
-   "amount": 100,
-   "date": "2026-11-28"
-  },
-  {
-   "member": "CONSOLATA WAFULA",
-   "amount": 100,
-   "date": "2026-11-14"
-  },
-  {
-   "member": "CONSOLATA WAFULA",
-   "amount": 100,
-   "date": "2026-10-14"
-  },
-  {
-   "member": "CONSOLATA WAFULA",
-   "amount": 100,
-   "date": "2026-10-28"
-  },
-  {
-   "member": "CONSOLATA WAFULA",
-   "amount": 100,
-   "date": "2026-09-28"
-  },
-  {
-   "member": "CONSOLATA WAFULA",
    "amount": 100,
    "date": "2026-12-14"
   },
   {
+   "member": "JOB WAFULA",
+   "amount": 100,
+   "date": "2026-11-28"
+  },
+  {
+   "member": "JOB WAFULA",
+   "amount": 100,
+   "date": "2026-11-14"
+  },
+  {
+   "member": "JOB WAFULA",
+   "amount": 100,
+   "date": "2026-10-28"
+  },
+  {
+   "member": "JOB WAFULA",
+   "amount": 100,
+   "date": "2026-10-14"
+  },
+  {
+   "member": "JOB WAFULA",
+   "amount": 100,
+   "date": "2026-09-28"
+  },
+  {
    "member": "CONSOLATA WAFULA",
    "amount": 100,
-   "date": "2026-12-14"
+   "date": "2026-11-28"
+  },
+  {
+   "member": "CONSOLATA WAFULA",
+   "amount": 100,
+   "date": "2026-11-14"
+  },
+  {
+   "member": "CONSOLATA WAFULA",
+   "amount": 100,
+   "date": "2026-10-28"
+  },
+  {
+   "member": "CONSOLATA WAFULA",
+   "amount": 100,
+   "date": "2026-10-14"
+  },
+  {
+   "member": "CONSOLATA WAFULA",
+   "amount": 100,
+   "date": "2026-09-28"
   },
   {
    "member": "STACY SASI",
@@ -175,12 +165,12 @@
   {
    "member": "MERCY WAFULA",
    "amount": 100,
-   "date": "2026-09-28"
+   "date": "2026-11-28"
   },
   {
    "member": "MERCY WAFULA",
    "amount": 100,
-   "date": "2026-10-14"
+   "date": "2026-11-14"
   },
   {
    "member": "MERCY WAFULA",
@@ -190,17 +180,12 @@
   {
    "member": "MERCY WAFULA",
    "amount": 100,
-   "date": "2026-11-14"
+   "date": "2026-10-14"
   },
   {
    "member": "MERCY WAFULA",
    "amount": 100,
-   "date": "2026-11-14"
-  },
-  {
-   "member": "GLORIA SANIA",
-   "amount": 100,
-   "date": "2026-11-14"
+   "date": "2026-09-28"
   },
   {
    "member": "GLORIA SANIA",
@@ -215,12 +200,7 @@
   {
    "member": "GLORIA SANIA",
    "amount": 100,
-   "date": "2026-10-14"
-  },
-  {
-   "member": "GLORIA SANIA",
-   "amount": 100,
-   "date": "2026-09-14"
+   "date": "2026-11-14"
   },
   {
    "member": "GLORIA SANIA",
@@ -228,14 +208,14 @@
    "date": "2026-10-28"
   },
   {
-   "member": "BENARD MULUNDA",
-   "amount": 100,
-   "date": "2026-10-28"
-  },
-  {
-   "member": "BENARD MULUNDA",
+   "member": "GLORIA SANIA",
    "amount": 100,
    "date": "2026-10-14"
+  },
+  {
+   "member": "GLORIA SANIA",
+   "amount": 100,
+   "date": "2026-09-28"
   },
   {
    "member": "BENARD MULUNDA",
@@ -250,22 +230,22 @@
   {
    "member": "BENARD MULUNDA",
    "amount": 100,
-   "date": "2026-09-28"
+   "date": "2026-10-28"
   },
   {
-   "member": "DICKSON JUMA",
-   "amount": 100,
-   "date": "2026-09-28"
-  },
-  {
-   "member": "DICKSON JUMA",
+   "member": "BENARD MULUNDA",
    "amount": 100,
    "date": "2026-10-14"
   },
   {
+   "member": "BENARD MULUNDA",
+   "amount": 100,
+   "date": "2026-09-28"
+  },
+  {
    "member": "DICKSON JUMA",
    "amount": 100,
-   "date": "2026-10-28"
+   "date": "2026-11-28"
   },
   {
    "member": "DICKSON JUMA",
@@ -275,7 +255,17 @@
   {
    "member": "DICKSON JUMA",
    "amount": 100,
-   "date": "2026-11-28"
+   "date": "2026-10-28"
+  },
+  {
+   "member": "DICKSON JUMA",
+   "amount": 100,
+   "date": "2026-10-14"
+  },
+  {
+   "member": "DICKSON JUMA",
+   "amount": 100,
+   "date": "2026-09-28"
   },
   {
    "member": "JOB WALELA",
@@ -351,21 +341,14 @@
    "member": "JOB WALELA",
    "amount": 150,
    "date": "2026-09-28"
+  },
+  {
+   "member": "CONSOLATA WAFULA",
+   "amount": 100,
+   "date": "2026-12-14"
   }
  ],
  "loans": [
-  {
-   "type": "member",
-   "borrower": "BRENDA KARANI",
-   "referredBy": "",
-   "amount": 500,
-   "interest": 50,
-   "commission": 0,
-   "requestedOn": "2026-11-30",
-   "dueOn": "2026-11-21",
-   "paidOn": "2026-11-30",
-   "status": "repaid"
-  },
   {
    "type": "member",
    "borrower": "TONY BUNYOLIA",
@@ -401,18 +384,6 @@
    "dueOn": "2026-11-17",
    "paidOn": "",
    "status": "approved"
-  },
-  {
-   "type": "member",
-   "borrower": "TONY BUNYOLIA",
-   "referredBy": "",
-   "amount": 500,
-   "interest": 50,
-   "commission": 0,
-   "requestedOn": "2026-11-30",
-   "dueOn": "2026-10-16",
-   "paidOn": "",
-   "status": "rejected"
   },
   {
    "type": "member",

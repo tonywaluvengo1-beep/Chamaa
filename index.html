@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Best Investment Sacco [BIS] - Save together, borrow fairly</title>
 <meta name="description" content="Best Investment Sacco [BIS], a savings group: personal savings, member and non-member loans, referral earnings and a transparent admin ledger.">
-<!-- Favicon: same coin-stack logo as the menu bar, as an inline SVG data URI -->
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2307110d'/%3E%3Cellipse cx='16' cy='22' rx='9' ry='4' fill='none' stroke='%2334d399' stroke-width='2'/%3E%3Cellipse cx='16' cy='16' rx='9' ry='4' fill='none' stroke='%2334d399' stroke-width='2'/%3E%3Cellipse cx='16' cy='10' rx='9' ry='4' fill='%2334d399'/%3E%3C/svg%3E">
+<!-- Favicon: same BIS logo as the menu bar, as an inline SVG data URI -->
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2334d399'/%3E%3Ctext x='16' y='20' text-anchor='middle' font-family='Arial,Helvetica,sans-serif' font-weight='800' font-size='13' fill='%2304130c' textLength='23' lengthAdjust='spacingAndGlyphs'%3EBIS%3C/text%3E%3Cpath d='M8 25h16' stroke='%2304130c' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E">
 <style>
 /* ===== Design tokens: one accent colour, few sizes ===== */
 :root{--bg:#07110d;--bg2:#0c1a14;--ink:#eaf3ee;--mut:#9bb3a7;--acc:#34d399;--acc2:#a7f3d0;--line:rgba(255,255,255,.1);--glass:rgba(255,255,255,.05);--r:18px}
@@ -145,6 +145,19 @@ footer a:hover{color:var(--acc)}
 .copy{margin-top:40px;color:var(--mut);font-size:.875rem}
 .steps{padding-left:22px;color:var(--mut)}.steps li{margin:8px 0}
 .copied{color:var(--acc);font-size:.875rem;min-height:1.2em;margin-top:8px}
+.late td{color:#fca5a5}
+.pill.overdue{color:#fff;background:#dc2626;border-color:#dc2626}
+.pr-only{display:none}
+/* Printing: only the member's account is printed, in black on white */
+@media print{
+ nav,header,section:not(#portal),footer,#portal .rv,#pf,#lf,#grpw,.btn,#lsend{display:none!important}
+ body,#portal{background:#fff!important;color:#000!important}
+ #portal{padding:0!important}
+ #acct{margin-top:0!important}
+ #acct *{color:#000!important;background:none!important;box-shadow:none!important;transform:none!important;backdrop-filter:none!important}
+ #acct .card,#acct .tw{border:1px solid #888!important}
+ .pr-only{display:block!important}
+}
 [hidden]{display:none!important}
 /* ===== Reduced motion: switch big animations off ===== */
 /* Phones: the blur behind cards is costly, so switch it off there */
@@ -161,8 +174,8 @@ footer a:hover{color:var(--acc)}
 
 <nav id="nav"><div class="wrap nb">
  <a href="#home" class="logo" aria-label="Best Investment Sacco home">
-  <!-- Logo: a stack of coins, same drawing as the favicon -->
-  <svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#0c1a14" stroke="rgba(255,255,255,.12)"/><ellipse cx="16" cy="22" rx="9" ry="4" fill="none" stroke="#34d399" stroke-width="2"/><ellipse cx="16" cy="16" rx="9" ry="4" fill="none" stroke="#34d399" stroke-width="2"/><ellipse cx="16" cy="10" rx="9" ry="4" fill="#34d399"/></svg>
+  <!-- Logo: BIS letters on a green tile, same drawing as the favicon -->
+  <svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#34d399"/><text x="16" y="20" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-weight="800" font-size="13" fill="#04130c" textLength="23" lengthAdjust="spacingAndGlyphs">BIS</text><path d="M8 25h16" stroke="#04130c" stroke-width="2" stroke-linecap="round"/></svg>
   Best Investment Sacco
  </a>
  <div class="links" id="links">
@@ -280,14 +293,17 @@ footer a:hover{color:var(--acc)}
   <button class="btn pri" id="pbtn" style="margin-top:12px">View my account</button>
  </form>
  <div id="acct" hidden style="margin-top:34px">
+  <div class="pr-only"><h2>Best Investment Sacco [BIS]</h2><p>Member statement for <b id="stn"></b>, printed on <span id="std"></span></p></div>
   <div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center;margin-bottom:22px">
-   <h3 style="margin:0">Welcome, <span id="pn"></span></h3><button class="btn sm" id="pout">Close account</button>
+   <h3 style="margin:0">Welcome, <span id="pn"></span></h3><div class="btns" style="margin:0"><button class="btn sm" id="pprint">Print or save statement</button><button class="btn sm" id="pout">Close account</button></div>
   </div>
   <div class="grid" style="margin-bottom:22px">
    <div class="card"><p>My savings</p><div class="big" id="pSav">-</div></div>
    <div class="card"><p>Total borrowed to date</p><div class="big" id="pBor">-</div></div>
    <div class="card"><p>Referral earnings</p><div class="big" id="pRef">-</div></div>
+   <div class="card"><p>Next saving due</p><div class="big" id="pDue" style="font-size:1.75rem">-</div><p style="font-size:.9rem">Ksh 100 on the 14th and 28th of each month</p></div>
   </div>
+  <div class="btns" id="grpw" hidden style="margin:0 0 22px"><a class="btn pri" id="grpa" target="_blank" rel="noopener">Join our WhatsApp group</a></div>
   <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(300px,1fr));align-items:start">
    <form class="card" id="lf" novalidate>
     <h3>Request a loan</h3>
@@ -299,7 +315,7 @@ footer a:hover{color:var(--acc)}
     <button class="btn pri" style="margin-top:12px">Prepare request</button>
     <div id="lsend"></div>
    </form>
-   <div class="card"><h3>My savings entries</h3><div class="tw"><table><thead><tr><th>Date</th><th>Amount</th></tr></thead><tbody id="pSt"></tbody></table></div></div>
+   <div class="card"><h3>My savings entries</h3><div class="tw"><table><thead><tr><th>Date</th><th>Type</th><th>Amount</th></tr></thead><tbody id="pSt"></tbody></table></div></div>
   </div>
   <h3 style="margin-top:34px">My loans</h3>
   <div class="tw"><table><thead><tr><th>Borrower</th><th>Amount</th><th>Interest</th><th>Requested</th><th>Due</th><th>Paid</th><th>Status</th></tr></thead><tbody id="pLn"></tbody></table></div>
@@ -329,6 +345,7 @@ footer a:hover{color:var(--acc)}
     <h3>Record savings</h3>
     <label for="sm">Member</label><select id="sm"></select>
     <div class="row2"><div><label for="sa">Amount</label><input id="sa" type="number" min="1"></div><div><label for="sd">Date</label><input id="sd" type="date"></div></div>
+    <label for="sk">Type</label><select id="sk"><option value="saving">Savings (Ksh 100 on 14th and 28th)</option><option value="initial">Joining amount (Ksh 150)</option></select>
     <div class="err" id="se"></div>
     <div class="btns"><button class="btn pri" id="sb">Save entry</button><button type="button" class="btn" id="sc" hidden>Cancel edit</button></div>
    </form>
@@ -354,13 +371,24 @@ footer a:hover{color:var(--acc)}
     <label for="xi">Restore from a file</label><input id="xi" type="file" accept="application/json,.json">
     <div class="err" id="xe"></div>
    </div>
+   <div class="card">
+    <h3>Settings</h3>
+    <p>The WhatsApp group link is shown only to members after they log in with their PIN. Download a new data.json after changing it.</p>
+    <label for="gl">WhatsApp group link</label><input id="gl" type="url" placeholder="https://chat.whatsapp.com/..." autocomplete="off">
+    <label for="gs">Savings started on (the first 14th or 28th counts from this date)</label><input id="gs" type="date">
+    <div class="err" id="gse"></div><button class="btn pri sm" id="gsb" style="margin-top:12px">Save settings</button>
+   </div>
   </div>
+  <h3 style="margin-top:34px">Contributions: joining amount and the 14th / 28th savings</h3>
+  <p id="ctInfo" style="margin-top:6px"></p>
+  <div class="tw"><table><thead><tr><th>Member</th><th>Joining Ksh 150</th><th>Savings paid</th><th>Status</th><th>Action</th></tr></thead><tbody id="aCt"></tbody></table></div>
   <h3 style="margin-top:34px">Members, PINs and savings</h3>
   <div class="btns"><button class="btn pri sm" id="gp">Generate missing PINs</button></div><div class="err" id="gpe"></div>
   <div class="tw"><table><thead><tr><th>Member</th><th>Phone</th><th>PIN</th><th>Total saved</th><th>Action</th></tr></thead><tbody id="aMem"></tbody></table></div>
   <h3 style="margin-top:34px">All savings entries</h3>
-  <div class="tw"><table><thead><tr><th>Member</th><th>Amount</th><th>Date</th><th>Action</th></tr></thead><tbody id="aSv"></tbody></table></div>
+  <div class="tw"><table><thead><tr><th>Member</th><th>Type</th><th>Amount</th><th>Date</th><th>Action</th></tr></thead><tbody id="aSv"></tbody></table></div>
   <h3 style="margin-top:34px">All loans</h3>
+  <div class="err" id="od"></div>
   <div class="tw"><table><thead><tr><th>Borrower</th><th>Type</th><th>Referred by</th><th>Amount</th><th>Interest</th><th>Requested</th><th>Due</th><th>Paid</th><th>Status</th><th>Action</th></tr></thead><tbody id="aLn"></tbody></table></div>
   <div class="btns"><button class="btn sm" id="alock">Lock admin</button></div>
  </div>
@@ -400,14 +428,13 @@ footer a:hover{color:var(--acc)}
   <label for="cm">Message</label><textarea id="cm"></textarea><div class="err" id="e3"></div>
   <button class="btn pri" style="margin-top:14px">Send on WhatsApp</button><div class="err" id="cs"></div>
  </form>
- <div class="btns rv"><a class="btn" href="https://chat.whatsapp.com/ICMh2lD7PzIIDioMfFdR6z?s=sh&amp;p=a&amp;iam=2" target="_blank" rel="noopener">Join our WhatsApp group</a></div>
 </div></section>
 
 <footer><div class="wrap">
  <div class="fg">
   <div><a href="#home" class="logo" style="padding:0">Best Investment Sacco</a><p style="margin-top:12px">BIS: saving together, lending fairly and growing as one group.</p></div>
   <div><h4>Explore</h4><a href="#about">About</a><a href="#how">How it works</a><a href="#rates">Rates</a><a href="#faq">FAQ</a></div>
-  <div><h4>Members</h4><a href="#portal">Member portal</a><a href="#pay">Pay by M-Pesa</a><a href="#rules">Rules</a><a href="#admin">Admin</a><a href="#contact">Contact</a><a href="https://chat.whatsapp.com/ICMh2lD7PzIIDioMfFdR6z?s=sh&amp;p=a&amp;iam=2" target="_blank" rel="noopener">WhatsApp group</a></div>
+  <div><h4>Members</h4><a href="#portal">Member portal</a><a href="#pay">Pay by M-Pesa</a><a href="#rules">Rules</a><a href="#admin">Admin</a><a href="#contact">Contact</a></div>
   <div><h4>Officials</h4><a href="tel:0115927722">Chairman: 0115927722</a><a href="tel:0796867678">Secretary: 0796867678</a><a href="tel:0797211277">Treasurer: 0797211277</a></div>
  </div>
  <div class="copy">&copy; <span id="yr"></span> Best Investment Sacco [BIS]. All rights reserved.</div>
@@ -418,7 +445,20 @@ footer a:hover{color:var(--acc)}
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const RM=matchMedia("(prefers-reduced-motion: reduce)").matches;   // true when the visitor wants less motion
 const money=n=>"KSh "+Math.round(Number(n)||0).toLocaleString("en-KE");
-const today=()=>new Date().toISOString().slice(0,10);
+const pad=n=>String(n).padStart(2,"0");
+const iso=d=>d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate());   // local date, not UTC
+const today=()=>iso(new Date());
+const plus14=()=>{const d=new Date();d.setDate(d.getDate()+14);return iso(d)};   // loans are due in two weeks
+const fmtDate=t=>new Date(t+"T00:00:00").toLocaleDateString("en-GB",{day:"numeric",month:"short",year:"numeric"});
+/* Savings are due on the 14th and 28th of every month */
+function dueDates(from,to){const out=[];let[y,m]=from.split("-").map(Number);
+ for(let k=0;k<600;k++){for(const d of[14,28]){const t=y+"-"+pad(m)+"-"+d;if(t>=from&&t<=to)out.push(t)}
+  if(y+"-"+pad(m)+"-28">to)break;m++;if(m>12){m=1;y++}}
+ return out}
+function nextDue(from){let[y,m]=from.split("-").map(Number);
+ for(let k=0;k<3;k++){for(const d of[14,28]){const t=y+"-"+pad(m)+"-"+d;if(t>=from)return t}m++;if(m>12){m=1;y++}}}
+/* A loan that was approved and is past its due date is overdue */
+const eff=r=>r.status==="approved"&&r.dueOn&&r.dueOn<today()?"overdue":r.status;
 const sum=(a,f)=>a.reduce((s,x)=>s+(Number(f(x))||0),0);
 const same=(a,b)=>String(a||"").trim().toLowerCase()===String(b||"").trim().toLowerCase();
 /* Build a DOM element safely: text goes in as text, never as HTML */
@@ -524,15 +564,15 @@ $("#payf").addEventListener("submit",e=>{e.preventDefault();
 /* ---------- Data: saved in this browser (admin) or read from data.json (members) ---------- */
 const KEY="umoja-chamaa-v1",PK=KEY+"-pin";
 const SEED=["BRENDA KARANI","TONY BUNYOLIA","JOB WAFULA","CONSOLATA WAFULA","STACY SASI","MERCY WAFULA","GLORIA SANIA","BENARD MULUNDA","DICKSON JUMA","JOB WALELA"];
-let D={members:SEED.map(n=>({name:n,phone:"",pin:""})),savings:[],loans:[]},LOCAL=false;   // LOCAL = this browser holds the admin's own full data
+let D={members:SEED.map(n=>({name:n,phone:"",pin:""})),savings:[],loans:[],settings:{group:"",start:""}},LOCAL=false;   // LOCAL = this browser holds the admin's own full data
 const lsGet=k=>{try{return localStorage.getItem(k)}catch(e){return null}};
 const lsSet=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
 const save=()=>{LOCAL=true;lsSet(KEY,JSON.stringify(D))};   // saving makes this browser the admin copy
 async function load(){
  const s=lsGet(KEY);                                   // admin's own copy wins
- if(s){try{D=JSON.parse(s);LOCAL=true;D.members.forEach(m=>{m.pin=m.pin||"";delete m.k});return}catch(e){}}
+ if(s){try{D=JSON.parse(s);LOCAL=true;D.settings=D.settings||{group:"",start:""};D.members.forEach(m=>{m.pin=m.pin||"";delete m.k});return}catch(e){}}
  /* members read the published file: names plus one locked record each */
- try{const r=await fetch("data.json",{cache:"no-store"});if(r.ok){const j=await r.json();D={members:(j.members||[]).map(m=>({name:m.name,s:m.s,i:m.i,c:m.c})),savings:[],loans:[]}}}catch(e){}
+ try{const r=await fetch("data.json",{cache:"no-store"});if(r.ok){const j=await r.json();D={members:(j.members||[]).map(m=>({name:m.name,s:m.s,i:m.i,c:m.c})),savings:[],loans:[],settings:{group:"",start:""}}}}catch(e){}
 }
 const counts=l=>l.status==="approved"||l.status==="repaid";
 const pill=s=>h("span",{class:"pill "+s},s);
@@ -557,18 +597,21 @@ const rndPin=()=>{for(;;){const a=new Uint32Array(1);crypto.getRandomValues(a);c
 
 /* ---------- Member portal ---------- */
 let cur=null,AC={savings:[],loans:[]};   // AC = the signed-in member's own records
-const forMember=n=>({savings:D.savings.filter(r=>same(r.member,n)),loans:D.loans.filter(r=>same(r.borrower,n)||same(r.referredBy,n))});
+const forMember=n=>({savings:D.savings.filter(r=>same(r.member,n)),loans:D.loans.filter(r=>same(r.borrower,n)||same(r.referredBy,n)),grp:(D.settings&&D.settings.group)||""});
 function renderMember(){
  const mine=AC.savings.filter(r=>same(r.member,cur)).sort((a,b)=>b.date.localeCompare(a.date));
  const ln=AC.loans.filter(r=>same(r.borrower,cur)||same(r.referredBy,cur));
- $("#pn").textContent=cur;
+ $("#pn").textContent=cur;$("#stn").textContent=cur;$("#std").textContent=fmtDate(today());
+ $("#pDue").textContent=fmtDate(nextDue(today()));
+ const g=AC.grp,gok=typeof g==="string"&&g.startsWith("https://chat.whatsapp.com/");   // the link only exists inside the locked record
+ $("#grpw").hidden=!gok;if(gok)$("#grpa").href=g;
  $("#pSav").textContent=money(sum(mine,r=>r.amount));
  $("#pBor").textContent=money(sum(ln.filter(r=>counts(r)&&r.type==="member"&&same(r.borrower,cur)),r=>r.amount));
  $("#pRef").textContent=money(sum(ln.filter(r=>counts(r)&&same(r.referredBy,cur)),r=>r.commission));
  const st=$("#pSt");st.replaceChildren();
- row(st,mine.map(r=>h("tr",{},h("td",{},r.date),h("td",{},money(r.amount)))),"No savings recorded yet.",2);
+ row(st,mine.map(r=>h("tr",{},h("td",{},r.date),h("td",{},r.kind==="initial"?"Joining":"Savings"),h("td",{},money(r.amount)))),"No savings recorded yet.",3);
  const lb=$("#pLn");lb.replaceChildren();
- row(lb,ln.map(r=>h("tr",{},h("td",{},r.borrower),h("td",{},money(r.amount)),h("td",{},money(r.interest)),h("td",{},r.requestedOn),h("td",{},r.dueOn),h("td",{},r.paidOn||"-"),h("td",{},pill(r.status)))),"No loans yet.",7);
+ row(lb,ln.map(r=>h("tr",{},h("td",{},r.borrower),h("td",{},money(r.amount)),h("td",{},money(r.interest)),h("td",{},r.requestedOn),h("td",{},r.dueOn),h("td",{},r.paidOn||"-"),h("td",{},pill(eff(r))))),"No loans yet.",7);
 }
 $("#pf").addEventListener("submit",async e=>{e.preventDefault();
  const m=D.members.find(x=>x.name===$("#pm").value),er=$("#pe"),pin=$("#pk").value.trim(),btn=$("#pbtn");er.className="err";
@@ -587,6 +630,7 @@ $("#pf").addEventListener("submit",async e=>{e.preventDefault();
  }
  cur=m.name;er.textContent="";$("#acct").hidden=false;renderMember();$("#acct").scrollIntoView({behavior:RM?"auto":"smooth"});
 });
+$("#pprint").onclick=()=>print();
 $("#pout").onclick=()=>{cur=null;AC={savings:[],loans:[]};$("#acct").hidden=true;$("#pk").value="";$("#lsend").replaceChildren()};
 $("#lt").onchange=()=>$("#nmw").hidden=$("#lt").value!=="nonmember";
 /* A member can't write to a shared database, so the request is sent to the secretary */
@@ -614,7 +658,7 @@ $("#alock").onclick=()=>{unlocked=false;$("#adBox").hidden=true;$("#pinf").hidde
 /* Non-member loans show "Referred by"; member loans show the member list */
 $("#nt").onchange=()=>{const n=$("#nt").value==="nonmember";$("#nnw").hidden=!n;$("#nbw").hidden=n};
 function renderAdmin(){
- $("#pinf").hidden=true;$("#adBox").hidden=false;bkUi();
+ $("#pinf").hidden=true;$("#adBox").hidden=false;bkUi();renderTracker();fillSettings();
  ["#sm","#nb","#nr","#pm"].forEach(s=>fillSel($(s),true));
  const ok=D.loans.filter(counts),im=sum(ok.filter(x=>x.type==="member"),x=>x.interest),inn=sum(ok.filter(x=>x.type==="nonmember"),x=>x.interest);
  $("#aTot").textContent=money(sum(D.savings,r=>r.amount));$("#aLent").textContent=money(sum(ok,x=>x.amount));
@@ -628,35 +672,42 @@ function renderAdmin(){
   return h("tr",{},h("td",{},x.name),h("td",{},x.phone||"-"),h("td",{},x.pin||"not set"),h("td",{},money(sum(D.savings.filter(r=>same(r.member,x.name)),r=>r.amount))),act)}),"No members.",5);
  /* Every savings entry, with Edit and Delete buttons so mistakes can be fixed */
  const sv=$("#aSv");sv.replaceChildren();
- row(sv,D.savings.map((r,i)=>h("tr",{},h("td",{},r.member),h("td",{},money(r.amount)),h("td",{},r.date),
+ row(sv,D.savings.map((r,i)=>h("tr",{},h("td",{},r.member),h("td",{},r.kind==="initial"?"Joining":"Savings"),h("td",{},money(r.amount)),h("td",{},r.date),
   h("td",{},h("button",{class:"btn sm",style:"margin-right:6px",onclick:()=>startEdit(i)},"Edit"),
-  h("button",{class:"btn sm",onclick:()=>{if(confirm("Delete this savings entry?")){D.savings.splice(i,1);stopEdit();save();renderAdmin()}}},"Delete")))),"No savings recorded yet.",4);
+  h("button",{class:"btn sm",onclick:()=>{if(confirm("Delete this savings entry?")){D.savings.splice(i,1);stopEdit();save();renderAdmin()}}},"Delete")))),"No savings recorded yet.",5);
+ const od=D.loans.filter(x=>eff(x)==="overdue");
+ $("#od").textContent=od.length?od.length+" overdue loan(s). Total owed: "+money(sum(od,x=>Number(x.amount)+Number(x.interest)))+".":"";
  const lb=$("#aLn");lb.replaceChildren();
  row(lb,D.loans.map(x=>{
   const act=h("td",{});
   const btn=(t,st,extra)=>h("button",{class:"btn sm",style:"margin-right:6px",onclick:()=>{x.status=st;Object.assign(x,extra||{});save();renderAdmin()}},t);
   if(x.status==="pending")act.append(btn("Approve","approved"),btn("Reject","rejected"));
   if(x.status==="approved")act.append(btn("Mark repaid","repaid",{paidOn:today()}));
+  if(eff(x)==="overdue"){   // WhatsApp reminder: to the member, or to the guarantor for a non-member loan
+   const who=x.type==="member"?x.borrower:x.referredBy,pm=D.members.find(m=>same(m.name,who)),tot=Number(x.amount)+Number(x.interest);
+   const msg=x.type==="member"?"Hello "+x.borrower+", a reminder from Best Investment Sacco: your loan of "+money(x.amount)+" plus interest of "+money(x.interest)+" (total "+money(tot)+") was due on "+fmtDate(x.dueOn)+". Please pay to Paybill 522522, account number 1315329506, then confirm on our website. Thank you.":"Hello "+x.referredBy+", a reminder from Best Investment Sacco: the loan to "+x.borrower+" that you guarantee ("+money(tot)+" with interest) was due on "+fmtDate(x.dueOn)+". As guarantor you are liable if it is not paid. Please follow up. Paybill 522522, account number 1315329506.";
+   const lk=pm?waTo(pm.phone,msg):"";if(lk)act.append(h("a",{class:"btn sm",style:"margin-right:6px",href:lk,target:"_blank",rel:"noopener"},"Remind"))}
   act.append(h("button",{class:"btn sm",style:"margin-right:6px",onclick:()=>startLoanEdit(D.loans.indexOf(x))},"Edit"));
   act.append(h("button",{class:"btn sm",onclick:()=>{if(confirm("Delete this loan?")){D.loans.splice(D.loans.indexOf(x),1);stopLoanEdit();save();renderAdmin()}}},"Delete"));
-  return h("tr",{},h("td",{},x.borrower),h("td",{},x.type==="member"?"Member":"Non-member"),h("td",{},x.referredBy||"-"),h("td",{},money(x.amount)),h("td",{},money(x.interest)),h("td",{},x.requestedOn),h("td",{},x.dueOn),h("td",{},x.paidOn||"-"),h("td",{},pill(x.status)),act)}),"No loans yet.",10);
+  return h("tr",{class:eff(x)==="overdue"?"late":""},h("td",{},x.borrower),h("td",{},x.type==="member"?"Member":"Non-member"),h("td",{},x.referredBy||"-"),h("td",{},money(x.amount)),h("td",{},money(x.interest)),h("td",{},x.requestedOn),h("td",{},x.dueOn),h("td",{},x.paidOn||"-"),h("td",{},pill(eff(x))),act)}),"No loans yet.",10);
  if(cur&&LOCAL){AC=forMember(cur);renderMember()}
 }
-$("#sd").value=today();
+$("#sd").value=today();$("#nd").value=plus14();$("#ld").value=plus14();
 $("#sf").addEventListener("submit",e=>{e.preventDefault();
  const n=$("#sm").value,a=+$("#sa").value,d=$("#sd").value,er=$("#se");er.className="err";
  if(!n||!(a>0)||!d){er.textContent="Choose a member, a positive amount and a date.";return}
- if(editSv>=0){D.savings[editSv]={member:n,amount:a,date:d};stopEdit()}   // editing: replace the old entry
- else D.savings.push({member:n,amount:a,date:d});                          // new entry
+ const kind=$("#sk").value;
+ if(editSv>=0){D.savings[editSv]={member:n,amount:a,date:d,kind};stopEdit()}   // editing: replace the old entry
+ else D.savings.push({member:n,amount:a,date:d,kind});                          // new entry
  save();er.className="err ok";er.textContent="Saved.";$("#sa").value="";renderAdmin();
 });
 /* Edit mode: load an entry into the form, then Update replaces it */
 let editSv=-1;
 function startEdit(i){const r=D.savings[i];editSv=i;
  if(![...$("#sm").options].some(o=>o.value===r.member))$("#sm").append(h("option",{value:r.member},r.member));
- $("#sm").value=r.member;$("#sa").value=r.amount;$("#sd").value=r.date;
+ $("#sm").value=r.member;$("#sa").value=r.amount;$("#sd").value=r.date;$("#sk").value=r.kind||"saving";
  $("#sb").textContent="Update entry";$("#sc").hidden=false;$("#sf").scrollIntoView({behavior:RM?"auto":"smooth"})}
-function stopEdit(){editSv=-1;$("#sa").value="";$("#sd").value=today();$("#sb").textContent="Save entry";$("#sc").hidden=true}
+function stopEdit(){editSv=-1;$("#sk").value="saving";$("#sa").value="";$("#sd").value=today();$("#sb").textContent="Save entry";$("#sc").hidden=true}
 $("#sc").onclick=stopEdit;
 $("#nf").addEventListener("submit",e=>{e.preventDefault();
  const t=$("#nt").value,a=+$("#na").value,d=$("#nd").value,er=$("#ne");er.className="err";
@@ -668,7 +719,7 @@ $("#nf").addEventListener("submit",e=>{e.preventDefault();
  const was=editLn>=0;
  if(was){const o=D.loans[editLn];L.requestedOn=o.requestedOn;L.paidOn=o.paidOn;L.status=o.status;D.loans[editLn]=L;stopLoanEdit()}   // editing: keep the old dates and status
  else D.loans.push(L);
- save();er.className="err ok";er.textContent=was?"Loan updated.":"Loan added as pending.";$("#na").value="";renderAdmin();
+ save();er.className="err ok";er.textContent=was?"Loan updated.":"Loan added as pending.";$("#na").value="";$("#nd").value=plus14();renderAdmin();
 });
 /* Loan edit mode: load a loan into the form, then Update replaces it */
 let editLn=-1;
@@ -679,7 +730,7 @@ function startLoanEdit(i){const r=D.loans[i];editLn=i;
  else{$("#nn").value=r.borrower;pickOpt($("#nr"),r.referredBy)}
  $("#na").value=r.amount;$("#nd").value=r.dueOn;
  $("#nsub").textContent="Update loan";$("#ncan").hidden=false;$("#nf").scrollIntoView({behavior:RM?"auto":"smooth"})}
-function stopLoanEdit(){editLn=-1;$("#na").value="";$("#nd").value="";$("#nn").value="";$("#nsub").textContent="Add loan";$("#ncan").hidden=true}
+function stopLoanEdit(){editLn=-1;$("#na").value="";$("#nd").value=plus14();$("#nn").value="";$("#nsub").textContent="Add loan";$("#ncan").hidden=true}
 $("#ncan").onclick=stopLoanEdit;
 $("#rf").addEventListener("submit",e=>{e.preventDefault();
  const er=$("#re");er.className="err";const lines=$("#rt").value.split("\n").map(x=>x.trim()).filter(Boolean);
@@ -701,6 +752,22 @@ $("#xp").onclick=async()=>{const er=$("#xe");er.className="err";
   er.textContent="data.json is ready."+(miss?" "+miss+" member(s) have no PIN yet, so they cannot open accounts.":"")}
  catch(x){er.className="err";er.textContent="Could not prepare data.json."}
  $("#xp").disabled=false};
+/* Contributions: joining amount, and savings against what is due since the start date */
+function renderTracker(){
+ const tb=$("#aCt");tb.replaceChildren();const st=D.settings.start,dues=st?dueDates(st,today()):[],exp=dues.length*100;
+ $("#ctInfo").textContent=st?dues.length+" due date(s) since "+fmtDate(st)+", so each member should have saved "+money(exp)+" by now. Next due: "+fmtDate(nextDue(today()))+".":"Set the date savings started in Settings below to see who is behind. The joining amount is checked already.";
+ row(tb,D.members.map(x=>{
+  const ent=D.savings.filter(r=>same(r.member,x.name)),init=sum(ent.filter(r=>r.kind==="initial"),r=>r.amount),paid=sum(ent.filter(r=>r.kind!=="initial"),r=>r.amount);
+  const joined=init>=150,gap=st?Math.max(0,exp-paid):0,late=gap>0||!joined;
+  const parts=[];if(!joined)parts.push("your joining amount of Ksh 150 is not yet paid");if(gap>0)parts.push("you are behind by "+money(gap)+" on your Ksh 100 savings (due on the 14th and 28th)");
+  const msg="Hello "+x.name+", a reminder from Best Investment Sacco: "+parts.join(" and ")+". Please pay to Paybill 522522, account number 1315329506, then confirm on our website. Thank you.";
+  const lk=late?waTo(x.phone,msg):"",act=h("td",{});if(lk)act.append(h("a",{class:"btn sm",href:lk,target:"_blank",rel:"noopener"},"Remind"));
+  return h("tr",{class:late?"late":""},h("td",{},x.name),h("td",{},joined?"Paid":"Not paid"),h("td",{},money(paid)+(st?" of "+money(exp):"")),h("td",{},st?(gap>0?"Behind "+money(gap):"Up to date"):"-"),act)}),"No members.",5);
+}
+function fillSettings(){$("#gl").value=D.settings.group||"";$("#gs").value=D.settings.start||""}
+$("#gsb").onclick=()=>{const g=$("#gl").value.trim(),st=$("#gs").value,er=$("#gse");er.className="err";
+ if(g&&!g.startsWith("https://chat.whatsapp.com/")){er.textContent="The link must start with https://chat.whatsapp.com/";return}
+ D.settings={group:g,start:st};save();renderAdmin();er.className="err ok";er.textContent="Saved. Download a new data.json so members get the group link."};
 /* Backup reminder: remembers when Full backup was last used and warns after 7 days */
 const BK=KEY+"-lastbackup";
 function bkUi(){const t=+lsGet(BK)||0,days=t?Math.floor((Date.now()-t)/864e5):0,has=D.savings.length||D.loans.length;
@@ -712,7 +779,7 @@ $("#bkb").onclick=()=>$("#xb").click();
 $("#xi").onchange=e=>{const f=e.target.files[0],er=$("#xe");er.className="err";if(!f)return;
  const r=new FileReader();r.onload=()=>{try{const j=JSON.parse(r.result);
   if(!Array.isArray(j.members)||!Array.isArray(j.savings)||!Array.isArray(j.loans))throw 0;
-  D={members:j.members.map(m=>({name:m.name,phone:m.phone||"",pin:m.pin||""})),savings:j.savings,loans:j.loans};LOCAL=true;save();er.className="err ok";er.textContent="File restored.";renderAdmin()}catch(x){er.textContent="That file is not a chamaa backup."}};r.readAsText(f)};
+  D={members:j.members.map(m=>({name:m.name,phone:m.phone||"",pin:m.pin||""})),savings:j.savings,loans:j.loans,settings:Object.assign({group:"",start:""},j.settings||{})};LOCAL=true;save();er.className="err ok";er.textContent="File restored.";renderAdmin()}catch(x){er.textContent="That file is not a chamaa backup."}};r.readAsText(f)};
 
 /* ---------- Start ---------- */
 pinUi();

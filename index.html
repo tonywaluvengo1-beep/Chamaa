@@ -286,7 +286,8 @@ footer a:hover{color:var(--acc)}
     <h3>Record savings</h3>
     <label for="sm">Member</label><select id="sm"></select>
     <div class="row2"><div><label for="sa">Amount</label><input id="sa" type="number" min="1"></div><div><label for="sd">Date</label><input id="sd" type="date"></div></div>
-    <div class="err" id="se"></div><button class="btn pri" style="margin-top:12px">Save entry</button>
+    <div class="err" id="se"></div>
+    <div class="btns"><button class="btn pri" id="sb">Save entry</button><button type="button" class="btn" id="sc" hidden>Cancel edit</button></div>
    </form>
    <form class="card" id="nf" novalidate>
     <h3>Record a loan request</h3>
@@ -294,7 +295,8 @@ footer a:hover{color:var(--acc)}
     <div id="nbw"><label for="nb">Member</label><select id="nb"></select></div>
     <div id="nnw" hidden><label for="nn">Non-member's name</label><input id="nn"><label for="nr">Referred by</label><select id="nr"></select></div>
     <div class="row2"><div><label for="na">Amount</label><input id="na" type="number" min="1"></div><div><label for="nd">Due date</label><input id="nd" type="date"></div></div>
-    <div class="err" id="ne"></div><button class="btn pri" style="margin-top:12px">Add loan</button>
+    <div class="err" id="ne"></div>
+    <div class="btns"><button class="btn pri" id="nsub">Add loan</button><button type="button" class="btn" id="ncan" hidden>Cancel edit</button></div>
    </form>
    <form class="card" id="rf" novalidate>
     <h3>Add members</h3><p>One per line: name, phone. An existing name gets its phone updated.</p>
@@ -543,24 +545,19 @@ function renderAdmin(){
  $("#aIm").textContent=money(im);$("#aIn").textContent=money(inn);$("#aIt").textContent=money(im+inn);$("#aRw").textContent=money(sum(ok,x=>x.commission));
  const tb=$("#aMem");tb.replaceChildren();
  row(tb,D.members.map(x=>h("tr",{},h("td",{},x.name),h("td",{},x.phone||"-"),h("td",{},money(sum(D.savings.filter(r=>same(r.member,x.name)),r=>r.amount))))),"No members.",3);
- /* Savings entries: newest first, each with Edit and Delete (edit uses simple pop-up boxes) */
- const sl=$("#aSv");sl.replaceChildren();
- row(sl,[...D.savings].reverse().map(x=>{
-  const act=h("td",{});
-  act.append(
-   h("button",{class:"btn sm",style:"margin-right:6px",onclick:()=>{
-    const a=prompt("New amount for "+x.member,x.amount);if(a===null)return;
-    const d=prompt("Date (YYYY-MM-DD)",x.date);if(d===null)return;
-    if(!(+a>0)||!/^\d{4}-\d{2}-\d{2}$/.test(d)){alert("Enter a positive amount and a date like 2026-11-30.");return}
-    x.amount=+a;x.date=d;save();renderAdmin()}},"Edit"),
-   h("button",{class:"btn sm",onclick:()=>{if(confirm("Delete this entry for "+x.member+"?")){D.savings.splice(D.savings.indexOf(x),1);save();renderAdmin()}}},"Delete"));
-  return h("tr",{},h("td",{},x.member),h("td",{},money(x.amount)),h("td",{},x.date),act)}),"No savings recorded yet.",4);
+ /* Every savings entry, with Edit and Delete buttons so mistakes can be fixed */
+ const sv=$("#aSv");sv.replaceChildren();
+ row(sv,D.savings.map((r,i)=>h("tr",{},h("td",{},r.member),h("td",{},money(r.amount)),h("td",{},r.date),
+  h("td",{},h("button",{class:"btn sm",style:"margin-right:6px",onclick:()=>startEdit(i)},"Edit"),
+  h("button",{class:"btn sm",onclick:()=>{if(confirm("Delete this savings entry?")){D.savings.splice(i,1);stopEdit();save();renderAdmin()}}},"Delete")))),"No savings recorded yet.",4);
  const lb=$("#aLn");lb.replaceChildren();
  row(lb,D.loans.map(x=>{
   const act=h("td",{});
   const btn=(t,st,extra)=>h("button",{class:"btn sm",style:"margin-right:6px",onclick:()=>{x.status=st;Object.assign(x,extra||{});save();renderAdmin()}},t);
   if(x.status==="pending")act.append(btn("Approve","approved"),btn("Reject","rejected"));
   if(x.status==="approved")act.append(btn("Mark repaid","repaid",{paidOn:today()}));
+  act.append(h("button",{class:"btn sm",style:"margin-right:6px",onclick:()=>startLoanEdit(D.loans.indexOf(x))},"Edit"));
+  act.append(h("button",{class:"btn sm",onclick:()=>{if(confirm("Delete this loan?")){D.loans.splice(D.loans.indexOf(x),1);stopLoanEdit();save();renderAdmin()}}},"Delete"));
   return h("tr",{},h("td",{},x.borrower),h("td",{},x.type==="member"?"Member":"Non-member"),h("td",{},x.referredBy||"-"),h("td",{},money(x.amount)),h("td",{},money(x.interest)),h("td",{},x.requestedOn),h("td",{},x.dueOn),h("td",{},x.paidOn||"-"),h("td",{},pill(x.status)),act)}),"No loans yet.",10);
  if(cur)renderMember();
 }
@@ -568,17 +565,41 @@ $("#sd").value=today();
 $("#sf").addEventListener("submit",e=>{e.preventDefault();
  const n=$("#sm").value,a=+$("#sa").value,d=$("#sd").value,er=$("#se");er.className="err";
  if(!n||!(a>0)||!d){er.textContent="Choose a member, a positive amount and a date.";return}
- D.savings.push({member:n,amount:a,date:d});save();er.className="err ok";er.textContent="Saved.";$("#sa").value="";renderAdmin();
+ if(editSv>=0){D.savings[editSv]={member:n,amount:a,date:d};stopEdit()}   // editing: replace the old entry
+ else D.savings.push({member:n,amount:a,date:d});                          // new entry
+ save();er.className="err ok";er.textContent="Saved.";$("#sa").value="";renderAdmin();
 });
+/* Edit mode: load an entry into the form, then Update replaces it */
+let editSv=-1;
+function startEdit(i){const r=D.savings[i];editSv=i;
+ if(![...$("#sm").options].some(o=>o.value===r.member))$("#sm").append(h("option",{value:r.member},r.member));
+ $("#sm").value=r.member;$("#sa").value=r.amount;$("#sd").value=r.date;
+ $("#sb").textContent="Update entry";$("#sc").hidden=false;$("#sf").scrollIntoView({behavior:RM?"auto":"smooth"})}
+function stopEdit(){editSv=-1;$("#sa").value="";$("#sd").value=today();$("#sb").textContent="Save entry";$("#sc").hidden=true}
+$("#sc").onclick=stopEdit;
 $("#nf").addEventListener("submit",e=>{e.preventDefault();
  const t=$("#nt").value,a=+$("#na").value,d=$("#nd").value,er=$("#ne");er.className="err";
  const member=$("#nb").value,nm=$("#nn").value.trim(),ref=$("#nr").value;
  if(t==="nonmember"&&nm.length<2){er.textContent="Enter the non-member's name.";return}
  if(!(a>0)||!d){er.textContent="Enter an amount and a due date.";return}
- const interest=Math.round(a*rate(t));
- D.loans.push({type:t,borrower:t==="member"?member:nm,referredBy:t==="nonmember"?ref:"",amount:a,interest,commission:t==="nonmember"?Math.round(interest*.1):0,requestedOn:today(),dueOn:d,paidOn:"",status:"pending"});
- save();er.className="err ok";er.textContent="Loan added as pending.";$("#na").value="";renderAdmin();
+ const interest=Math.round(a*rate(t));      // interest and referral reward are worked out again on every save
+ const L={type:t,borrower:t==="member"?member:nm,referredBy:t==="nonmember"?ref:"",amount:a,interest,commission:t==="nonmember"?Math.round(interest*.1):0,requestedOn:today(),dueOn:d,paidOn:"",status:"pending"};
+ const was=editLn>=0;
+ if(was){const o=D.loans[editLn];L.requestedOn=o.requestedOn;L.paidOn=o.paidOn;L.status=o.status;D.loans[editLn]=L;stopLoanEdit()}   // editing: keep the old dates and status
+ else D.loans.push(L);
+ save();er.className="err ok";er.textContent=was?"Loan updated.":"Loan added as pending.";$("#na").value="";renderAdmin();
 });
+/* Loan edit mode: load a loan into the form, then Update replaces it */
+let editLn=-1;
+function pickOpt(sel,v){if(![...sel.options].some(o=>o.value===v))sel.append(h("option",{value:v},v));sel.value=v}
+function startLoanEdit(i){const r=D.loans[i];editLn=i;
+ $("#nt").value=r.type;$("#nt").onchange();
+ if(r.type==="member")pickOpt($("#nb"),r.borrower);
+ else{$("#nn").value=r.borrower;pickOpt($("#nr"),r.referredBy)}
+ $("#na").value=r.amount;$("#nd").value=r.dueOn;
+ $("#nsub").textContent="Update loan";$("#ncan").hidden=false;$("#nf").scrollIntoView({behavior:RM?"auto":"smooth"})}
+function stopLoanEdit(){editLn=-1;$("#na").value="";$("#nd").value="";$("#nn").value="";$("#nsub").textContent="Add loan";$("#ncan").hidden=true}
+$("#ncan").onclick=stopLoanEdit;
 $("#rf").addEventListener("submit",e=>{e.preventDefault();
  const er=$("#re");er.className="err";const lines=$("#rt").value.split("\n").map(x=>x.trim()).filter(Boolean);
  if(!lines.length){er.textContent="Paste at least one line.";return}

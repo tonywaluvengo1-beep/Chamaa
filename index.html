@@ -228,7 +228,7 @@ footer a:hover{color:var(--acc)}
  <div class="panel on"><div class="card"><div class="num">01</div><h3>Save every month</h3><p>Pay your contribution to the treasurer. The admin records it against your name and it shows on your account page.</p></div></div>
  <div class="panel"><div class="card"><div class="num">02</div><h3>Request a loan</h3><p>Enter the amount and the date you will pay back. The request goes to the secretary, and officials approve or decline it.</p></div></div>
  <div class="panel"><div class="card"><div class="num">03</div><h3>Repay on time</h3><p>Pay the principal plus interest by your due date. The admin marks the loan repaid and the repayment date is saved.</p></div></div>
- <div class="panel"><div class="card"><div class="num">04</div><h3>Guarantee and earn</h3><p>Request a loan for a non-member and act as their guarantor. You are liable if it is not paid, and once it is approved you earn 10% of the interest charged on it.</p></div></div>
+ <div class="panel"><div class="card"><div class="num">04</div><h3>Guarantee and earn</h3><p>Request a loan for a non-member and act as their guarantor. You are liable if it is not paid, and once the loan is fully paid you earn 10% of the interest charged on it.</p></div></div>
 </div></section>
 
 <!-- 5. RATES + calculator -->
@@ -237,7 +237,7 @@ footer a:hover{color:var(--acc)}
  <div class="grid" style="margin-bottom:22px">
   <div class="card tilt rv"><div class="big">10%</div><h3>Member loans</h3><p>Members borrow at 10% interest on the amount borrowed.</p></div>
   <div class="card tilt rv"><div class="big">20%</div><h3>Non-member loans</h3><p>Friends and family of members can borrow at 20% interest.</p></div>
-  <div class="card tilt rv"><div class="big">10%</div><h3>Referral reward</h3><p>The member who guarantees a non-member's loan earns 10% of that loan's interest.</p></div>
+  <div class="card tilt rv"><div class="big">10%</div><h3>Referral reward</h3><p>The member who guarantees a non-member's loan earns 10% of that loan's interest, paid once the loan is fully repaid.</p></div>
  </div>
  <div class="card rv" style="max-width:640px">
   <h3>Loan calculator</h3>
@@ -258,9 +258,11 @@ footer a:hover{color:var(--acc)}
   <div class="card tilt rv"><div class="big">Ksh 100</div><h3>Savings twice a month</h3><p>Each member saves Ksh 100 twice a month, on the 14th and the 28th of every month.</p></div>
   <div class="card tilt rv"><div class="big">10%</div><h3>Loans to members</h3><p>Loans to members attract an interest of 10%. The loan amount and interest are paid within two weeks, unless negotiated.</p></div>
   <div class="card tilt rv"><div class="big">20%</div><h3>Loans to non-members</h3><p>Loans to non-members attract an interest of 20%, payable within two weeks unless negotiated. A non-member can negotiate to pay the loan in installments. A non-member must have a guarantor who is a member.</p></div>
-  <div class="card tilt rv"><div class="big">10%</div><h3>The guarantor</h3><p>The guarantor is liable for the loan to a non-member if it is not paid. The guarantor benefits 10% of the interest earned from that loan.</p></div>
+  <div class="card tilt rv"><div class="big">10%</div><h3>The guarantor</h3><p>The guarantor is liable for the loan to a non-member if it is not paid. The guarantor benefits 10% of the interest earned from that loan, paid once the loan is fully repaid.</p></div>
   <div class="card tilt rv"><div class="big" style="font-size:1.6rem">30 / 35 / 35</div><h3>Sharing member loan interest</h3><p>The interest on member loans is shared as follows:</p>
    <ul class="steps"><li><b>30%</b> to transaction cost and management</li><li><b>35%</b> to the member who took the loan</li><li><b>35%</b> shared equally among members</li></ul></div>
+  <div class="card tilt rv"><div class="big" style="font-size:1.6rem">10 / 20 / 70</div><h3>Sharing non-member loan interest</h3><p>The interest on non-member loans is shared as follows, once the loan is fully paid:</p>
+   <ul class="steps"><li><b>10%</b> to the guarantor</li><li><b>20%</b> to transaction costs and management</li><li><b>70%</b> shared equally among members</li></ul></div>
  </div>
 </div></section>
 
@@ -303,7 +305,7 @@ footer a:hover{color:var(--acc)}
   <div class="grid" style="margin-bottom:22px">
    <div class="card"><p>My savings</p><div class="big" id="pSav">-</div></div>
    <div class="card"><p>Total borrowed to date</p><div class="big" id="pBor">-</div></div>
-   <div class="card"><p>Referral earnings</p><div class="big" id="pRef">-</div></div>
+   <div class="card"><p>Referral earnings (loan fully paid)</p><div class="big" id="pRef">-</div><p id="pRefP" style="font-size:.85rem;margin-top:6px"></p></div>
    <div class="card"><p>Next saving due</p><div class="big" id="pDue" style="font-size:1.75rem">-</div><p style="font-size:.9rem">Ksh 100 on the 14th and 28th of each month</p></div>
   </div>
   <div class="btns" id="grpw" hidden style="margin:0 0 22px"><a class="btn pri" id="grpa" target="_blank" rel="noopener">Join our WhatsApp group</a></div>
@@ -320,6 +322,9 @@ footer a:hover{color:var(--acc)}
    </form>
    <div class="card"><h3>My savings entries</h3><div class="tw"><table><thead><tr><th>Date</th><th>Type</th><th>Amount</th></tr></thead><tbody id="pSt"></tbody></table></div></div>
   </div>
+  <h3 style="margin-top:34px">My share of loan interest</h3>
+  <p id="pShN" style="margin-top:6px;font-size:.9rem">Member loan interest: 30% costs and management, 35% to the borrower, 35% shared equally. Non-member loan interest, once the loan is fully paid: 10% to the guarantor, 20% costs and management, 70% shared equally.</p>
+  <div class="tw"><table><thead><tr><th>Item</th><th>Amount</th></tr></thead><tbody id="pSh"></tbody></table></div>
   <h3 style="margin-top:34px">My loans</h3>
   <div class="tw"><table><thead><tr><th>Borrower</th><th>Amount</th><th>Interest</th><th>Paid so far</th><th>Balance</th><th>Requested</th><th>Due</th><th>Repaid on</th><th>Status</th></tr></thead><tbody id="pLn"></tbody></table></div>
  </div>
@@ -342,7 +347,7 @@ footer a:hover{color:var(--acc)}
    <div class="card"><p>Member interest (10%)</p><div class="big" id="aIm">-</div></div>
    <div class="card"><p>Non-member interest (20%)</p><div class="big" id="aIn">-</div></div>
    <div class="card"><p>Total interest</p><div class="big" id="aIt">-</div></div>
-   <div class="card"><p>Referral rewards owed</p><div class="big" id="aRw">-</div></div>
+   <div class="card"><p>Referral rewards earned (loan fully paid)</p><div class="big" id="aRw">-</div><p id="aRwP" style="font-size:.85rem;margin-top:6px"></p></div>
   </div>
   <h3 style="margin-bottom:4px">Member loan interest sharing</h3>
   <p id="shInfo"></p>
@@ -351,6 +356,14 @@ footer a:hover{color:var(--acc)}
    <div class="card"><p>35% To the members who took loans</p><div class="big" id="aS35a">-</div></div>
    <div class="card"><p>35% Shared equally among members</p><div class="big" id="aS35b">-</div></div>
    <div class="card"><p>Equal share for each member</p><div class="big" id="aSeach">-</div></div>
+  </div>
+  <h3 style="margin-bottom:4px">Non-member loan interest sharing</h3>
+  <p id="nsInfo"></p>
+  <div class="grid" style="margin:14px 0 22px">
+   <div class="card"><p>10% To the guarantors</p><div class="big" id="aN10">-</div></div>
+   <div class="card"><p>20% Transaction cost and management</p><div class="big" id="aN20">-</div></div>
+   <div class="card"><p>70% Shared equally among members</p><div class="big" id="aN70">-</div></div>
+   <div class="card"><p>Equal share for each member</p><div class="big" id="aNeach">-</div></div>
   </div>
   <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(300px,1fr));align-items:start">
    <form class="card" id="sf" novalidate>
@@ -446,7 +459,7 @@ footer a:hover{color:var(--acc)}
   <details><summary>How is the interest on member loans shared?</summary><p>30% goes to transaction cost and management, 35% to the member who took the loan, and 35% is shared equally among all members.</p></details>
   <details><summary>Can a loan be paid in installments?</summary><p>Loans are due within two weeks unless negotiated. A non-member can negotiate with the officials to pay in installments. Each payment is recorded by the admin, and the balance shows on the loan.</p></details>
   <details><summary>Who can borrow from the chamaa?</summary><p>Members borrow at 10% interest. A member can also request a loan for a non-member they trust, at 20% interest.</p></details>
-  <details><summary>How is the referral reward worked out?</summary><p>If a non-member's loan you referred is approved, you earn 10% of the interest that loan produces. It shows in your referral earnings.</p></details>
+  <details><summary>How is the referral reward worked out?</summary><p>If a non-member's loan you referred is approved, you earn 10% of the interest that loan produces. The reward is added to your referral earnings only after the loan is paid in full.</p></details>
   <details><summary>Who approves loans?</summary><p>The admin officials review every request and approve or decline it. They also mark it repaid when the money comes back.</p></details>
   <details><summary>How do I see my savings?</summary><p>Choose your name in the member portal and enter your personal 4-digit PIN. The secretary gives you your PIN.</p></details>
   <details><summary>What if I forget my PIN or it says no PIN is set?</summary><p>Ask the secretary. The admin can send you your PIN again or set a new one. Keep your PIN private.</p></details>
@@ -641,7 +654,14 @@ const rndPin=()=>{for(;;){const a=new Uint32Array(1);crypto.getRandomValues(a);c
 
 /* ---------- Member portal ---------- */
 let cur=null,AC={savings:[],loans:[]};   // AC = the signed-in member's own records
-const forMember=n=>({savings:D.savings.filter(r=>same(r.member,n)),loans:D.loans.filter(r=>same(r.borrower,n)||same(r.referredBy,n)),grp:(D.settings&&D.settings.group)||""});
+/* Interest sharing. Member loans 30/35/35. Non-member loans 10/20/70, counted only once the loan is fully repaid.
+   The last part of each split is "what is left", so the parts always add up exactly. */
+function shares(){const nm=D.members.length||1,
+ im=sum(D.loans.filter(x=>counts(x)&&x.type==="member"),x=>x.interest),mcost=Math.round(im*.30),mborr=Math.round(im*.35),mpool=im-mcost-mborr,
+ nr=D.loans.filter(x=>x.type==="nonmember"&&x.status==="repaid"),inn=sum(nr,x=>x.interest),guar=sum(nr,x=>x.commission),ncost=Math.round(inn*.20),npool=inn-guar-ncost,
+ npend=sum(D.loans.filter(x=>x.type==="nonmember"&&x.status==="approved"),x=>x.interest);
+ return{nm,im,mcost,mborr,mpool,mEach:mpool/nm,inn,guar,ncost,npool,nEach:npool/nm,npend}}
+const forMember=n=>({savings:D.savings.filter(r=>same(r.member,n)),loans:D.loans.filter(r=>same(r.borrower,n)||same(r.referredBy,n)),grp:(D.settings&&D.settings.group)||"",sh:(()=>{const q=shares();return{mEach:q.mEach,nEach:q.nEach}})()});
 function renderMember(){
  const mine=AC.savings.filter(r=>same(r.member,cur)).sort((a,b)=>b.date.localeCompare(a.date));
  const ln=AC.loans.filter(r=>same(r.borrower,cur)||same(r.referredBy,cur));
@@ -651,7 +671,12 @@ function renderMember(){
  $("#grpw").hidden=!gok;if(gok)$("#grpa").href=g;
  $("#pSav").textContent=money(sum(mine,r=>r.amount));
  $("#pBor").textContent=money(sum(ln.filter(r=>counts(r)&&r.type==="member"&&same(r.borrower,cur)),r=>r.amount));
- $("#pRef").textContent=money(sum(ln.filter(r=>counts(r)&&same(r.referredBy,cur)),r=>r.commission));
+ $("#pRef").textContent=money(sum(ln.filter(r=>r.status==="repaid"&&same(r.referredBy,cur)),r=>r.commission));
+ {const pe=sum(ln.filter(r=>r.status==="approved"&&same(r.referredBy,cur)),r=>r.commission);$("#pRefP").textContent=pe?money(pe)+" more will be added once the loan is paid in full.":""}
+ {const sh=AC.sh||{mEach:0,nEach:0},own=sum(ln.filter(r=>counts(r)&&r.type==="member"&&same(r.borrower,cur)),r=>r.interest),bs=Math.round(own*.35),ref=sum(ln.filter(r=>r.status==="repaid"&&same(r.referredBy,cur)),r=>r.commission);
+  const it=[["35% of the interest on my own member loans",bs],["Equal share of member loan interest (35% pool)",sh.mEach],["Guarantor reward, 10% (loan fully paid)",ref],["Equal share of non-member loan interest (70% pool)",sh.nEach]];
+  const tb=$("#pSh");tb.replaceChildren(...it.map(a=>h("tr",{},h("td",{},a[0]),h("td",{},money(a[1])))),h("tr",{},h("td",{},h("b",{},"Total")),h("td",{},h("b",{},money(sum(it,a=>a[1]))))));
+  $("#pShN").textContent="Member loan interest: 30% costs and management, 35% to the borrower, 35% shared equally. Non-member loan interest, once the loan is fully paid: 10% to the guarantor, 20% costs and management, 70% shared equally."+(AC.sh?"":" The equal shares will show after the secretary publishes a new data.json.")}
  const st=$("#pSt");st.replaceChildren();
  row(st,mine.map(r=>h("tr",{},h("td",{},r.date),h("td",{},r.kind==="initial"?"Joining":"Savings"),h("td",{},money(r.amount)))),"No savings recorded yet.",3);
  const lb=$("#pLn");lb.replaceChildren();
@@ -752,11 +777,14 @@ function renderAdmin(){
  ["#sm","#nb","#nr","#pm"].forEach(s=>fillSel($(s),true));
  const ok=D.loans.filter(counts),im=sum(ok.filter(x=>x.type==="member"),x=>x.interest),inn=sum(ok.filter(x=>x.type==="nonmember"),x=>x.interest);
  $("#aTot").textContent=money(sum(D.savings,r=>r.amount));$("#aLent").textContent=money(sum(ok,x=>x.amount));
- $("#aIm").textContent=money(im);$("#aIn").textContent=money(inn);$("#aIt").textContent=money(im+inn);$("#aRw").textContent=money(sum(ok,x=>x.commission));
+ $("#aIm").textContent=money(im);$("#aIn").textContent=money(inn);$("#aIt").textContent=money(im+inn);$("#aRw").textContent=money(sum(ok.filter(x=>x.status==="repaid"),x=>x.commission));{const pe=sum(ok.filter(x=>x.status==="approved"),x=>x.commission);$("#aRwP").textContent=pe?money(pe)+" pending until those loans are fully paid.":""}
  /* Member loan interest is split 30 / 35 / 35; the equal pool is what is left, so the three parts always add up exactly */
  const cost=Math.round(im*.30),toBorrowers=Math.round(im*.35),pool=im-cost-toBorrowers,nm=D.members.length||1;
  $("#aS30").textContent=money(cost);$("#aS35a").textContent=money(toBorrowers);$("#aS35b").textContent=money(pool);
  $("#aSeach").textContent="KSh "+(pool/nm).toLocaleString("en-KE",{maximumFractionDigits:2});
+ {const q=shares();$("#aN10").textContent=money(q.guar);$("#aN20").textContent=money(q.ncost);$("#aN70").textContent=money(q.npool);
+  $("#aNeach").textContent="KSh "+(q.nEach).toLocaleString("en-KE",{maximumFractionDigits:2});
+  $("#nsInfo").textContent="Worked out from "+money(q.inn)+" of interest on fully repaid non-member loans, shared equally among "+q.nm+" members."+(q.npend?" A further "+money(q.npend)+" of interest will be added as those loans are fully paid.":"")}
  $("#shInfo").textContent="Worked out from "+money(im)+" of member loan interest (approved and repaid loans), shared equally among "+nm+" members.";
  const tb=$("#aMem");tb.replaceChildren();
  row(tb,D.members.map(x=>{
@@ -910,12 +938,12 @@ $("#xd").onclick=()=>{$("#xb").click();window.open("https://drive.google.com/dri
 $("#bkb").onclick=()=>$("#xd").click();
 /* Year-end report: printable summary per member */
 $("#yr").onclick=()=>{const esc=t=>String(t).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
- const ok=D.loans.filter(counts),im=sum(ok.filter(x=>x.type==="member"),x=>x.interest),cost=Math.round(im*.30),pool=im-cost-Math.round(im*.35),nm=D.members.length||1,each=pool/nm;
+ const ok=D.loans.filter(counts),im=sum(ok.filter(x=>x.type==="member"),x=>x.interest),cost=Math.round(im*.30),pool=im-cost-Math.round(im*.35),nm=D.members.length||1,each=pool/nm,sh=shares();
  const f=n=>Math.round(n).toLocaleString("en-KE");let tS=0,tP=0;
- const rows=D.members.map(m=>{const sv=sum(D.savings.filter(r=>same(r.member,m.name)),r=>r.amount),own=sum(ok.filter(x=>x.type==="member"&&same(x.borrower,m.name)),x=>x.interest),bs=Math.round(own*.35),pay=sv+bs+each;tS+=sv;tP+=pay;
-  return "<tr><td>"+esc(m.name)+"</td><td>"+f(sv)+"</td><td>"+f(own)+"</td><td>"+f(bs)+"</td><td>"+f(each)+"</td><td><b>"+f(pay)+"</b></td></tr>"}).join("");
+ const rows=D.members.map(m=>{const sv=sum(D.savings.filter(r=>same(r.member,m.name)),r=>r.amount),own=sum(ok.filter(x=>x.type==="member"&&same(x.borrower,m.name)),x=>x.interest),bs=Math.round(own*.35),gr=sum(D.loans.filter(x=>x.type==="nonmember"&&x.status==="repaid"&&same(x.referredBy,m.name)),x=>x.commission),pay=sv+bs+each+gr+sh.nEach;tS+=sv;tP+=pay;
+  return "<tr><td>"+esc(m.name)+"</td><td>"+f(sv)+"</td><td>"+f(own)+"</td><td>"+f(bs)+"</td><td>"+f(each)+"</td><td>"+f(gr)+"</td><td>"+f(sh.nEach)+"</td><td><b>"+f(pay)+"</b></td></tr>"}).join("");
  const w=window.open("","_blank");if(!w){alert("Allow pop-ups for this site, then tap Year-end report again.");return}
- w.document.write("<!doctype html><meta charset=utf-8><title>BIS year-end report</title><style>body{font-family:Arial,sans-serif;margin:30px;color:#111}table{border-collapse:collapse;width:100%}th,td{border:1px solid #999;padding:7px;text-align:left;font-size:14px}th{background:#eee}p{font-size:13px}</style><h2>Best Investment Sacco [BIS]: year-end report</h2><p>Prepared "+esc(fmtDate(today()))+". Amounts in KSh.</p><table><tr><th>Member</th><th>Savings</th><th>Interest paid on own loans</th><th>35% borrower share</th><th>Equal share of 35% pool</th><th>Estimated payout</th></tr>"+rows+"<tr><th>Total</th><th>"+f(tS)+"</th><th colspan=3></th><th>"+f(tP)+"</th></tr></table><p>Member loan interest: "+f(im)+". Transaction cost and management (30%): "+f(cost)+". Shared equally: "+f(pool)+" among "+nm+" members. Estimated payout = savings + borrower share + equal share. Non-member loan interest and guarantor rewards are not included. Confirm the final figures with the officials.</p><button onclick=print()>Print / Save as PDF</button>");w.document.close()};
+ w.document.write("<!doctype html><meta charset=utf-8><title>BIS year-end report</title><style>body{font-family:Arial,sans-serif;margin:30px;color:#111}table{border-collapse:collapse;width:100%}th,td{border:1px solid #999;padding:7px;text-align:left;font-size:14px}th{background:#eee}p{font-size:13px}</style><h2>Best Investment Sacco [BIS]: year-end report</h2><p>Prepared "+esc(fmtDate(today()))+". Amounts in KSh.</p><table><tr><th>Member</th><th>Savings</th><th>Interest paid on own loans</th><th>35% borrower share</th><th>Equal share of member-loan pool (35%)</th><th>Guarantor reward (10%)</th><th>Equal share of non-member pool (70%)</th><th>Estimated payout</th></tr>"+rows+"<tr><th>Total</th><th>"+f(tS)+"</th><th colspan=5></th><th>"+f(tP)+"</th></tr></table><p>Member loan interest: "+f(im)+". Transaction cost and management (30%): "+f(cost)+". Shared equally: "+f(pool)+" among "+nm+" members. Estimated payout = savings + borrower share + both equal shares + guarantor reward. Non-member interest ("+f(sh.inn)+" from fully repaid loans): "+f(sh.guar)+" to guarantors, "+f(sh.ncost)+" to costs and management, "+f(sh.npool)+" shared equally. Confirm the final figures with the officials.</p><button onclick=print()>Print / Save as PDF</button>");w.document.close()};
 $("#xi").onchange=e=>{const f=e.target.files[0],er=$("#xe");er.className="err";if(!f)return;
  const r=new FileReader();r.onload=()=>{try{const j=JSON.parse(r.result);
   if(!Array.isArray(j.members)||!Array.isArray(j.savings)||!Array.isArray(j.loans))throw 0;

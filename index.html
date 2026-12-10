@@ -410,6 +410,18 @@ footer a:hover{color:var(--acc)}
     <div class="err" id="xe"></div>
    </div>
    <div class="card">
+    <h3>Documents and minutes</h3>
+    <p>Keep spreadsheets from offline recording, meeting minutes and other files here. Only people who unlock Admin can see them. Files are kept in <b>this browser on this device</b>. For a file that every official must reach, save it in Google Drive and add its link below.</p>
+    <label for="dfile">Choose files (Excel, CSV, PDF, Word, photos; up to 8 MB each)</label><input id="dfile" type="file" multiple accept=".xlsx,.xls,.csv,.pdf,.doc,.docx,.txt,.jpg,.jpeg,.png,.ods,.odt">
+    <label for="dnote">Note (for example: Minutes, 5 December meeting)</label><input id="dnote" autocomplete="off">
+    <div class="btns"><button class="btn pri sm" id="dfs" type="button">Save file</button></div>
+    <label for="dlu">Or add a Google Drive link</label><input id="dlu" placeholder="https://drive.google.com/..." autocomplete="off">
+    <label for="dln">Name for the link</label><input id="dln" autocomplete="off">
+    <div class="btns"><button class="btn sm" id="dla" type="button">Add link</button></div>
+    <div class="err" id="dE"></div>
+    <div class="tw"><table><thead><tr><th>Name</th><th>Note</th><th>Kept</th><th>Added</th><th>Action</th></tr></thead><tbody id="aDoc"></tbody></table></div>
+   </div>
+   <div class="card">
     <h3>Settings</h3>
     <p>The WhatsApp group link is shown only to members after they log in with their PIN. Download a new data.json after changing it.</p>
     <label for="gl">WhatsApp group link</label><input id="gl" type="url" placeholder="https://chat.whatsapp.com/..." autocomplete="off">
@@ -637,13 +649,13 @@ $("#payf").addEventListener("submit",e=>{e.preventDefault();
 /* ---------- Data: saved in this browser (admin) or read from data.json (members) ---------- */
 const KEY="umoja-chamaa-v1",PK=KEY+"-pin";
 const SEED=["BRENDA KARANI","TONY BUNYOLIA","JOB WAFULA","CONSOLATA WAFULA","STACY SASI","MERCY WAFULA","GLORIA SANIA","BENARD MULUNDA","DICKSON JUMA","JOB WALELA"];
-let D={members:SEED.map(n=>({name:n,phone:"",pin:""})),savings:[],loans:[],settings:{group:"",start:""}},LOCAL=false;   // LOCAL = this browser holds the admin's own full data
+let D={members:SEED.map(n=>({name:n,phone:"",pin:""})),savings:[],loans:[],docs:[],settings:{group:"",start:""}},LOCAL=false;   // LOCAL = this browser holds the admin's own full data
 const lsGet=k=>{try{return localStorage.getItem(k)}catch(e){return null}};
 const lsSet=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
 const save=()=>{LOCAL=true;lsSet(KEY,JSON.stringify(D));try{window.__sy&&window.__sy()}catch(e){}};   // saving makes this browser the admin copy
 async function load(){
  const s=lsGet(KEY);                                   // admin's own copy wins
- if(s){try{D=JSON.parse(s);LOCAL=true;D.settings=D.settings||{group:"",start:""};D.members.forEach(m=>{m.pin=m.pin||"";delete m.k});return}catch(e){}}
+ if(s){try{D=JSON.parse(s);LOCAL=true;D.settings=D.settings||{group:"",start:""};D.docs=D.docs||[];D.members.forEach(m=>{m.pin=m.pin||"";delete m.k});return}catch(e){}}
  /* members read the published file: names plus one locked record each */
  try{const r=await fetch("data.json",{cache:"no-store"});if(r.ok){const j=await r.json();D={members:(j.members||[]).map(m=>({name:m.name,s:m.s,i:m.i,c:m.c})),savings:[],loans:[],settings:{group:"",start:""}}}}catch(e){}
 }
@@ -757,7 +769,7 @@ const syUrl=async()=>sy.db.replace(/\/+$/,"")+"/chamaa.json?auth="+encodeURIComp
 async function syGet(){const r=await fetch(await syUrl(),{cache:"no-store"});if(!r.ok)throw Error("Could not read the shared copy ("+r.status+"). Check the database rules and that your email is allowed.");return r.json()}
 async function syPut(o){const r=await fetch(await syUrl(),{method:"PUT",body:JSON.stringify(o)});if(!r.ok)throw Error("Could not save to the shared copy ("+r.status+").")}
 async function syPush(base){const rev=base+1;await syPut({rev,at:new Date().toISOString(),data:D});lsSet(SR,String(rev));dirty=false;lsSet(SD,"0")}
-function syTake(rem){const d=rem.data||{};D={members:d.members||[],savings:d.savings||[],loans:d.loans||[],settings:Object.assign({group:"",start:""},d.settings||{})};
+function syTake(rem){const d=rem.data||{};D={members:d.members||[],savings:d.savings||[],loans:d.loans||[],docs:d.docs||[],settings:Object.assign({group:"",start:""},d.settings||{})};
  D.members.forEach(m=>{m.pin=m.pin||"";m.phone=m.phone||""});D.loans.forEach(x=>{if(x.payments&&!Array.isArray(x.payments))x.payments=Object.values(x.payments)});
  LOCAL=true;lsSet(KEY,JSON.stringify(D));lsSet(SR,String(rem.rev||0));dirty=false;lsSet(SD,"0");if(unlocked)renderAdmin()}
 async function syncNow(manual){if(!sy||syBusy)return;syBusy=true;
@@ -785,6 +797,32 @@ $("#syc").onclick=async()=>{const key=$("#syk").value.trim(),db=$("#syd").value.
  catch(e){sy=null;lsSet(SY,"");syUi();syMsg(e.message)}};
 if(sy){$("#syk").value=sy.key;$("#syd").value=sy.db;$("#sye").value=sy.email}
 syUi();
+
+/* Documents. The details (name, note, date, link) are in D.docs, so they back up and sync with everything else.
+   A file itself is kept in this browser's IndexedDB, because the site has no server. Drive links work on every device. */
+const idb=()=>new Promise((ok,no)=>{const r=indexedDB.open("bis-docs",1);r.onupgradeneeded=()=>r.result.createObjectStore("f");r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error)});
+async function idbDo(mode,fn){const db=await idb();return new Promise((ok,no)=>{const t=db.transaction("f",mode),rq=fn(t.objectStore("f"));t.oncomplete=()=>ok(rq&&rq.result);t.onerror=()=>no(t.error);t.onabort=()=>no(t.error)})}
+const dePut=(k,b)=>idbDo("readwrite",s=>s.put(b,k)),deGet=k=>idbDo("readonly",s=>s.get(k)),deDel=k=>idbDo("readwrite",s=>s.delete(k));
+const dsize=n=>n>=1048576?(n/1048576).toFixed(1)+" MB":Math.max(1,Math.round(n/1024))+" KB";
+function renderDocs(){D.docs=D.docs||[];const dE=$("#dE");
+ const rows=D.docs.slice().reverse().map(x=>{const act=h("td",{});
+  const miss=()=>{dE.className="err";dE.textContent="This file is not on this device. It was saved on another device."};
+  if(x.kind==="link")act.append(h("a",{class:"btn sm",style:"margin-right:6px",href:x.url,target:"_blank",rel:"noopener"},"Open"));
+  else{act.append(h("button",{class:"btn sm",style:"margin-right:6px",onclick:async()=>{try{const b=await deGet(x.id);if(!b){miss();return}const u=URL.createObjectURL(b);window.open(u,"_blank");setTimeout(()=>URL.revokeObjectURL(u),60000)}catch(e){miss()}}},"Open"),
+   h("button",{class:"btn sm",style:"margin-right:6px",onclick:async()=>{try{const b=await deGet(x.id);if(!b){miss();return}const u=URL.createObjectURL(b),a=h("a",{href:u,download:x.name});document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),60000)}catch(e){miss()}}},"Download"))}
+  act.append(h("button",{class:"btn sm",onclick:async()=>{if(!confirm("Delete "+x.name+"?"))return;try{if(x.kind!=="link")await deDel(x.id)}catch(e){}D.docs=D.docs.filter(d=>d.id!==x.id);save();renderDocs()}},"Delete"));
+  return h("tr",{},h("td",{},x.name),h("td",{},x.note||"-"),h("td",{},x.kind==="link"?"Drive link":"This device ("+dsize(x.size||0)+")"),h("td",{},fmtDate(x.date)),act)});
+ $("#aDoc").replaceChildren(...(rows.length?rows:[h("tr",{},h("td",{colspan:5},"No documents yet."))]))}
+$("#dfs").onclick=async()=>{const fl=[...$("#dfile").files],note=$("#dnote").value.trim(),er=$("#dE");er.className="err";
+ if(!fl.length){er.textContent="Choose a file first.";return}
+ const big=fl.find(x=>x.size>8*1048576);if(big){er.textContent=big.name+" is over 8 MB. Save it in Google Drive and add a link instead.";return}
+ try{D.docs=D.docs||[];for(const x of fl){const id="d"+Date.now()+Math.random().toString(36).slice(2,7);await dePut(id,x);D.docs.push({id,kind:"file",name:x.name,note,type:x.type||"",size:x.size,date:today()})}
+  save();$("#dfile").value="";$("#dnote").value="";er.className="err ok";er.textContent=fl.length+" file(s) saved on this device.";renderDocs()}
+ catch(e){er.textContent="Could not save the file here. The browser may be low on space or blocking storage. Add a Google Drive link instead."}};
+$("#dla").onclick=()=>{const u=$("#dlu").value.trim(),n=$("#dln").value.trim(),er=$("#dE");er.className="err";
+ if(!/^https:\/\//i.test(u)){er.textContent="The link must start with https://";return}
+ if(n.length<2){er.textContent="Give the link a name.";return}
+ D.docs=D.docs||[];D.docs.push({id:"d"+Date.now(),kind:"link",name:n,note:$("#dnote").value.trim(),url:u,date:today()});save();$("#dlu").value="";$("#dln").value="";er.className="err ok";er.textContent="Link added.";renderDocs()};
 $("#alock").onclick=()=>{$("#links a[href='#admin']").textContent="Admin";unlocked=false;$("#adBox").hidden=true;$("#pinf").hidden=false;pinUi()};
 /* Non-member loans show "Referred by"; member loans show the member list */
 $("#nt").onchange=()=>{const n=$("#nt").value==="nonmember";$("#nnw").hidden=!n;$("#nbw").hidden=n};
@@ -816,7 +854,7 @@ function renderAdmin(){
  row(sv,D.savings.map((r,i)=>h("tr",{},h("td",{},r.member),h("td",{},r.kind==="initial"?"Joining":"Savings"),h("td",{},money(r.amount)),h("td",{},r.date),
   h("td",{},h("button",{class:"btn sm",style:"margin-right:6px",onclick:()=>startEdit(i)},"Edit"),
   h("button",{class:"btn sm",onclick:()=>{if(confirm("Delete this savings entry?")){D.savings.splice(i,1);stopEdit();save();renderAdmin()}}},"Delete")))),"No savings recorded yet.",5);
- const pend=D.loans.filter(x=>x.status==="pending").length;   // notification: requests waiting for approval
+ renderDocs();const pend=D.loans.filter(x=>x.status==="pending").length;   // notification: requests waiting for approval
  $("#pq").hidden=!pend;$("#pqt").textContent=pend+" loan request(s) need approval or rejection.";
  $("#links a[href='#admin']").textContent=pend?"Admin ("+pend+")":"Admin";
  const od=D.loans.filter(x=>eff(x)==="overdue");
@@ -965,7 +1003,7 @@ $("#yr").onclick=()=>{const esc=t=>String(t).replace(/[&<>"]/g,c=>({"&":"&amp;",
 $("#xi").onchange=e=>{const f=e.target.files[0],er=$("#xe");er.className="err";if(!f)return;
  const r=new FileReader();r.onload=()=>{try{const j=JSON.parse(r.result);
   if(!Array.isArray(j.members)||!Array.isArray(j.savings)||!Array.isArray(j.loans))throw 0;
-  D={members:j.members.map(m=>({name:m.name,phone:m.phone||"",pin:m.pin||""})),savings:j.savings,loans:j.loans,settings:Object.assign({group:"",start:""},j.settings||{})};LOCAL=true;save();er.className="err ok";er.textContent="File restored.";renderAdmin()}catch(x){er.textContent="That file is not a chamaa backup."}};r.readAsText(f)};
+  D={members:j.members.map(m=>({name:m.name,phone:m.phone||"",pin:m.pin||""})),savings:j.savings,loans:j.loans,docs:j.docs||[],settings:Object.assign({group:"",start:""},j.settings||{})};LOCAL=true;save();er.className="err ok";er.textContent="File restored.";renderAdmin()}catch(x){er.textContent="That file is not a chamaa backup."}};r.readAsText(f)};
 
 /* ---------- Start ---------- */
 pinUi();

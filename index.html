@@ -180,7 +180,7 @@ footer a:hover{color:var(--acc)}
   Best Investment Sacco
  </a>
  <div class="links" id="links">
-  <a href="#about">About</a><a href="#how">How it works</a><a href="#rates">Rates</a><a href="#rules">Rules</a><a href="#pay">Pay</a><a href="#portal">Portal</a><a href="#admin">Admin</a><a href="#team">Officials</a><a href="#faq">FAQ</a><a href="#contact">Contact</a>
+  <a href="#about">About</a><a href="#how">How it works</a><a href="#rates">Rates</a><a href="#pay">Pay</a><a href="#portal">Portal</a><a href="#admin">Admin</a><a href="#team">Officials</a><a href="#faq">FAQ</a><a href="#contact">Contact</a><a href="#rules">Rules</a>
  </div>
  <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false"><span></span><span></span><span></span></button>
 </div></nav>
@@ -249,6 +249,9 @@ footer a:hover{color:var(--acc)}
  </div>
 </div></section>
 
+<!-- 6. MEMBER PORTAL: pick your name, enter the last 4 digits of your phone -->
+
+
 <!-- 5c. PAYMENTS: Paybill details with copy buttons and a WhatsApp confirmation -->
 <section id="pay"><div class="wrap">
  <div class="rv"><div class="eyebrow">Payments</div><h2>Pay by M-Pesa</h2><p class="lead">Send contributions and loan repayments to our Paybill, then confirm below so the treasurer can record it.</p></div>
@@ -271,7 +274,6 @@ footer a:hover{color:var(--acc)}
  </div>
 </div></section>
 
-<!-- MEMBER PORTAL: login is kept ahead of the rules section. -->
 <section id="portal" class="alt"><div class="wrap">
  <div class="rv"><div class="eyebrow">Member portal</div><h2>Your savings and loans</h2>
  <p class="lead">Choose your name and enter your personal 4-digit PIN to see your account. The secretary gives you your PIN.</p></div>
@@ -339,6 +341,8 @@ footer a:hover{color:var(--acc)}
    <div class="card"><p>Non-member interest (20%)</p><div class="big" id="aIn">-</div></div>
    <div class="card"><p>Total interest</p><div class="big" id="aIt">-</div></div>
    <div class="card"><p>Referral rewards earned (loan fully paid)</p><div class="big" id="aRw">-</div><p id="aRwP" style="font-size:.85rem;margin-top:6px"></p></div>
+   <div class="card"><p>Transaction costs used</p><div class="big" id="aFee">-</div><p style="font-size:.85rem;margin-top:6px">Paid from the 30% and 20% cost and management shares. Not added to loans.</p></div>
+   <div class="card"><p>Left for management</p><div class="big" id="aFeeL">-</div><p id="aFeeN" style="font-size:.85rem;margin-top:6px"></p></div>
   </div>
   <h3 style="margin-bottom:4px">Member loan interest sharing</h3>
   <p id="shInfo"></p>
@@ -468,8 +472,8 @@ footer a:hover{color:var(--acc)}
  </form>
 </div></section>
 
+<!-- RULES moved to the bottom so members reach the portal sooner -->
 
-<!-- SACCO rules and interest-sharing details are placed at the bottom for easier access to member login. -->
 <section id="rules" class="alt"><div class="wrap">
  <div class="rv"><div class="eyebrow">Our rules</div><h2>How the SACCO works</h2><p class="lead">Every member agrees to these rules. Please read them before you save or borrow.</p></div>
  <div class="grid">
@@ -482,6 +486,8 @@ footer a:hover{color:var(--acc)}
    <ul class="steps"><li><b>30%</b> to transaction cost and management</li><li><b>35%</b> to the member who took the loan</li><li><b>35%</b> shared equally among members</li></ul></div>
   <div class="card tilt rv"><div class="big" style="font-size:1.6rem">10 / 20 / 70</div><h3>Sharing non-member loan interest</h3><p>The interest on non-member loans is shared as follows, once the loan is fully paid:</p>
    <ul class="steps"><li><b>10%</b> to the guarantor</li><li><b>20%</b> to transaction costs and management</li><li><b>70%</b> shared equally among members</li></ul></div>
+  <div class="card tilt rv"><div class="big" style="font-size:1.6rem">Transaction cost</div><h3>Paid from the cost and management share</h3><p>The transaction cost of a loan is covered by the 30% (member loans) and 20% (non-member loans) shares. Nothing extra is added to what the borrower repays.</p>
+   <ul class="steps"><li><b>Ksh 10</b> for loans of Ksh 500 to 1,000</li><li><b>Ksh 15</b> for Ksh 1,001 to 1,500</li><li><b>Ksh 25</b> for Ksh 1,501 to 3,000</li><li><b>Ksh 44</b> for Ksh 3,001 to 5,000</li></ul></div>
  </div>
 </div></section>
 
@@ -513,6 +519,8 @@ function dueDates(from,to){const out=[];let[y,m]=from.split("-").map(Number);
 function nextDue(from){let[y,m]=from.split("-").map(Number);
  for(let k=0;k<3;k++){for(const d of[14,28]){const t=y+"-"+pad(m)+"-"+d;if(t>=from)return t}m++;if(m>12){m=1;y++}}}
 /* A loan that was approved and is past its due date is overdue */
+/* Transaction cost per loan. It is paid out of the 30% / 20% "transaction cost and management" shares, so it is NOT added to what the borrower owes. */
+const feeOf=a=>a>=500&&a<=1000?10:a>1000&&a<=1500?15:a>1500&&a<=3000?25:a>3000&&a<=5000?44:0;
 const totalOf=x=>(Number(x.amount)||0)+(Number(x.interest)||0);
 const paidOf=x=>x.payments&&x.payments.length?sum(x.payments,q=>q.amount):(x.status==="repaid"?totalOf(x):0);   // older "repaid" loans count as fully paid
 const balanceOf=x=>Math.max(0,totalOf(x)-paidOf(x));
@@ -785,7 +793,9 @@ function renderAdmin(){
  ["#sm","#nb","#nr","#pm"].forEach(s=>fillSel($(s),true));
  const ok=D.loans.filter(counts),im=sum(ok.filter(x=>x.type==="member"),x=>x.interest),inn=sum(ok.filter(x=>x.type==="nonmember"),x=>x.interest);
  $("#aTot").textContent=money(sum(D.savings,r=>r.amount));$("#aLent").textContent=money(sum(ok,x=>x.amount));
- $("#aIm").textContent=money(im);$("#aIn").textContent=money(inn);$("#aIt").textContent=money(im+inn);$("#aRw").textContent=money(sum(ok.filter(x=>x.status==="repaid"),x=>x.commission));{const pe=sum(ok.filter(x=>x.status==="approved"),x=>x.commission);$("#aRwP").textContent=pe?money(pe)+" pending until those loans are fully paid.":""}
+ $("#aIm").textContent=money(im);$("#aIn").textContent=money(inn);$("#aIt").textContent=money(im+inn);{const q=shares(),used=sum(ok,x=>feeOf(x.amount)),pool=q.mcost+q.ncost;$("#aFee").textContent=money(used);$("#aFeeL").textContent=money(pool-used);
+  $("#aFeeN").textContent="Cost pools so far: "+money(q.mcost)+" (30% of member interest) + "+money(q.ncost)+" (20% of non-member interest, once repaid) = "+money(pool)+"."}
+ $("#aRw").textContent=money(sum(ok.filter(x=>x.status==="repaid"),x=>x.commission));{const pe=sum(ok.filter(x=>x.status==="approved"),x=>x.commission);$("#aRwP").textContent=pe?money(pe)+" pending until those loans are fully paid.":""}
  /* Member loan interest is split 30 / 35 / 35; the equal pool is what is left, so the three parts always add up exactly */
  const cost=Math.round(im*.30),toBorrowers=Math.round(im*.35),pool=im-cost-toBorrowers,nm=D.members.length||1;
  $("#aS30").textContent=money(cost);$("#aS35a").textContent=money(toBorrowers);$("#aS35b").textContent=money(pool);

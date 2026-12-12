@@ -318,7 +318,6 @@ footer a:hover{color:var(--acc)}
   <h3 style="margin-top:34px">My share of loan interest</h3>
   <p id="pShN" style="margin-top:6px;font-size:.9rem">Member loan interest: 30% costs and management, 35% to the borrower, 35% shared equally. Non-member loan interest, once the loan is fully paid: 10% to the guarantor, 20% costs and management, 70% shared equally.</p>
   <div class="tw"><table><thead><tr><th>Item</th><th>Amount</th></tr></thead><tbody id="pSh"></tbody></table></div>
-  <p id="pCm" style="font-size:.9rem"></p>
   <h3 style="margin-top:34px">My loans</h3>
   <div class="tw"><table><thead><tr><th>Borrower</th><th>Amount</th><th>Interest</th><th>Paid so far</th><th>Balance</th><th>Requested</th><th>Due</th><th>Repaid on</th><th>Status</th></tr></thead><tbody id="pLn"></tbody></table></div>
   <div id="pPin" class="card" style="margin-top:34px"><h3 style="margin-top:0">Change my PIN</h3>
@@ -750,7 +749,7 @@ function shares(){const nm=D.members.length||1,
  nr=D.loans.filter(x=>x.type==="nonmember"&&x.status==="repaid"),inn=sum(nr,x=>x.interest),guar=sum(nr,x=>x.commission),ncost=Math.round(inn*.20),npool=inn-guar-ncost,
  npend=sum(D.loans.filter(x=>x.type==="nonmember"&&x.status==="approved"),x=>x.interest);
  return{nm,im,mcost,mborr,mpool,mEach:mpool/nm,inn,guar,ncost,npool,nEach:npool/nm,npend}}
-const forMember=n=>({savings:D.savings.filter(r=>same(r.member,n)),loans:D.loans.filter(r=>same(r.borrower,n)||same(r.referredBy,n)),grp:(D.settings&&D.settings.group)||"",notices:(D.notices||[]).slice(-5).reverse().map(n=>({date:n.date,text:n.text})),cm:(()=>{const c=cmFigures();return{pool:c.pool,spent:c.used+c.spent,left:c.left}})(),sh:(()=>{const q=shares();return{mEach:q.mEach,nEach:q.nEach}})()});
+const forMember=n=>({savings:D.savings.filter(r=>same(r.member,n)),loans:D.loans.filter(r=>same(r.borrower,n)||same(r.referredBy,n)),grp:(D.settings&&D.settings.group)||"",notices:(D.notices||[]).slice(-5).reverse().map(n=>({date:n.date,text:n.text})),sh:(()=>{const q=shares();return{mEach:q.mEach,nEach:q.nEach}})()});
 function renderMember(){
  const mine=AC.savings.filter(r=>same(r.member,cur)).sort((a,b)=>b.date.localeCompare(a.date));
  const ln=AC.loans.filter(r=>same(r.borrower,cur)||same(r.referredBy,cur));
@@ -762,8 +761,7 @@ function renderMember(){
  $("#pBor").textContent=money(sum(ln.filter(r=>counts(r)&&r.type==="member"&&same(r.borrower,cur)),r=>r.amount));
  $("#pRef").textContent=money(sum(ln.filter(r=>r.status==="repaid"&&same(r.referredBy,cur)),r=>r.commission));
  {const pe=sum(ln.filter(r=>r.status==="approved"&&same(r.referredBy,cur)),r=>r.commission);$("#pRefP").textContent=pe?money(pe)+" more will be added once the loan is paid in full.":""}
- {const nl=AC.notices||[];$("#pNotices").hidden=!nl.length;$("#pNl").replaceChildren(...nl.map(n=>h("p",{style:"margin:0 0 10px"},h("b",{},fmtDate(n.date)+": "),n.text)));
-  const cm=AC.cm;$("#pCm").textContent=cm?(swOn?"Gharama na usimamizi wa kikundi: "+money(cm.pool)+" katika sehemu za gharama, "+money(cm.spent)+" zimetumika, "+money(cm.left)+" zimebaki.":"Group costs and management: "+money(cm.pool)+" in the shared cost shares, "+money(cm.spent)+" used, "+money(cm.left)+" left."):""}
+ {const nl=AC.notices||[];$("#pNotices").hidden=!nl.length;$("#pNl").replaceChildren(...nl.map(n=>h("p",{style:"margin:0 0 10px"},h("b",{},fmtDate(n.date)+": "),n.text)));}
  {const mine=ROLES.filter(r=>same(r.name,cur)),pr=$("#pRole");pr.hidden=!mine.length;pr.replaceChildren(...mine.map(r=>roleCard(r,true)))}
  {const sh=AC.sh||{mEach:0,nEach:0},own=sum(ln.filter(r=>counts(r)&&r.type==="member"&&same(r.borrower,cur)),r=>r.interest),bs=Math.round(own*.35),ref=sum(ln.filter(r=>r.status==="repaid"&&same(r.referredBy,cur)),r=>r.commission);
   const it=[["35% of the interest on my own member loans",bs],["Equal share of member loan interest (35% pool)",sh.mEach],["Guarantor reward, 10% (loan fully paid)",ref],["Equal share of non-member loan interest (70% pool)",sh.nEach]];

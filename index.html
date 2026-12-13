@@ -364,7 +364,7 @@ footer a:hover{color:var(--acc)}
    <div class="card"><p>20% To the guarantors</p><div class="big" id="aN10">-</div></div>
    <div class="card"><p>20% Transaction cost and management</p><div class="big" id="aN20">-</div></div>
    <div class="card"><p>60% Shared equally among members</p><div class="big" id="aN70">-</div></div>
-   <div class="card"><p>Equal share for each member</p><div class="big" id="aNeach">-</div></div>
+   <div class="card"><p>Equal share for each member (only from loans after he or she joined)</p><div class="big" id="aNeach">-</div></div>
   </div>
   <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(300px,1fr));align-items:start">
    <form class="card" id="sf" novalidate>
@@ -391,8 +391,8 @@ footer a:hover{color:var(--acc)}
     <div class="btns"><button class="btn pri" id="nsub">Add loan</button><button type="button" class="btn" id="ncan" hidden>Cancel edit</button></div>
    </form>
    <form class="card" id="rf" novalidate>
-    <h3>Add members</h3><p>One per line: name, phone, PIN (the PIN is optional). An existing name gets updated.</p>
-    <label for="rt">Roster</label><textarea id="rt" placeholder="Full Name, 07xxxxxxxx, 1234"></textarea>
+    <h3>Add members</h3><p>One per line: name, phone, PIN (the PIN is optional). An existing name gets updated. A new member is counted as joining today and shares only in interest from loans taken from today. To use another joining date, add it at the end, like 2026-12-20.</p>
+    <label for="rt">Roster</label><textarea id="rt" placeholder="Full Name, 07xxxxxxxx, 1234, 2026-12-20 (the date is optional: the day he or she joined)"></textarea>
     <div class="err" id="re"></div><button class="btn" style="margin-top:12px">Add to roster</button>
    </form>
    <div class="card">
@@ -764,7 +764,14 @@ let cur=null,AC={savings:[],loans:[]};   // AC = the signed-in member's own reco
 /* Guarantor reward: 20% of a non-member loan's interest. Worked out from the interest, so every non-member loan follows the current rule. */
 function commOf(x){return x&&x.type==="nonmember"?Math.round((+x.interest||0)*.20):0}
 /* Equal share of member-loan interest for one member: each loan's 35% pool is shared by all members except that loan's borrower */
-function mEq(loans,name,nm){return sum(loans,x=>same(x.borrower,name)?0:(x.interest-Math.round(x.interest*.30)-Math.round(x.interest*.35))/Math.max(1,nm-1))}
+/* A member only shares in interest from loans taken on or after the day he or she joined (m.joined). Members with no joined date count from the start. */
+const eligOn=(m,x)=>!m.joined||m.joined<=(x.requestedOn||"");
+function mEq(loans,name){const me=D.members.find(m=>same(m.name,name));if(!me)return 0;
+ return sum(loans,x=>{if(same(x.borrower,name)||!eligOn(me,x))return 0;const n=D.members.filter(m=>eligOn(m,x)&&!same(m.name,x.borrower)).length;
+  return (x.interest-Math.round(x.interest*.30)-Math.round(x.interest*.35))/Math.max(1,n)})}
+function nEq(loans,name){const me=D.members.find(m=>same(m.name,name));if(!me)return 0;
+ return sum(loans,x=>{if(!eligOn(me,x))return 0;const n=D.members.filter(m=>eligOn(m,x)).length;
+  return (x.interest-commOf(x)-Math.round(x.interest*.20))/Math.max(1,n)})}
 function shares(){const nm=D.members.length||1,
  im=sum(D.loans.filter(x=>counts(x)&&x.type==="member"),x=>x.interest),mcost=Math.round(im*.30),mborr=Math.round(im*.35),mpool=im-mcost-mborr,mlist=D.loans.filter(x=>counts(x)&&x.type==="member"),
  nr=D.loans.filter(x=>x.type==="nonmember"&&x.status==="repaid"),inn=sum(nr,x=>x.interest),guar=sum(nr,x=>commOf(x)),ncost=Math.round(inn*.20),npool=inn-guar-ncost,
@@ -948,8 +955,8 @@ $("#pcB").onclick=()=>{const t=$("#pcT").value,er=$("#pcE");er.className="err";
 
 /* Interest received by each member (Admin only; members do not see the sharing) */
 function renderInterest(){const q=shares(),ok=D.loans.filter(counts),nr=D.loans.filter(x=>x.type==="nonmember"&&x.status==="repaid");let tot=0;
- const rows=D.members.map(m=>{const own=sum(ok.filter(x=>x.type==="member"&&same(x.borrower,m.name)),x=>x.interest),bs=Math.round(own*.35),gr=sum(nr.filter(x=>same(x.referredBy,m.name)),x=>commOf(x)),me=mEq(q.mlist,m.name,q.nm),t=bs+me+gr+q.nEach;tot+=t;
-  return h("tr",{},h("td",{},m.name),h("td",{},money(bs)),h("td",{},money(me)),h("td",{},money(gr)),h("td",{},money(q.nEach)),h("td",{},h("b",{},money(t))))});
+ const rows=D.members.map(m=>{const own=sum(ok.filter(x=>x.type==="member"&&same(x.borrower,m.name)),x=>x.interest),bs=Math.round(own*.35),gr=sum(nr.filter(x=>same(x.referredBy,m.name)),x=>commOf(x)),me=mEq(q.mlist,m.name),ne=nEq(nr,m.name),t=bs+me+gr+ne;tot+=t;
+  return h("tr",{},h("td",{},m.name),h("td",{},money(bs)),h("td",{},money(me)),h("td",{},money(gr)),h("td",{},money(ne)),h("td",{},h("b",{},money(t))))});
  $("#irI").textContent="Member-loan interest "+money(q.im)+" (30% costs, 35% borrowers, 35% shared equally among the other members) and non-member interest "+money(q.inn)+" from fully repaid loans (20% guarantors, 20% costs, 60% shared equally). Total received by members: "+money(tot)+".";
  $("#aIr").replaceChildren(...(rows.length?rows:[h("tr",{},h("td",{colspan:6},"No members yet."))]))}
 $("#alock").onclick=()=>{$("#links a[href='#admin']").textContent="Admin";unlocked=false;$("#adBox").hidden=true;$("#pinf").hidden=false;pinUi()};
@@ -968,7 +975,7 @@ function renderAdmin(){
  $("#aS30").textContent=money(cost);$("#aS35a").textContent=money(toBorrowers);$("#aS35b").textContent=money(pool);
  $("#aSeach").textContent="See the table below";
  {const q=shares();$("#aN10").textContent=money(q.guar);$("#aN20").textContent=money(q.ncost);$("#aN70").textContent=money(q.npool);
-  $("#aNeach").textContent="KSh "+(q.nEach).toLocaleString("en-KE",{maximumFractionDigits:2});
+  $("#aNeach").textContent="See the table below";
   $("#nsInfo").textContent="Worked out from "+money(q.inn)+" of interest on fully repaid non-member loans, shared equally among "+q.nm+" members."+(q.npend?" A further "+money(q.npend)+" of interest will be added as those loans are fully paid.":"")}
  $("#shInfo").textContent="Worked out from "+money(im)+" of member loan interest (approved and repaid loans), each loan's 35% is shared among the other "+Math.max(1,nm-1)+" members (not its borrower).";
  const tb=$("#aMem");tb.replaceChildren();
@@ -1065,9 +1072,9 @@ $("#ncan").onclick=stopLoanEdit;
 $("#rf").addEventListener("submit",e=>{e.preventDefault();
  const er=$("#re");er.className="err";const lines=$("#rt").value.split("\n").map(x=>x.trim()).filter(Boolean);
  if(!lines.length){er.textContent="Paste at least one line.";return}
- lines.forEach(ln=>{const [n,p,q]=ln.split(",").map(x=>x.trim());if(!n)return;
-  let m=D.members.find(x=>same(x.name,n));if(!m){m={name:n.toUpperCase(),phone:"",pin:""};D.members.push(m)}
-  if(p)m.phone=p;if(/^\d{4}$/.test(q||""))m.pin=q});
+ lines.forEach(ln=>{const [n,p,q,jd]=ln.split(",").map(x=>x.trim());if(!n)return;
+  let m=D.members.find(x=>same(x.name,n));if(!m){m={name:n.toUpperCase(),phone:"",pin:"",joined:today()};D.members.push(m)}   // a new member shares only in interest from loans taken from today
+  if(p)m.phone=p;if(/^\d{4}$/.test(q||""))m.pin=q;if(/^\d{4}-\d{2}-\d{2}$/.test(jd||""))m.joined=jd});
  save();er.className="err ok";er.textContent="Roster updated.";$("#rt").value="";renderAdmin();
 });
 /* Download helpers: the public file has no phone numbers, only the scrambled last 4 digits */
@@ -1227,7 +1234,7 @@ $("#hy").onclick=()=>{
  const given=sum(ok,x=>x.amount),repaid=ok.filter(x=>x.status==="repaid"),out=ok.filter(x=>x.status==="approved"),outBal=sum(out,x=>balanceOf(x));
  /* interest sharing for this period: member loans 30/35/35, non-member loans 10/20/70 (only once fully repaid) */
  const mem=ok.filter(x=>x.type==="member"),im=sum(mem,x=>x.interest),mcost=Math.round(im*.30),mpool=im-mcost-Math.round(im*.35);
- const nr=ok.filter(x=>x.type==="nonmember"&&x.status==="repaid"),inn=sum(nr,x=>x.interest),guar=sum(nr,x=>commOf(x)),ncost=Math.round(inn*.20),nEach=(inn-guar-ncost)/nm;
+ const nr=ok.filter(x=>x.type==="nonmember"&&x.status==="repaid"),inn=sum(nr,x=>x.interest),guar=sum(nr,x=>commOf(x)),ncost=Math.round(inn*.20);
  const used=sum(ok,x=>feeOf(x.amount)),pool=mcost+ncost,exps=(D.expenses||[]).filter(e=>inP(e.date)),spentP=sum(exps,e=>e.amount);
  /* month by month */
  const months=[];{let[y,m]=st.split("-").map(Number);const[ey,em]=en.split("-").map(Number);while(y<ey||(y===ey&&m<=em)){months.push(y+"-"+pad(m));m++;if(m>12){m=1;y++}}}
@@ -1241,9 +1248,9 @@ $("#hy").onclick=()=>{
  const upto=en<today()?en:today(),dues=dueDates(st,upto),exp=dues.length*100;
  let tS=0,tP=0;
  const rows=D.members.map(m=>{const mv=sv.filter(r=>same(r.member,m.name)),sav=sum(mv,r=>r.amount),paid=sum(mv.filter(r=>r.kind!=="initial"),r=>r.amount),
-  own=sum(mem.filter(x=>same(x.borrower,m.name)),x=>x.interest),bs=Math.round(own*.35),gr=sum(nr.filter(x=>same(x.referredBy,m.name)),x=>commOf(x)),me=mEq(mem,m.name,nm),pay=sav+bs+me+gr+nEach;tS+=sav;tP+=pay;
+  own=sum(mem.filter(x=>same(x.borrower,m.name)),x=>x.interest),bs=Math.round(own*.35),gr=sum(nr.filter(x=>same(x.referredBy,m.name)),x=>commOf(x)),me=mEq(mem,m.name),ne=nEq(nr,m.name),pay=sav+bs+me+gr+ne;tS+=sav;tP+=pay;
   const gap=Math.max(0,exp-paid);
-  return "<tr><td>"+esc(m.name)+"</td><td>"+f(sav)+"</td><td>"+(gap?'<b style="color:#b00">Behind '+f(gap)+"</b>":"Up to date")+"</td><td>"+f(bs)+"</td><td>"+f(me)+"</td><td>"+f(gr)+"</td><td>"+f(nEach)+"</td><td><b>"+f(pay)+"</b></td></tr>"}).join("");
+  return "<tr><td>"+esc(m.name)+"</td><td>"+f(sav)+"</td><td>"+(gap?'<b style="color:#b00">Behind '+f(gap)+"</b>":"Up to date")+"</td><td>"+f(bs)+"</td><td>"+f(me)+"</td><td>"+f(gr)+"</td><td>"+f(ne)+"</td><td><b>"+f(pay)+"</b></td></tr>"}).join("");
  const behind=D.members.filter(m=>exp>sum(sv.filter(r=>same(r.member,m.name)&&r.kind!=="initial"),r=>r.amount)).length;
  const logo=(document.querySelector("#acct .pr-only svg")||{}).outerHTML||"",sig=(document.querySelector("#acct .pr-only img")||{}).src||"";
  const box=(a,b)=>'<div style="border:1px solid #bbb;border-radius:8px;padding:10px 12px"><div style="font-size:12px;color:#555">'+a+'</div><div style="font-size:20px;font-weight:700">'+b+"</div></div>";
@@ -1255,7 +1262,7 @@ $("#hy").onclick=()=>{
   +'<h2>Contributions</h2><p>Between the start date and '+esc(fmtDate(upto))+' there were '+dues.length+' due date(s) (the 14th and 28th). Each member should have saved KSh '+f(exp)+' by now. '+(behind?behind+" member(s) are behind.":"Every member is up to date.")+'</p>'
   +'<h2>Sharing the interest</h2><table><tr><th>Loans</th><th>Interest</th><th>Shared as</th></tr>'
   +'<tr><td>Member loans</td><td>KSh '+f(im)+'</td><td>30% costs and management (KSh '+f(mcost)+'), 35% to the borrowers, 35% equally among the other members, not the borrower</td></tr>'
-  +'<tr><td>Non-member loans, fully repaid</td><td>KSh '+f(inn)+'</td><td>20% to guarantors (KSh '+f(guar)+'), 20% costs and management (KSh '+f(ncost)+'), 60% equally (KSh '+f(nEach)+' each)</td></tr></table>'
+  +'<tr><td>Non-member loans, fully repaid</td><td>KSh '+f(inn)+'</td><td>20% to guarantors (KSh '+f(guar)+'), 20% costs and management (KSh '+f(ncost)+'), 60% equally among the members who had joined by the loan date</td></tr></table>'
   +'<p>Transaction costs used: KSh '+f(used)+' of the KSh '+f(pool)+' cost and management share. Other expenses: KSh '+f(spentP)+'. Left for management: KSh '+f(pool-used-spentP)+'.</p>'+(exps.length?'<table><tr><th>Date</th><th>Expense</th><th>Amount</th><th>Approved by</th></tr>'+exps.map(e=>'<tr><td>'+esc(fmtDate(e.date))+'</td><td>'+esc(e.item)+'</td><td>'+f(e.amount)+'</td><td>'+esc(e.by||'-')+'</td></tr>').join('')+'</table>':'')
   +'<h2>Each member</h2><table><tr><th>Member</th><th>Total saved</th><th>Contributions</th><th>35% borrower share</th><th>Equal share, member loans</th><th>Guarantor reward</th><th>Equal share, non-member loans</th><th>Estimated payout</th></tr>'+rows+'<tr><th>Total</th><th>'+f(tS)+'</th><th colspan=5></th><th>'+f(tP)+'</th></tr></table>'
   +'<p>Estimated payout = total saved + borrower share + both equal shares + guarantor reward. These are estimates from the ledger. The officials confirm the final figures at the meeting.</p>'

@@ -984,6 +984,11 @@ function renderAdmin(){
   act.append(h("button",{class:"btn sm",style:"margin-right:6px",onclick:()=>{const v=prompt("New 4-digit PIN for "+x.name,x.pin||"");if(v===null)return;if(!/^\d{4}$/.test(v.trim())){alert("The PIN must be exactly 4 digits.");return}x.pin=v.trim();save();renderAdmin()}},x.pin?"Change PIN":"Set PIN"));
   const link=x.pin?waTo(x.phone,"Best Investment Sacco: your personal PIN for the member portal is "+x.pin+". Keep it private."):"";
   if(link)act.append(h("a",{class:"btn sm",href:link,target:"_blank",rel:"noopener"},"Send PIN"));
+  act.append(h("button",{class:"btn sm",style:"margin-left:6px",onclick:()=>{   // remove: only a member with no records, so no money history is lost
+   const sv=D.savings.filter(r=>same(r.member,x.name)).length,ln=D.loans.filter(l=>same(l.borrower,x.name)||same(l.referredBy,x.name)).length;
+   if(sv||ln){alert(x.name+" has "+sv+" savings entries and "+ln+" loans or referrals. A member with records cannot be removed, so the ledger stays correct. Delete or correct those entries first if they were a mistake.");return}
+   if(!confirm("Remove "+x.name+" from the member list? This cannot be undone."))return;
+   D.members.splice(D.members.indexOf(x),1);save();renderAdmin()}},"Remove"));
   return h("tr",{},h("td",{},x.name),h("td",{},x.phone||"-"),h("td",{},x.pin||"not set"),h("td",{},money(sum(D.savings.filter(r=>same(r.member,x.name)),r=>r.amount))),act)}),"No members.",5);
  /* Every savings entry, with Edit and Delete buttons so mistakes can be fixed */
  const sv=$("#aSv");sv.replaceChildren();

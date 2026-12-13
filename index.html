@@ -408,6 +408,15 @@ footer a:hover{color:var(--acc)}
     <div class="err" id="syE"></div>
    </div>
    <div class="card">
+    <h3>Import from a spreadsheet</h3>
+    <p>Choose your BIS records file (.xlsx). The site reads the savings table, the loans to members and the loans to non-members, shows what it found, and adds only what is not in the ledger yet. Nothing is added until you tap the button below the preview.</p>
+    <label for="imf">Excel file</label><input id="imf" type="file" accept=".xlsx">
+    <label style="display:flex;gap:8px;align-items:center;margin-top:10px"><input id="imd" type="checkbox" checked style="width:auto"> Dates typed as day/month in the sheet (swap them when Excel read them as month/day)</label>
+    <div id="imo" style="margin-top:14px"></div>
+    <div class="btns"><button class="btn pri sm" id="imb" hidden>Add to the ledger</button></div>
+    <div class="err" id="ime"></div>
+   </div>
+   <div class="card">
     <h3>Publish and back up</h3>
     <p>Download <b>data.json</b> and upload it next to index.html. Each member's savings and loans inside it are locked with that member's PIN. The full backup holds everything including PINs, so keep it private.</p>
     <div class="btns"><button class="btn pri sm" id="xp">Download data.json</button><button class="btn sm" id="xb">Full backup</button><button class="btn pri sm" id="xd">Back up to Google Drive</button></div>
@@ -1108,6 +1117,92 @@ $("#prb").onclick=()=>{const t=$("#pr").value,er=$("#pre");er.className="err";
  if(non){$("#nn").value=bor.replace(/^non-member\s+/i,"");$("#nr").value=mem.name}else $("#nb").value=mem.name;
  $("#na").value=amt;$("#nd").value=due;er.className="err ok";er.textContent="Form filled. Check it, then tap Add loan.";
  $("#nf").scrollIntoView({behavior:RM?"auto":"smooth"})};
+/* Import from the BIS records spreadsheet (.xlsx). Read in the browser; nothing is sent anywhere. */
+async function imUnzip(buf){const dv=new DataView(buf),u8=new Uint8Array(buf);let e=u8.length-22;while(e>=0&&dv.getUint32(e,true)!==0x06054b50)e--;
+ if(e<0)throw new Error("Not an Excel file");const n=dv.getUint16(e+10,true);let p=dv.getUint32(e+16,true);const files={};
+ for(let i=0;i<n;i++){if(dv.getUint32(p,true)!==0x02014b50)break;const m=dv.getUint16(p+10,true),cs=dv.getUint32(p+20,true),nl=dv.getUint16(p+28,true),xl=dv.getUint16(p+30,true),cl=dv.getUint16(p+32,true),lo=dv.getUint32(p+42,true),
+  name=new TextDecoder().decode(u8.slice(p+46,p+46+nl));p+=46+nl+xl+cl;
+  files[name]=(()=>{const st=lo+30+dv.getUint16(lo+26,true)+dv.getUint16(lo+28,true),raw=u8.slice(st,st+cs);
+   if(m===0)return Promise.resolve(new TextDecoder().decode(raw));
+   return new Response(new Blob([raw]).stream().pipeThrough(new DecompressionStream("deflate-raw"))).text()})()}
+ return files}
+const imCol=r=>{let n=0;for(const c of r.replace(/\d/g,""))n=n*26+c.charCodeAt(0)-64;return n};
+async function imRead(file){const z=await imUnzip(await file.arrayBuffer()),X=t=>new DOMParser().parseFromString(t,"text/xml");
+ const ss=z["xl/sharedStrings.xml"]?[...X(await z["xl/sharedStrings.xml"]).getElementsByTagName("si")].map(si=>[...si.getElementsByTagName("t")].map(t=>t.textContent).join("")):[];
+ const wb=X(await z["xl/workbook.xml"]),rels=X(await z["xl/_rels/workbook.xml.rels"]),tg={};[...rels.getElementsByTagName("Relationship")].forEach(r=>tg[r.getAttribute("Id")]=r.getAttribute("Target"));
+ const out=[];
+ for(const sh of wb.getElementsByTagName("sheet")){let t=tg[sh.getAttribute("r:id")]||tg[sh.getAttributeNS("http://schemas.openxmlformats.org/officeDocument/2006/relationships","id")];if(!t)continue;t=t.replace(/^\/?(xl\/)?/,"xl/");if(!z[t])continue;
+  const cells={};[...X(await z[t]).getElementsByTagName("c")].forEach(c=>{const r=c.getAttribute("r"),ty=c.getAttribute("t"),v=c.getElementsByTagName("v")[0],is=c.getElementsByTagName("is")[0];let val=null;
+   if(ty==="s"&&v)val=ss[+v.textContent];else if(ty==="inlineStr"&&is)val=is.textContent;else if(ty==="str"||ty==="e"){val=v?v.textContent:null;if(ty==="e")val=null}else if(v&&v.textContent!=="")val=Number(v.textContent);
+   if(val!==null&&val!=="")cells[r]=val});
+  out.push({name:sh.getAttribute("name"),cells})}
+ return out}
+const imRC=(c,r,k)=>c[(()=>{let s="",n=k;while(n>0){const m=(n-1)%26;s=String.fromCharCode(65+m)+s;n=Math.floor((n-1)/26)}return s})()+r];
+const imNorm=t=>String(t==null?"":t).replace(/\s+/g," ").trim();
+const imKey=t=>imNorm(t).toLowerCase();
+function imDist(a,b){const m=a.length,n=b.length,d=Array.from({length:m+1},(_,i)=>[i,...Array(n).fill(0)]);for(let j=1;j<=n;j++)d[0][j]=j;
+ for(let i=1;i<=m;i++)for(let j=1;j<=n;j++)d[i][j]=Math.min(d[i-1][j]+1,d[i][j-1]+1,d[i-1][j-1]+(a[i-1]===b[j-1]?0:1));return d[m][n]}
+function imMember(name){const k=imKey(name);if(!k)return null;const e=D.members.find(m=>imKey(m.name)===k);if(e)return e.name;
+ const c=D.members.filter(m=>imDist(imKey(m.name),k)<=2);return c.length===1?c[0].name:null}
+const imISO=(y,m,d)=>y+"-"+pad(m)+"-"+pad(d);
+function imDate(v,swap){   // returns "YYYY-MM-DD" or ""
+ if(typeof v==="number"&&v>30000&&v<80000){const d=new Date(Math.round((v-25569)*864e5));let y=d.getUTCFullYear(),m=d.getUTCMonth()+1,dd=d.getUTCDate();
+  if(swap&&dd<=12){const t=m;m=dd;dd=t}return imISO(y,m,dd)}
+ const t=imNorm(v).match(/^(\d{1,2})[\/.\-](\d{1,2})[\/.\-](\d{2,4})$/);if(t){let y=+t[3];if(y<100)y+=2000;return imISO(y,+t[2],+t[1])}
+ const u=imNorm(v).match(/^(\d{4})-(\d{2})-(\d{2})/);return u?imISO(+u[1],+u[2],+u[3]):""}
+const imAdd=(iso0,n)=>{const d=new Date(iso0+"T12:00:00");d.setDate(d.getDate()+n);return imISO(d.getFullYear(),d.getMonth()+1,d.getDate())};
+function imParse(sheets,swap){const R={savings:[],loans:[],warn:[]},num=v=>typeof v==="number"?v:(+String(v||"").replace(/[^\d.]/g,"")||0);
+ for(const sh of sheets){const c=sh.cells,rows=[...new Set(Object.keys(c).map(k=>+k.replace(/\D/g,"")))].sort((a,b)=>a-b),maxR=rows[rows.length-1]||0;
+  const find=(re,r)=>{for(const k of Object.keys(c)){if(+k.replace(/\D/g,"")===r&&typeof c[k]==="string"&&re.test(c[k]))return imCol(k)}return 0};
+  /* 1. savings grid: a header row with NAME, then date cells across */
+  for(const r of rows){const nc=find(/^\s*name\s*$/i,r);if(!nc||find(/^\s*phone/i,r)===0&&find(/amount/i,r)===0)continue;
+   const dr=[r-1,r-2,r].find(x=>x>0&&Object.keys(c).filter(k=>+k.replace(/\D/g,"")===x&&typeof c[k]==="number"&&c[k]>30000&&c[k]<80000).length>=3);if(!dr)continue;
+   const dcols=Object.keys(c).filter(k=>+k.replace(/\D/g,"")===dr&&typeof c[k]==="number"&&c[k]>30000).map(k=>[imCol(k),imDate(c[k],false)]);
+   const ac=find(/^\s*amount/i,r);let first=dcols.length?dcols.map(x=>x[1]).sort()[0]:"";
+   for(let q=r+1;q<=maxR;q++){const nm=imNorm(imRC(c,q,nc));if(!nm)break;if(/total/i.test(nm))break;
+    const who=imMember(nm);if(!who){R.warn.push("Savings: no member called "+nm+" (skipped)");continue}
+    if(ac&&typeof imRC(c,q,ac)==="number"&&imRC(c,q,ac)>0)R.savings.push({member:who,amount:imRC(c,q,ac),date:first,kind:"initial"});
+    dcols.forEach(([col,dt])=>{const v=imRC(c,q,col);if(typeof v==="number"&&v>0)R.savings.push({member:who,amount:v,date:dt,kind:"saving"})})}}
+  /* 2. non-member loans: header with "PAID SO FAR" */
+  for(const r of rows){const pc=find(/paid so far/i,r);if(!pc)continue;const nc=find(/^\s*name/i,r),rc=find(/ref+er/i,r),ac=find(/^\s*amount\s*$/i,r),ic=find(/interest/i,r),dc=find(/date requested/i,r),uc=find(/^\s*due/i,r);
+   for(let q=r+1;q<=maxR;q++){const nm=imNorm(imRC(c,q,nc));if(!nm)break;const amt=num(imRC(c,q,ac));if(!amt)continue;
+    const ref=imMember(imRC(c,q,rc));if(!ref)R.warn.push("Non-member loan to "+nm+": referrer "+imNorm(imRC(c,q,rc))+" is not a member");
+    const rq=imDate(imRC(c,q,dc),swap),ints=num(imRC(c,q,ic))||Math.round(amt*.2);
+    R.loans.push({type:"nonmember",borrower:nm.replace(/^loan to\s+/i,""),referredBy:ref||imNorm(imRC(c,q,rc)),amount:amt,interest:ints,requestedOn:rq,dueOn:imDate(imRC(c,q,uc),swap)||imAdd(rq||today(),14),paid:num(imRC(c,q,pc))})}}
+  /* 3. member loans: a name, then DATE / LOAN AMOUNT / INTEREST / COST / AMOUNT PAID */
+  for(const r of rows){if(imKey(imRC(c,r,1))!=="date"||!/loan amount/i.test(imNorm(imRC(c,r,2)))||!/paid/i.test(imNorm(imRC(c,r,5))))continue;
+   const nm=imNorm(imRC(c,r-1,1));if(!nm)continue;const who=imMember(nm);if(!who){R.warn.push("Member loans: no member called "+nm+" (skipped)");continue}
+   for(let q=r+1;q<=maxR;q++){const dv=imRC(c,q,1),a=num(imRC(c,q,2));if(dv==null||!a)break;const rq=imDate(dv,swap);
+    R.loans.push({type:"member",borrower:who,referredBy:"",amount:a,interest:num(imRC(c,q,3))||Math.round(a*.1),requestedOn:rq,dueOn:imAdd(rq||today(),14),paid:num(imRC(c,q,5))})}}}
+ return R}
+let IM=null;
+function imFresh(R){   // keep only what the ledger does not have yet
+ const sv=R.savings.filter(x=>!D.savings.some(o=>same(o.member,x.member)&&o.date===x.date&&+o.amount===x.amount&&(o.kind||"saving")===x.kind));
+ const ln=R.loans.filter(x=>!D.loans.some(o=>o.type===x.type&&same(o.borrower,x.borrower)&&+o.amount===x.amount&&o.requestedOn===x.requestedOn));
+ return{sv,ln,dupS:R.savings.length-sv.length,dupL:R.loans.length-ln.length}}
+function imShow(){const o=$("#imo"),b=$("#imb");if(!IM){o.replaceChildren();b.hidden=true;return}
+ const F=imFresh(IM),bad=IM.loans.filter(x=>!x.requestedOn).length;
+ const t=(rows,head)=>h("div",{class:"tw"},h("table",{},h("thead",{},h("tr",{},...head.map(x=>h("th",{},x)))),h("tbody",{},...rows)));
+ o.replaceChildren(
+  h("p",{},h("b",{},"Found: "),F.sv.length+" new savings entries ("+F.dupS+" already in the ledger), "+F.ln.length+" new loans ("+F.dupL+" already in the ledger)."),
+  ...(IM.warn.length?[h("p",{style:"color:#fcd34d"},"Check these: "+IM.warn.join("; "))]:[]),
+  ...(bad?[h("p",{style:"color:#fcd34d"},bad+" loan(s) have no readable date and will use today's date.")]:[]),
+  ...(F.ln.length?[h("h3",{style:"margin:14px 0 6px"},"Loans to add"),t(F.ln.map(x=>h("tr",{},h("td",{},x.type==="member"?"Member":"Non-member"),h("td",{},x.borrower),h("td",{},x.referredBy||"-"),h("td",{},x.requestedOn||"-"),h("td",{},money(x.amount)),h("td",{},money(x.interest)),h("td",{},money(x.paid)))),["Type","Borrower","Guarantor","Date","Loan","Interest","Paid so far"])]:[]),
+  ...(F.sv.length?[h("h3",{style:"margin:14px 0 6px"},"Savings to add"),t(F.sv.map(x=>h("tr",{},h("td",{},x.member),h("td",{},x.date),h("td",{},money(x.amount)),h("td",{},x.kind==="initial"?"Joining":"Saving"))),["Member","Date","Amount","Kind"])]:[]));
+ b.hidden=!(F.sv.length||F.ln.length);b.textContent="Add "+(F.sv.length+F.ln.length)+" entries to the ledger"}
+async function imLoad(){const f=$("#imf").files[0],er=$("#ime");er.className="err";er.textContent="";IM=null;imShow();if(!f)return;
+ try{if(typeof DecompressionStream==="undefined")throw new Error("This browser cannot open Excel files. Use an up-to-date Chrome or Edge.");
+  IM={sheets:await imRead(f)};IM.parsed=imParse(IM.sheets,$("#imd").checked);IM.warn=IM.parsed.warn;IM.savings=IM.parsed.savings;IM.loans=IM.parsed.loans;
+  if(!IM.savings.length&&!IM.loans.length){er.textContent="No savings or loans were found in that file.";IM=null}imShow()}
+ catch(e){er.textContent="Could not read that file: "+e.message;IM=null;imShow()}}
+$("#imf").onchange=imLoad;
+$("#imd").onchange=()=>{if(IM){IM.parsed=imParse(IM.sheets,$("#imd").checked);IM.warn=IM.parsed.warn;IM.savings=IM.parsed.savings;IM.loans=IM.parsed.loans;imShow()}};
+$("#imb").onclick=()=>{if(!IM)return;const F=imFresh(IM),er=$("#ime");
+ F.sv.forEach(x=>D.savings.push({member:x.member,amount:x.amount,date:x.date||today(),kind:x.kind}));
+ F.ln.forEach(x=>{const L={type:x.type,borrower:x.borrower,referredBy:x.referredBy,amount:x.amount,interest:x.interest,commission:x.type==="nonmember"?Math.round(x.interest*.2):0,requestedOn:x.requestedOn||today(),dueOn:x.dueOn,paidOn:"",status:"approved",payments:[]};
+  if(x.paid>0)L.payments.push({amount:x.paid,date:L.requestedOn});syncLoan(L);D.loans.push(L)});
+ save();er.className="err ok";er.textContent="Added "+F.sv.length+" savings entries and "+F.ln.length+" loans. Repayment dates are not in the sheet, so each payment is dated the same day as its loan; edit them in the payments list if needed.";
+ IM=null;$("#imf").value="";imShow();renderAdmin()};
 /* Backup reminder: remembers when Full backup was last used and warns after 7 days */
 const BK=KEY+"-lastbackup";
 function bkUi(){const t=+lsGet(BK)||0,days=t?Math.floor((Date.now()-t)/864e5):0,has=D.savings.length||D.loans.length;

@@ -985,7 +985,7 @@ function renderAdmin(){
   const link=x.pin?waTo(x.phone,"Best Investment Sacco: your personal PIN for the member portal is "+x.pin+". Keep it private."):"";
   if(link)act.append(h("a",{class:"btn sm",href:link,target:"_blank",rel:"noopener"},"Send PIN"));
   act.append(h("button",{class:"btn sm",style:"margin-left:6px",onclick:()=>{   // remove: only a member with no records, so no money history is lost
-   const sv=D.savings.filter(r=>same(r.member,x.name)).length,ln=D.loans.filter(l=>same(l.borrower,x.name)||same(l.referredBy,x.name)).length;
+   const sv=D.savings.filter(r=>same(r.member,x.name)).length,ln=D.loans.filter(l=>(l.type==="member"&&same(l.borrower,x.name))||same(l.referredBy,x.name)).length;   // a non-member loan only keeps the name as text, so it does not block removal
    if(sv||ln){alert(x.name+" has "+sv+" savings entries and "+ln+" loans or referrals. A member with records cannot be removed, so the ledger stays correct. Delete or correct those entries first if they were a mistake.");return}
    if(!confirm("Remove "+x.name+" from the member list? This cannot be undone."))return;
    D.members.splice(D.members.indexOf(x),1);save();renderAdmin()}},"Remove"));

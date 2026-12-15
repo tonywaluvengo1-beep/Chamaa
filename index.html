@@ -464,7 +464,7 @@ footer a:hover{color:var(--acc)}
    <div class="card">
     <h3>Interest received by each member</h3>
     <p id="irI"></p>
-    <div class="tw"><table><thead><tr><th>Member</th><th>35% on own loans</th><th>Equal share, member loans</th><th>Guarantor reward</th><th>Equal share, non-member loans</th><th>Total received</th></tr></thead><tbody id="aIr"></tbody></table></div>
+    <div class="tw"><table><thead><tr><th>Member</th><th>35% on own loans</th><th>Equal share, member loans</th><th>Guarantor reward</th><th>Equal share, non-member loans</th><th>Total received</th><th>% of savings (to date)</th></tr></thead><tbody id="aIr"></tbody></table></div>
    </div>
    <div class="card">
     <h3>Officials and their duties</h3>
@@ -954,11 +954,12 @@ $("#pcB").onclick=()=>{const t=$("#pcT").value,er=$("#pcE");er.className="err";
  m.pin=np;save();$("#pcT").value="";renderAdmin();er.className="err ok";er.textContent="PIN changed for "+m.name+". Download and upload a new data.json so it works."};
 
 /* Interest received by each member (Admin only; members do not see the sharing) */
-function renderInterest(){const q=shares(),ok=D.loans.filter(counts),nr=D.loans.filter(x=>x.type==="nonmember"&&x.status==="repaid");let tot=0;
+function renderInterest(){const q=shares(),ok=D.loans.filter(counts),nr=D.loans.filter(x=>x.type==="nonmember"&&x.status==="repaid");let tot=0,totS=0;
  const rows=D.members.map(m=>{const own=sum(ok.filter(x=>x.type==="member"&&same(x.borrower,m.name)),x=>x.interest),bs=Math.round(own*.35),gr=sum(nr.filter(x=>same(x.referredBy,m.name)),x=>commOf(x)),me=mEq(q.mlist,m.name),ne=nEq(nr,m.name),t=bs+me+gr+ne;tot+=t;
-  return h("tr",{},h("td",{},m.name),h("td",{},money(bs)),h("td",{},money(me)),h("td",{},money(gr)),h("td",{},money(ne)),h("td",{},h("b",{},money(t))))});
- $("#irI").textContent="Member-loan interest "+money(q.im)+" (30% costs, 35% borrowers, 35% shared equally among the other members) and non-member interest "+money(q.inn)+" from fully repaid loans (20% guarantors, 20% costs, 60% shared equally). Total received by members: "+money(tot)+".";
- $("#aIr").replaceChildren(...(rows.length?rows:[h("tr",{},h("td",{colspan:6},"No members yet."))]))}
+  const sv=sum(D.savings.filter(r=>same(r.member,m.name)),r=>r.amount);totS+=sv;
+  return h("tr",{},h("td",{},m.name),h("td",{},money(bs)),h("td",{},money(me)),h("td",{},money(gr)),h("td",{},money(ne)),h("td",{},h("b",{},money(t))),h("td",{},h("b",{},sv>0?(t/sv*100).toFixed(1)+"%":"-")))});
+ $("#irI").textContent="Member-loan interest "+money(q.im)+" (30% costs, 35% borrowers, 35% shared equally among the other members) and non-member interest "+money(q.inn)+" from fully repaid loans (20% guarantors, 20% costs, 60% shared equally). Total received by members: "+money(tot)+". The last column is the interest received so far divided by the member's total savings, as at "+fmtDate(today())+" (for all members together: "+(totS>0?(tot/totS*100).toFixed(1)+"%":"-")+"). It is the return since the sacco started, not a yearly rate.";
+ $("#aIr").replaceChildren(...(rows.length?rows:[h("tr",{},h("td",{colspan:7},"No members yet."))]))}
 $("#alock").onclick=()=>{$("#links a[href='#admin']").textContent="Admin";unlocked=false;$("#adBox").hidden=true;$("#pinf").hidden=false;pinUi()};
 /* Non-member loans show "Referred by"; member loans show the member list */
 $("#nt").onchange=()=>{const n=$("#nt").value==="nonmember";$("#nnw").hidden=!n;$("#nbw").hidden=n};

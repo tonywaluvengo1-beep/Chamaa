@@ -343,6 +343,7 @@ footer a:hover{color:var(--acc)}
   <div class="grid" style="margin-bottom:22px">
    <div class="card"><p>Total savings</p><div class="big" id="aTot">-</div></div>
    <div class="card"><p>Loans issued</p><div class="big" id="aLent">-</div></div>
+   <div class="card"><p>Remaining account balance</p><div class="big" id="aBal">-</div><p class="muted" id="aBalN" style="font-size:.85rem;margin-top:8px"></p></div>
    <div class="card"><p>Member interest (10%)</p><div class="big" id="aIm">-</div></div>
    <div class="card"><p>Non-member interest (20%)</p><div class="big" id="aIn">-</div></div>
    <div class="card"><p>Total interest</p><div class="big" id="aIt">-</div></div>
@@ -968,6 +969,9 @@ function renderAdmin(){
  ["#sm","#nb","#nr","#pm"].forEach(s=>fillSel($(s),true));
  const ok=D.loans.filter(counts),im=sum(ok.filter(x=>x.type==="member"),x=>x.interest),inn=sum(ok.filter(x=>x.type==="nonmember"),x=>x.interest);
  $("#aTot").textContent=money(sum(D.savings,r=>r.amount));$("#aLent").textContent=money(sum(ok,x=>x.amount));
+ {const sv=sum(D.savings,r=>r.amount),unpaid=sum(ok.filter(x=>x.status!=="repaid"),x=>balanceOf(x)),bal=sv+im+inn-unpaid,c2=cmFigures();
+  $("#aBal").textContent=money(bal);
+  $("#aBalN").textContent="Total saved "+money(sv)+" + interest on all loans "+money(im+inn)+" - unpaid loans (what borrowers still owe, with interest) "+money(unpaid)+". This is the cash that should be in the account. After the expenses recorded ("+money(c2.spent)+") it is "+money(bal-c2.spent)+"."}
  $("#aIm").textContent=money(im);$("#aIn").textContent=money(inn);$("#aIt").textContent=money(im+inn);{const q=shares(),c=cmFigures(),used=c.used,pool=c.pool;$("#aFee").textContent=money(used);$("#aFeeL").textContent=money(c.left);
   $("#aFeeN").textContent="Cost pools so far: "+money(q.mcost)+" (30% of member interest) + "+money(q.ncost)+" (20% of non-member interest, once repaid) = "+money(pool)+". Other expenses recorded: "+money(c.spent)+"."}
  $("#aRw").textContent=money(sum(ok.filter(x=>x.status==="repaid"),x=>commOf(x)));{const pe=sum(ok.filter(x=>x.status==="approved"),x=>commOf(x));$("#aRwP").textContent=pe?money(pe)+" pending until those loans are fully paid.":""}

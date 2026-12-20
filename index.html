@@ -499,6 +499,7 @@ footer a:hover{color:var(--acc)}
   <div class="btns"><button class="btn pri sm" id="gp">Generate missing PINs</button></div><div class="err" id="gpe"></div>
   <div class="tw"><table><thead><tr><th>Member</th><th>Phone</th><th>PIN</th><th>Total saved</th><th>Action</th></tr></thead><tbody id="aMem"></tbody></table></div>
   <h3 style="margin-top:34px">All savings entries</h3>
+  <label for="svd">Show only one date (leave empty to see everything)</label><input id="svd" type="date" style="max-width:240px">
   <div class="tw"><table><thead><tr><th>Member</th><th>Type</th><th>Amount</th><th>Date</th><th>Action</th></tr></thead><tbody id="aSv"></tbody></table></div>
   <h3 style="margin-top:34px">All loans</h3>
   <div class="err" id="od"></div>
@@ -963,6 +964,7 @@ function renderInterest(){const q=shares(),ok=D.loans.filter(counts),nr=D.loans.
  $("#aIr").replaceChildren(...(rows.length?rows:[h("tr",{},h("td",{colspan:7},"No members yet."))]))}
 $("#alock").onclick=()=>{$("#links a[href='#admin']").textContent="Admin";unlocked=false;$("#adBox").hidden=true;$("#pinf").hidden=false;pinUi()};
 /* Non-member loans show "Referred by"; member loans show the member list */
+$("#svd").onchange=()=>renderAdmin();
 $("#nt").onchange=()=>{const n=$("#nt").value==="nonmember";$("#nnw").hidden=!n;$("#nbw").hidden=n};
 function renderAdmin(){
  $("#pinf").hidden=true;$("#adBox").hidden=false;bkUi();renderTracker();fillSettings();
@@ -997,9 +999,12 @@ function renderAdmin(){
   return h("tr",{},h("td",{},x.name),h("td",{},x.phone||"-"),h("td",{},x.pin||"not set"),h("td",{},money(sum(D.savings.filter(r=>same(r.member,x.name)),r=>r.amount))),act)}),"No members.",5);
  /* Every savings entry, with Edit and Delete buttons so mistakes can be fixed */
  const sv=$("#aSv");sv.replaceChildren();
- row(sv,D.savings.map((r,i)=>h("tr",{},h("td",{},r.member),h("td",{},r.kind==="initial"?"Joining":"Savings"),h("td",{},money(r.amount)),h("td",{},r.date),
+ /* Grouped by member (in the member list order), each member's entries together: joining first, then by date. The date box narrows the list to one day. */
+ const mo=n=>{const k=D.members.findIndex(m=>same(m.name,n));return k<0?9999:k},dq=($("#svd")||{}).value||"";
+ const order=D.savings.map((r,i)=>i).filter(i=>!dq||D.savings[i].date===dq).sort((a,b)=>{const x=D.savings[a],y=D.savings[b];return mo(x.member)-mo(y.member)||String(x.member).localeCompare(String(y.member))||((x.kind==="initial"?0:1)-(y.kind==="initial"?0:1))||String(x.date).localeCompare(String(y.date))});
+ row(sv,order.map(i=>{const r=D.savings[i];return h("tr",{},h("td",{},r.member),h("td",{},r.kind==="initial"?"Joining":"Savings"),h("td",{},money(r.amount)),h("td",{},r.date),
   h("td",{},h("button",{class:"btn sm",style:"margin-right:6px",onclick:()=>startEdit(i)},"Edit"),
-  h("button",{class:"btn sm",onclick:()=>{if(confirm("Delete this savings entry?")){D.savings.splice(i,1);stopEdit();save();renderAdmin()}}},"Delete")))),"No savings recorded yet.",5);
+  h("button",{class:"btn sm",onclick:()=>{if(confirm("Delete this savings entry?")){D.savings.splice(i,1);stopEdit();save();renderAdmin()}}},"Delete")))}),dq?"No savings on that date.":"No savings recorded yet.",5);
  renderDocs();renderInterest();renderExp();renderRemind();renderNotices();renderPinInfo();$("#aRoles").replaceChildren(...ROLES.map(r=>roleCard(r,false)));const pend=D.loans.filter(x=>x.status==="pending").length;   // notification: requests waiting for approval
  $("#pq").hidden=!pend;$("#pqt").textContent=pend+" loan request(s) need approval or rejection.";
  $("#links a[href='#admin']").textContent=pend?"Admin ("+pend+")":"Admin";

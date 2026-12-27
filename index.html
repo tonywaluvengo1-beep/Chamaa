@@ -428,8 +428,8 @@ footer a:hover{color:var(--acc)}
    <div class="card">
     <h3>Transaction cost per loan</h3>
     <p>Paid from the 30% (member loans) and 20% (non-member loans) cost and management shares. Nothing extra is added to what the borrower repays. Only officials see this.</p>
-    <ul style="margin:0 0 8px;padding-left:18px;line-height:1.7"><li><b>Ksh 10</b> for loans of Ksh 500 to 1,000</li><li><b>Ksh 15</b> for Ksh 1,001 to 1,500</li><li><b>Ksh 25</b> for Ksh 1,501 to 3,000</li><li><b>Ksh 44</b> for Ksh 3,001 to 5,000</li></ul>
-    <p style="font-size:.9rem">No cost is set for loans below Ksh 500 or above Ksh 5,000.</p>
+    <ul style="margin:0 0 8px;padding-left:18px;line-height:1.7"><li><b>Ksh 11</b> + tax 0.9 for loans of Ksh 101 to 500</li><li><b>Ksh 13</b> + tax 1.5 for Ksh 501 to 1,499</li><li><b>Ksh 15</b> + tax 1.8 for Ksh 1,500 to 1,999</li><li><b>Ksh 24</b> + tax 2.1 for Ksh 2,000 to 2,500</li><li><b>Ksh 34</b> (no tax set) for Ksh 2,501 to 3,500</li></ul>
+    <p style="font-size:.9rem">No cost is set for loans below Ksh 101 or above Ksh 3,500. The cost of a loan is the charge plus the tax.</p>
    </div>
    <div class="card">
     <h3>Costs and management: expenses</h3>
@@ -613,7 +613,10 @@ function cmFigures(){const q=shares(),ok=D.loans.filter(counts),used=sum(ok,x=>f
 const weakPin=p=>!/^\d{4}$/.test(p)||/^(\d)\1{3}$/.test(p)||"0123456789".includes(p)||"9876543210".includes(p)||/^(\d\d)\1$/.test(p)||["2580","1004","2000","1122","6969"].includes(p);
 const TREAS="254797211277";
 /* Transaction cost per loan. It is paid out of the 30% / 20% "transaction cost and management" shares, so it is NOT added to what the borrower owes. */
-const feeOf=a=>a>=500&&a<=1000?10:a>1000&&a<=1500?15:a>1500&&a<=3000?25:a>3000&&a<=5000?44:0;
+/* Transaction cost of a loan = charge + tax, by loan amount. Nothing is set below Ksh 101 or above Ksh 3,500. */
+const FEES=[[101,500,11,0.9],[501,1499,13,1.5],[1500,1999,15,1.8],[2000,2500,24,2.1],[2501,3500,34,0]];
+const feeOf=a=>{const t=FEES.find(f=>a>=f[0]&&a<=f[1]);return t?t[2]+t[3]:0};
+const moneyD=n=>"KSh "+(Math.round((Number(n)||0)*10)/10).toLocaleString("en-KE",{maximumFractionDigits:1});
 const totalOf=x=>(Number(x.amount)||0)+(Number(x.interest)||0);
 const paidOf=x=>x.payments&&x.payments.length?sum(x.payments,q=>q.amount):(x.status==="repaid"?totalOf(x):0);   // older "repaid" loans count as fully paid
 const balanceOf=x=>Math.max(0,totalOf(x)-paidOf(x));
@@ -928,7 +931,7 @@ $("#dla").onclick=()=>{const u=$("#dlu").value.trim(),n=$("#dln").value.trim(),e
 
 /* ---------- Expenses, reminders, notices, PIN changes ---------- */
 function renderExp(){D.expenses=D.expenses||[];const c=cmFigures();
- $("#exI").textContent="Cost and management share so far: "+money(c.pool)+". Transaction costs used: "+money(c.used)+". Other expenses: "+money(c.spent)+". Left: "+money(c.left)+".";
+ $("#exI").textContent="Cost and management share so far: "+money(c.pool)+". Transaction costs used: "+moneyD(c.used)+". Other expenses: "+money(c.spent)+". Left: "+moneyD(c.left)+".";
  if(!$("#exd").value)$("#exd").value=today();
  const rows=D.expenses.slice().reverse().map(e=>h("tr",{},h("td",{},fmtDate(e.date)),h("td",{},e.item),h("td",{},money(e.amount)),h("td",{},e.by||"-"),h("td",{},h("button",{class:"btn sm",onclick:()=>{if(!confirm("Delete this expense?"))return;D.expenses=D.expenses.filter(x=>x.id!==e.id);save();renderAdmin()}},"Delete"))));
  $("#aEx").replaceChildren(...(rows.length?rows:[h("tr",{},h("td",{colspan:5},"No expenses recorded yet."))]))}
@@ -979,9 +982,9 @@ function renderAdmin(){
  const ok=D.loans.filter(counts),im=sum(ok.filter(x=>x.type==="member"),x=>x.interest),inn=sum(ok.filter(x=>x.type==="nonmember"),x=>x.interest);
  $("#aTot").textContent=money(sum(D.savings,r=>r.amount));$("#aLent").textContent=money(sum(ok,x=>x.amount));
  {const sv=sum(D.savings,r=>r.amount),unpaid=sum(ok.filter(x=>x.status!=="repaid"),x=>balanceOf(x)),c2=cmFigures(),fees=c2.used,bal=sv+im+inn-unpaid-fees;
-  $("#aBal").textContent=money(bal);
-  $("#aBalN").textContent="Total saved "+money(sv)+" + interest on all loans "+money(im+inn)+" - unpaid loans (what borrowers still owe, with interest) "+money(unpaid)+" - transaction costs "+money(fees)+". After the other expenses recorded ("+money(c2.spent)+") it is "+money(bal-c2.spent)+"."}
- $("#aIm").textContent=money(im);$("#aIn").textContent=money(inn);$("#aIt").textContent=money(im+inn);{const q=shares(),c=cmFigures(),used=c.used,pool=c.pool;$("#aFee").textContent=money(used);$("#aFeeL").textContent=money(c.left);
+  $("#aBal").textContent=moneyD(bal);
+  $("#aBalN").textContent="Total saved "+money(sv)+" + interest on all loans "+money(im+inn)+" - unpaid loans (what borrowers still owe, with interest) "+money(unpaid)+" - transaction costs "+moneyD(fees)+". After the other expenses recorded ("+money(c2.spent)+") it is "+moneyD(bal-c2.spent)+"."}
+ $("#aIm").textContent=money(im);$("#aIn").textContent=money(inn);$("#aIt").textContent=money(im+inn);{const q=shares(),c=cmFigures(),used=c.used,pool=c.pool;$("#aFee").textContent=moneyD(used);$("#aFeeL").textContent=moneyD(c.left);
   $("#aFeeN").textContent="Cost pools so far: "+money(q.mcost)+" (30% of member interest) + "+money(q.ncost)+" (20% of non-member interest, once repaid) = "+money(pool)+". Other expenses recorded: "+money(c.spent)+"."}
  $("#aRw").textContent=money(sum(ok.filter(x=>x.status==="repaid"),x=>commOf(x)));{const pe=sum(ok.filter(x=>x.status==="approved"),x=>commOf(x));$("#aRwP").textContent=pe?money(pe)+" pending until those loans are fully paid.":""}
  /* Member loan interest is split 30 / 35 / 35; the equal pool is what is left, so the three parts always add up exactly */
@@ -1255,7 +1258,7 @@ $("#hy").onclick=()=>{
  let first=D.savings.map(r=>r.date).filter(Boolean).sort()[0]||today();
  const st=prompt("Period start date (YYYY-MM-DD)",D.settings.start||first),en=prompt("Period end date (YYYY-MM-DD)","2027-03-28");
  if(!iso8.test(st||"")||!iso8.test(en||"")||st>en){w.close();alert("Use the date format YYYY-MM-DD, with the start before the end.");return}
- const esc=t=>String(t).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c])),f=n=>Math.round(n).toLocaleString("en-KE");
+ const esc=t=>String(t).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c])),f=n=>Math.round(n).toLocaleString("en-KE"),fd=n=>(Math.round(n*10)/10).toLocaleString("en-KE",{maximumFractionDigits:1});
  const inP=d=>d>=st&&d<=en,sv=D.savings.filter(r=>inP(r.date)),ln=D.loans.filter(x=>inP(x.requestedOn)),ok=ln.filter(counts),nm=D.members.length||1;
  const saved=sum(sv.filter(r=>r.kind!=="initial"),r=>r.amount),joined=sum(sv.filter(r=>r.kind==="initial"),r=>r.amount);
  const given=sum(ok,x=>x.amount),repaid=ok.filter(x=>x.status==="repaid"),out=ok.filter(x=>x.status==="approved"),outBal=sum(out,x=>balanceOf(x));
@@ -1290,7 +1293,7 @@ $("#hy").onclick=()=>{
   +'<h2>Sharing the interest</h2><table><tr><th>Loans</th><th>Interest</th><th>Shared as</th></tr>'
   +'<tr><td>Member loans</td><td>KSh '+f(im)+'</td><td>30% costs and management (KSh '+f(mcost)+'), 35% to the borrowers, 35% equally among the other members, not the borrower</td></tr>'
   +'<tr><td>Non-member loans, fully repaid</td><td>KSh '+f(inn)+'</td><td>20% to guarantors (KSh '+f(guar)+'), 20% costs and management (KSh '+f(ncost)+'), 60% equally among the members who had joined by the loan date</td></tr></table>'
-  +'<p>Transaction costs used: KSh '+f(used)+' of the KSh '+f(pool)+' cost and management share. Other expenses: KSh '+f(spentP)+'. Left for management: KSh '+f(pool-used-spentP)+'.</p>'+(exps.length?'<table><tr><th>Date</th><th>Expense</th><th>Amount</th><th>Approved by</th></tr>'+exps.map(e=>'<tr><td>'+esc(fmtDate(e.date))+'</td><td>'+esc(e.item)+'</td><td>'+f(e.amount)+'</td><td>'+esc(e.by||'-')+'</td></tr>').join('')+'</table>':'')
+  +'<p>Transaction costs used: KSh '+fd(used)+' of the KSh '+f(pool)+' cost and management share. Other expenses: KSh '+f(spentP)+'. Left for management: KSh '+fd(pool-used-spentP)+'.</p>'+(exps.length?'<table><tr><th>Date</th><th>Expense</th><th>Amount</th><th>Approved by</th></tr>'+exps.map(e=>'<tr><td>'+esc(fmtDate(e.date))+'</td><td>'+esc(e.item)+'</td><td>'+f(e.amount)+'</td><td>'+esc(e.by||'-')+'</td></tr>').join('')+'</table>':'')
   +'<h2>Each member</h2><table><tr><th>Member</th><th>Total saved</th><th>Contributions</th><th>35% borrower share</th><th>Equal share, member loans</th><th>Guarantor reward</th><th>Equal share, non-member loans</th><th>Estimated payout</th></tr>'+rows+'<tr><th>Total</th><th>'+f(tS)+'</th><th colspan=5></th><th>'+f(tP)+'</th></tr></table>'
   +'<p>Estimated payout = total saved + borrower share + both equal shares + guarantor reward. These are estimates from the ledger. The officials confirm the final figures at the meeting.</p>'
   +'<div style="margin-top:40px;break-inside:avoid">'+(sig?'<img alt="Treasurer signature" src="'+sig+'" style="display:block;width:190px">':"")+'<div style="width:260px;border-top:1px solid #000;margin-top:4px;padding-top:6px"><b>Treasurer</b><br>Tony Bunyolia</div></div>'

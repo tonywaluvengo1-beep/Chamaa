@@ -442,6 +442,16 @@ footer a:hover{color:var(--acc)}
     <div class="tw"><table><thead><tr><th>Date</th><th>Item</th><th>Amount</th><th>Approved by</th><th>Action</th></tr></thead><tbody id="aEx"></tbody></table></div>
    </div>
    <div class="card">
+    <h3>Other investments</h3>
+    <p id="ivI"></p>
+    <div class="row2"><div><label for="ivd">Date</label><input id="ivd" type="date"></div><div><label for="iva">Amount put in (KSh)</label><input id="iva" type="number" min="1"></div></div>
+    <label for="ivn">What was invested in?</label><input id="ivn" autocomplete="off" placeholder="e.g. Shares, land, a small business">
+    <label for="ivt">Notes (optional)</label><input id="ivt" autocomplete="off" placeholder="e.g. Where, who holds it, how long">
+    <div class="btns"><button class="btn pri sm" id="ivs" type="button">Add investment</button></div>
+    <div class="err" id="ivE"></div>
+    <div class="tw"><table><thead><tr><th>Investment</th><th>Date</th><th>Put in</th><th>Income received</th><th>Value now</th><th>Action</th></tr></thead><tbody id="aIv"></tbody></table></div>
+   </div>
+   <div class="card">
     <h3>Who needs a reminder</h3>
     <p id="rmI"></p>
     <div class="tw"><table><thead><tr><th>Member</th><th>Reason</th><th>Action</th></tr></thead><tbody id="aRm"></tbody></table></div>
@@ -733,7 +743,7 @@ $("#payf").addEventListener("submit",e=>{e.preventDefault();
 /* ---------- Data: saved in this browser (admin) or read from data.json (members) ---------- */
 const KEY="umoja-chamaa-v1",PK=KEY+"-pin";
 const SEED=["BRENDA KARANI","TONY BUNYOLIA","JOB WAFULA","CONSOLATA WAFULA","STACY SASI","MERCY WAFULA","GLORIA SANIA","BENARD MULUNDA","DICKSON JUMA","JOB WALELA"];
-let D={members:SEED.map(n=>({name:n,phone:"",pin:""})),savings:[],loans:[],docs:[],expenses:[],notices:[],settings:{group:"",start:""}},LOCAL=false;   // LOCAL = this browser holds the admin's own full data
+let D={members:SEED.map(n=>({name:n,phone:"",pin:""})),savings:[],loans:[],docs:[],expenses:[],invest:[],notices:[],settings:{group:"",start:""}},LOCAL=false;   // LOCAL = this browser holds the admin's own full data
 const lsGet=k=>{try{return localStorage.getItem(k)}catch(e){return null}};
 const lsSet=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
 /* Live updates: officials who are connected to Firebase publish the locked member records here, and members read them. */
@@ -741,7 +751,7 @@ const LIVE_DB="https://bis-sacco-default-rtdb.firebaseio.com";
 const save=()=>{LOCAL=true;lsSet(KEY,JSON.stringify(D));try{window.__sy&&window.__sy()}catch(e){}};   // saving makes this browser the admin copy
 async function load(){
  const s=lsGet(KEY);                                   // admin's own copy wins
- if(s){try{D=JSON.parse(s);LOCAL=true;D.settings=D.settings||{group:"",start:""};D.docs=D.docs||[];D.expenses=D.expenses||[];D.notices=D.notices||[];D.members.forEach(m=>{m.pin=m.pin||"";delete m.k});return}catch(e){}}
+ if(s){try{D=JSON.parse(s);LOCAL=true;D.settings=D.settings||{group:"",start:""};D.docs=D.docs||[];D.expenses=D.expenses||[];D.invest=D.invest||[];D.notices=D.notices||[];D.members.forEach(m=>{m.pin=m.pin||"";delete m.k});return}catch(e){}}
  /* members read the published file: names plus one locked record each */
  const get=async u=>{try{const r=await fetch(u,{cache:"no-store"});if(!r.ok)return null;const j=await r.json();return j&&j.members?j:null}catch(e){return null}};
  const [live,file]=await Promise.all([get(LIVE_DB+"/public.json"),get("data.json")]);
@@ -873,7 +883,7 @@ const syUrl=async()=>sy.db.replace(/\/+$/,"")+"/chamaa.json?auth="+encodeURIComp
 async function syGet(){const r=await fetch(await syUrl(),{cache:"no-store"});if(!r.ok)throw Error("Could not read the shared copy ("+r.status+"). Check the database rules and that your email is allowed.");return r.json()}
 async function syPut(o){const r=await fetch(await syUrl(),{method:"PUT",body:JSON.stringify(o)});if(!r.ok)throw Error("Could not save to the shared copy ("+r.status+").")}
 async function syPush(base){const rev=base+1;await syPut({rev,at:new Date().toISOString(),data:D});lsSet(SR,String(rev));dirty=false;lsSet(SD,"0")}
-function syTake(rem){const d=rem.data||{};D={members:d.members||[],savings:d.savings||[],loans:d.loans||[],docs:d.docs||[],expenses:d.expenses||[],notices:d.notices||[],settings:Object.assign({group:"",start:""},d.settings||{})};
+function syTake(rem){const d=rem.data||{};D={members:d.members||[],savings:d.savings||[],loans:d.loans||[],docs:d.docs||[],expenses:d.expenses||[],invest:d.invest||[],notices:d.notices||[],settings:Object.assign({group:"",start:""},d.settings||{})};
  D.members.forEach(m=>{m.pin=m.pin||"";m.phone=m.phone||""});D.loans.forEach(x=>{if(x.payments&&!Array.isArray(x.payments))x.payments=Object.values(x.payments)});
  LOCAL=true;lsSet(KEY,JSON.stringify(D));lsSet(SR,String(rem.rev||0));dirty=false;lsSet(SD,"0");if(unlocked)renderAdmin()}
 async function syncNow(manual){if(!sy||syBusy)return;syBusy=true;
@@ -930,6 +940,22 @@ $("#dla").onclick=()=>{const u=$("#dlu").value.trim(),n=$("#dln").value.trim(),e
  D.docs=D.docs||[];D.docs.push({id:"d"+Date.now(),kind:"link",name:n,note:$("#dnote").value.trim(),url:u,date:today()});save();$("#dlu").value="";$("#dln").value="";er.className="err ok";er.textContent="Link added.";renderDocs()};
 
 /* ---------- Expenses, reminders, notices, PIN changes ---------- */
+/* Other investments (Admin only). Money put in leaves the account balance; income received comes back into it. */
+const invSums=()=>{const v=D.invest||[];return{put:sum(v,x=>x.amount),inc:sum(v,x=>sum(x.income||[],i=>i.amount)),val:sum(v,x=>x.value!=null&&x.value!==""?+x.value:x.amount)}};
+function renderInv(){D.invest=D.invest||[];const t=invSums();
+ $("#ivI").textContent=D.invest.length?"Put in so far: "+money(t.put)+". Income received: "+money(t.inc)+". Value now: "+money(t.val)+". The money put in is taken off the remaining account balance, and income received is added back to it.":"Record money the sacco puts into shares, land or a business. It is taken off the remaining account balance, and income you record from it is added back.";
+ if(!$("#ivd").value)$("#ivd").value=today();
+ const rows=D.invest.slice().reverse().map(x=>{const inc=sum(x.income||[],i=>i.amount),has=x.value!=null&&x.value!=="";
+  return h("tr",{},h("td",{},x.name,...(x.note?[h("div",{style:"font-size:.8rem;opacity:.8"},x.note)]:[])),h("td",{},fmtDate(x.date)),h("td",{},money(x.amount)),h("td",{},money(inc)),h("td",{},has?money(x.value):money(x.amount)+" (cost)"),
+   h("td",{},h("button",{class:"btn sm",style:"margin-right:6px",onclick:()=>{const a=+prompt("Income received from "+x.name+" (KSh)","");if(!(a>0))return;const d=prompt("Date (YYYY-MM-DD)",today());if(!/^\d{4}-\d{2}-\d{2}$/.test(d||"")){alert("Use the date format YYYY-MM-DD");return}
+     x.income=x.income||[];x.income.push({date:d,amount:a});save();renderAdmin()}},"Record income"),
+    h("button",{class:"btn sm",style:"margin-right:6px",onclick:()=>{const v=prompt("What is it worth now, in KSh? (leave empty to go back to the cost)",has?x.value:"");if(v===null)return;x.value=v.trim()===""?null:Math.max(0,+v||0);save();renderAdmin()}},"Update value"),
+    h("button",{class:"btn sm",onclick:()=>{if(!confirm("Delete this investment and its income records?"))return;D.invest=D.invest.filter(y=>y!==x);save();renderAdmin()}},"Delete")))});
+ $("#aIv").replaceChildren(...(rows.length?rows:[h("tr",{},h("td",{colspan:6},"No investments recorded yet."))]))}
+$("#ivs").onclick=()=>{const er=$("#ivE"),a=+$("#iva").value,n=$("#ivn").value.trim(),d=$("#ivd").value;er.className="err";
+ if(!(a>0)||n.length<2||!d){er.textContent="Enter the date, the amount and what it was invested in.";return}
+ D.invest=D.invest||[];D.invest.push({id:"v"+Date.now(),date:d,name:n,amount:a,note:$("#ivt").value.trim(),income:[],value:null});save();
+ $("#iva").value="";$("#ivn").value="";$("#ivt").value="";renderAdmin();er.className="err ok";er.textContent="Investment added."};
 function renderExp(){D.expenses=D.expenses||[];const c=cmFigures();
  $("#exI").textContent="Cost and management share so far: "+money(c.pool)+". Transaction costs used: "+moneyD(c.used)+". Other expenses: "+money(c.spent)+". Left: "+moneyD(c.left)+".";
  if(!$("#exd").value)$("#exd").value=today();
@@ -981,9 +1007,9 @@ function renderAdmin(){
  ["#sm","#nb","#nr","#pm"].forEach(s=>fillSel($(s),true));
  const ok=D.loans.filter(counts),im=sum(ok.filter(x=>x.type==="member"),x=>x.interest),inn=sum(ok.filter(x=>x.type==="nonmember"),x=>x.interest);
  $("#aTot").textContent=money(sum(D.savings,r=>r.amount));$("#aLent").textContent=money(sum(ok,x=>x.amount));
- {const sv=sum(D.savings,r=>r.amount),unpaid=sum(ok.filter(x=>x.status!=="repaid"),x=>balanceOf(x)),c2=cmFigures(),fees=c2.used,bal=sv+im+inn-unpaid-fees;
+ {const sv=sum(D.savings,r=>r.amount),unpaid=sum(ok.filter(x=>x.status!=="repaid"),x=>balanceOf(x)),c2=cmFigures(),fees=c2.used,iv=invSums(),bal=sv+im+inn-unpaid-fees-iv.put+iv.inc;
   $("#aBal").textContent=moneyD(bal);
-  $("#aBalN").textContent="Total saved "+money(sv)+" + interest on all loans "+money(im+inn)+" - unpaid loans (what borrowers still owe, with interest) "+money(unpaid)+" - transaction costs "+moneyD(fees)+". After the other expenses recorded ("+money(c2.spent)+") it is "+moneyD(bal-c2.spent)+"."}
+  $("#aBalN").textContent="Total saved "+money(sv)+" + interest on all loans "+money(im+inn)+" - unpaid loans (what borrowers still owe, with interest) "+money(unpaid)+" - transaction costs "+moneyD(fees)+" - money put into other investments "+money(iv.put)+" + income from them "+money(iv.inc)+". After the other expenses recorded ("+money(c2.spent)+") it is "+moneyD(bal-c2.spent)+"."}
  $("#aIm").textContent=money(im);$("#aIn").textContent=money(inn);$("#aIt").textContent=money(im+inn);{const q=shares(),c=cmFigures(),used=c.used,pool=c.pool;$("#aFee").textContent=moneyD(used);$("#aFeeL").textContent=moneyD(c.left);
   $("#aFeeN").textContent="Cost pools so far: "+money(q.mcost)+" (30% of member interest) + "+money(q.ncost)+" (20% of non-member interest, once repaid) = "+money(pool)+". Other expenses recorded: "+money(c.spent)+"."}
  $("#aRw").textContent=money(sum(ok.filter(x=>x.status==="repaid"),x=>commOf(x)));{const pe=sum(ok.filter(x=>x.status==="approved"),x=>commOf(x));$("#aRwP").textContent=pe?money(pe)+" pending until those loans are fully paid.":""}
@@ -1016,7 +1042,7 @@ function renderAdmin(){
  row(sv,order.map(i=>{const r=D.savings[i];return h("tr",{},h("td",{},r.member),h("td",{},r.kind==="initial"?"Joining":"Savings"),h("td",{},money(r.amount)),h("td",{},r.date),
   h("td",{},h("button",{class:"btn sm",style:"margin-right:6px",onclick:()=>startEdit(i)},"Edit"),
   h("button",{class:"btn sm",onclick:()=>{if(confirm("Delete this savings entry?")){D.savings.splice(i,1);stopEdit();save();renderAdmin()}}},"Delete")))}),(dq||mq)?"No savings match this choice.":"No savings recorded yet.",5);
- renderDocs();renderInterest();renderExp();renderRemind();renderNotices();renderPinInfo();$("#aRoles").replaceChildren(...ROLES.map(r=>roleCard(r,false)));const pend=D.loans.filter(x=>x.status==="pending").length;   // notification: requests waiting for approval
+ renderDocs();renderInterest();renderExp();renderInv();renderRemind();renderNotices();renderPinInfo();$("#aRoles").replaceChildren(...ROLES.map(r=>roleCard(r,false)));const pend=D.loans.filter(x=>x.status==="pending").length;   // notification: requests waiting for approval
  $("#pq").hidden=!pend;$("#pqt").textContent=pend+" loan request(s) need approval or rejection.";
  $("#links a[href='#admin']").textContent=pend?"Admin ("+pend+")":"Admin";
  const od=D.loans.filter(x=>eff(x)==="overdue");
@@ -1302,7 +1328,7 @@ $("#hy").onclick=()=>{
 $("#xi").onchange=e=>{const f=e.target.files[0],er=$("#xe");er.className="err";if(!f)return;
  const r=new FileReader();r.onload=()=>{try{const j=JSON.parse(r.result);
   if(!Array.isArray(j.members)||!Array.isArray(j.savings)||!Array.isArray(j.loans))throw 0;
-  D={members:j.members.map(m=>({name:m.name,phone:m.phone||"",pin:m.pin||""})),savings:j.savings,loans:j.loans,docs:j.docs||[],expenses:j.expenses||[],notices:j.notices||[],settings:Object.assign({group:"",start:""},j.settings||{})};LOCAL=true;save();er.className="err ok";er.textContent="File restored.";renderAdmin()}catch(x){er.textContent="That file is not a chamaa backup."}};r.readAsText(f)};
+  D={members:j.members.map(m=>({name:m.name,phone:m.phone||"",pin:m.pin||""})),savings:j.savings,loans:j.loans,docs:j.docs||[],expenses:j.expenses||[],invest:j.invest||[],notices:j.notices||[],settings:Object.assign({group:"",start:""},j.settings||{})};LOCAL=true;save();er.className="err ok";er.textContent="File restored.";renderAdmin()}catch(x){er.textContent="That file is not a chamaa backup."}};r.readAsText(f)};
 
 
 /* ---------- Kiswahili / English ----------

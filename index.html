@@ -58,17 +58,21 @@ nav.scrolled{background:rgba(7,17,13,.82);backdrop-filter:blur(14px);-webkit-bac
  .links a{padding:15px 4vw;font-size:1.0625rem;border-top:1px solid var(--line)}
 }
 /* ===== Hero ===== */
-#hol{position:relative;display:flex;align-items:center;gap:14px;margin:0 0 26px;padding:14px 46px 14px 18px;border-radius:var(--r);border:1px solid rgba(52,211,153,.45);background:linear-gradient(110deg,rgba(52,211,153,.18),rgba(250,204,21,.14),rgba(244,114,182,.14),rgba(52,211,153,.18));background-size:240% 100%;animation:holsh 9s linear infinite;box-shadow:0 10px 40px rgba(0,0,0,.25)}
-#hol[hidden]{display:none}
-#hol b{display:block;font-size:1.05rem;margin-bottom:2px}
-#hol span{color:var(--ink)}
-#hol>div span{display:block;font-size:.92rem;color:var(--mut);line-height:1.5}
-#hol .hole{font-size:1.7rem;line-height:1;flex:none}
-#holx{position:absolute;top:8px;right:10px;background:none;border:0;color:var(--mut);font-size:1.5rem;line-height:1;cursor:pointer;padding:4px 8px}
-@keyframes holsh{to{background-position:240% 0}}
-@media(max-width:640px){#hol .hole:last-of-type{display:none}#hol{padding:12px 40px 12px 14px}}
-@media(prefers-reduced-motion:reduce){#hol{animation:none}}
-.hero{min-height:100vh;min-height:100svh;display:flex;align-items:center;overflow:hidden;padding:110px 0 70px}
+#tickw{padding-top:74px;position:relative;z-index:3}
+#tickw[hidden]{display:none}
+#tick{display:flex;align-items:center;gap:10px;height:38px;padding:0 8px 0 14px;border-radius:999px;border:1px solid rgba(52,211,153,.4);background:linear-gradient(110deg,rgba(52,211,153,.18),rgba(250,204,21,.12),rgba(244,114,182,.12));overflow:hidden}
+.tk-l{flex:none;font-size:1rem;line-height:1}
+.tk-v{flex:1;min-width:0;overflow:hidden;white-space:nowrap;-webkit-mask-image:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent);mask-image:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent)}
+.tk-t{display:inline-block;padding-left:100%;white-space:nowrap;font-size:.92rem;animation:tkm var(--d,30s) linear infinite;will-change:transform}
+.tk-t .it{display:inline-block;padding-right:2.4rem}
+.tk-t .it b{color:var(--acc2)}
+.tk-t .it+.it::before{content:"✦";color:var(--acc);margin-right:2.4rem}
+.tk-v:hover .tk-t,.tk-v:active .tk-t,.tk-v:focus-within .tk-t{animation-play-state:paused}
+@keyframes tkm{from{transform:translateX(0)}to{transform:translateX(-100%)}}
+@media(prefers-reduced-motion:reduce){.tk-t{animation:none;padding-left:0;white-space:normal}.tk-v{white-space:normal;-webkit-mask-image:none;mask-image:none;overflow:auto}#tick{height:auto;min-height:38px;padding:6px 14px;border-radius:18px}}
+.hero{min-height:calc(100vh - 96px);min-height:calc(100svh - 96px);display:flex;align-items:center;overflow:hidden;padding:34px 0 60px}
+#tickw[hidden]+.hero{padding-top:110px;min-height:100svh}
+@media(max-width:700px){.hero{align-items:flex-start;min-height:0;padding:26px 0 48px}#tickw[hidden]+.hero{padding-top:96px}}
 #scene{position:absolute;inset:0;width:100%;height:100%}
 .hero .wrap{position:relative;z-index:2}
 .hero p{font-size:1.1875rem;margin:20px 0 32px;max-width:640px}
@@ -198,10 +202,10 @@ footer a:hover{color:var(--acc)}
 </div></nav>
 
 <!-- 1. HERO with a 3D canvas scene that reacts to the mouse -->
+<div class="wrap" id="tickw" hidden><div id="tick" role="note" aria-label="Notices"><span class="tk-l" aria-hidden="true">📢</span><div class="tk-v"><div class="tk-t" id="tkT"></div></div></div></div>
 <header class="hero" id="home">
  <canvas id="scene" aria-hidden="true"></canvas>
  <div class="wrap">
-  <div id="hol" role="note" hidden><span class="hole" aria-hidden="true">🎄🎉</span><div><b>Happy holidays from Best Investment Sacco!</b><span>Thank you for saving with us this year. Wishing you and your family a joyful festive season and a prosperous 2027. Keep saving, and see you in the new year!</span></div><span class="hole" aria-hidden="true">😄✨</span><button type="button" id="holx" aria-label="Close the holiday message">×</button></div>
   <div class="brand">BEST INVESTMENT SACCO [BIS]</div>
   <span class="type"><span id="typed"></span><i class="cur"></i></span>
   <h1>Our chamaa savings,<br><span class="grad">clear and fair for everyone.</span></h1>
@@ -469,9 +473,10 @@ footer a:hover{color:var(--acc)}
    </div>
    <div class="card">
     <h3>Notice board</h3>
-    <p>The latest 5 notices show on every member's page after they log in. With live updates on, members see it within a minute.</p>
+    <p>The latest 5 notices show on every member's page after they log in. A notice you tick for the home page also scrolls in the strip at the top of the site for everyone. With live updates on, members see it within a minute.</p>
     <label for="ntT">Notice</label><textarea id="ntT" rows="3" placeholder="e.g. Meeting on Saturday 11am at the usual place"></textarea>
-    <div class="btns"><button class="btn pri sm" id="ntB" type="button">Post notice</button></div>
+    <label style="display:flex;gap:8px;align-items:center;margin-top:10px"><input id="ntH" type="checkbox" style="width:auto"> Also scroll it on the home page. Anyone with the link can read it, so leave it out of anything private.</label>
+     <div class="btns"><button class="btn pri sm" id="ntB" type="button">Post notice</button></div>
     <div class="err" id="ntE"></div>
     <div class="tw"><table><thead><tr><th>Date</th><th>Notice</th><th>Action</th></tr></thead><tbody id="ntL"></tbody></table></div>
    </div>
@@ -770,7 +775,7 @@ async function load(){
  const get=async u=>{try{const r=await fetch(u,{cache:"no-store"});if(!r.ok)return null;const j=await r.json();return j&&j.members?j:null}catch(e){return null}};
  const [live,file]=await Promise.all([get(LIVE_DB+"/public.json"),get("data.json")]);
  const j=live&&(!file||String(live.at||"")>=String(file.at||""))?live:file;       // the newer one wins; the live copy needs no upload
- if(j){D={members:Object.values(j.members||{}).map(m=>({name:m.name,s:m.s,i:m.i,c:m.c})),savings:[],loans:[],settings:{group:"",start:""}}}
+ if(j){window.NEWS=Object.values(j.news||[]).slice(0,5);D={members:Object.values(j.members||{}).map(m=>({name:m.name,s:m.s,i:m.i,c:m.c})),savings:[],loans:[],settings:{group:"",start:""}}}
 }
 const counts=l=>l.status==="approved"||l.status==="repaid";
 const pill=s=>h("span",{class:"pill "+s},s);
@@ -990,12 +995,17 @@ function renderRemind(){const st=D.settings.start,dues=st?dueDates(st,today()):[
    msg:"Hello "+who+", a reminder from Best Investment Sacco: the loan of "+x.borrower+" "+(inst?"has an installment of "+money(pl.due)+" due on "+fmtDate(pl.next):"was due on "+fmtDate(x.dueOn))+" (balance "+money(balanceOf(x))+")."+pay})});
  $("#rmI").textContent=list.length?list.length+" reminder(s) to send. Tap Send, then send the message in WhatsApp.":(st?"Nobody needs a reminder right now.":"Set the date savings started in Settings below to see who is behind on savings.");
  $("#aRm").replaceChildren(...list.map(r=>{const lk=waTo(r.to,r.msg);return h("tr",{},h("td",{},r.who),h("td",{},r.why),h("td",{},lk?h("a",{class:"btn sm",href:lk,target:"_blank",rel:"noopener",onclick:e=>{e.target.textContent="Sent"}},"Send"):"No phone number"))}))}
+/* The scrolling strip at the top of the home page: the holiday greeting (until 10 Jan 2027) and the notices marked "Show on the home page". */
+function renderTick(){const items=[],news=LOCAL?(D.notices||[]).filter(n=>n.home).slice(-5).reverse():(window.NEWS||[]);
+ if(today()<="2027-01-10")items.push(h("span",{class:"it"},h("b",{},"Happy holidays from Best Investment Sacco!")),h("span",{class:"it"},"Thank you for saving with us this year. Wishing you and your family a joyful festive season and a prosperous 2027. Keep saving, and see you in the new year!"));
+ news.forEach(n=>items.push(h("span",{class:"it"},h("b",{},fmtDate(n.date)+": "),n.text)));
+ const w=$("#tickw"),t=$("#tkT");w.hidden=!items.length;t.replaceChildren(...items);t.style.setProperty("--d",Math.max(22,Math.round(t.textContent.length*.17))+"s")}
 function renderNotices(){D.notices=D.notices||[];
- const rows=D.notices.slice().reverse().map(n=>h("tr",{},h("td",{},fmtDate(n.date)),h("td",{},n.text),h("td",{},h("button",{class:"btn sm",onclick:()=>{if(!confirm("Delete this notice?"))return;D.notices=D.notices.filter(x=>x.id!==n.id);save();renderAdmin()}},"Delete"))));
+ const rows=D.notices.slice().reverse().map(n=>h("tr",{},h("td",{},fmtDate(n.date)),h("td",{},n.text,...(n.home?[h("div",{style:"font-size:.8rem;color:var(--acc)"},"Shown on the home page")]:[])),h("td",{},h("button",{class:"btn sm",style:"margin-right:6px",onclick:()=>{n.home=!n.home;save();renderAdmin()}},n.home?"Hide from home page":"Show on home page"),h("button",{class:"btn sm",onclick:()=>{if(!confirm("Delete this notice?"))return;D.notices=D.notices.filter(x=>x.id!==n.id);save();renderAdmin()}},"Delete"))));
  $("#ntL").replaceChildren(...(rows.length?rows:[h("tr",{},h("td",{colspan:3},"No notices yet."))]))}
 $("#ntB").onclick=()=>{const t=$("#ntT").value.trim(),er=$("#ntE");er.className="err";if(t.length<3){er.textContent="Write the notice first.";return}
  if(t.length>400){er.textContent="Keep the notice under 400 characters.";return}
- D.notices=D.notices||[];D.notices.push({id:"n"+Date.now(),date:today(),text:t});save();$("#ntT").value="";renderAdmin();er.className="err ok";er.textContent="Posted. Download a new data.json so members see it."};
+ D.notices=D.notices||[];D.notices.push({id:"n"+Date.now(),date:today(),text:t,home:$("#ntH").checked});save();$("#ntT").value="";$("#ntH").checked=false;renderAdmin();er.className="err ok";er.textContent="Posted. Download a new data.json so members see it."};
 function renderPinInfo(){const weak=D.members.filter(m=>m.pin&&weakPin(m.pin)).map(m=>m.name),none=D.members.filter(m=>!m.pin).length;
  $("#pcW").textContent=(weak.length?"Easy PINs to replace: "+weak.join(", ")+". ":"No easy PINs found. ")+(none?none+" member(s) have no PIN yet.":"")}
 $("#pcB").onclick=()=>{const t=$("#pcT").value,er=$("#pcE");er.className="err";
@@ -1014,14 +1024,10 @@ function renderInterest(){const q=shares(),ok=D.loans.filter(counts),nr=D.loans.
  $("#aIr").replaceChildren(...(rows.length?rows:[h("tr",{},h("td",{colspan:7},"No members yet."))]))}
 $("#alock").onclick=()=>{$("#links a[href='#admin']").textContent="Admin";unlocked=false;$("#adBox").hidden=true;$("#pinf").hidden=false;pinUi()};
 /* Non-member loans show "Referred by"; member loans show the member list */
-/* Holiday banner: shown until 10 January 2027, and a visitor can close it */
-{const hb=$("#hol");let shut=false;try{shut=localStorage.getItem("bis-hol")==="2026"}catch(e){}
- if(today()<="2027-01-10"&&!shut)hb.hidden=false;
- $("#holx").onclick=()=>{hb.hidden=true;try{localStorage.setItem("bis-hol","2026")}catch(e){}}}
 $("#svd").onchange=()=>renderAdmin();$("#svm").onchange=()=>renderAdmin();$("#lnm").onchange=()=>renderAdmin();$("#lns").onchange=()=>renderAdmin();
 $("#nt").onchange=()=>{const n=$("#nt").value==="nonmember";$("#nnw").hidden=!n;$("#nbw").hidden=n};
 function renderAdmin(){
- $("#pinf").hidden=true;$("#adBox").hidden=false;bkUi();renderTracker();fillSettings();
+ renderTick();$("#pinf").hidden=true;$("#adBox").hidden=false;bkUi();renderTracker();fillSettings();
  ["#sm","#nb","#nr","#pm"].forEach(s=>fillSel($(s),true));
  const ok=D.loans.filter(counts),im=sum(ok.filter(x=>x.type==="member"),x=>x.interest),inn=sum(ok.filter(x=>x.type==="nonmember"),x=>x.interest);
  $("#aTot").textContent=money(sum(D.savings,r=>r.amount));$("#aLent").textContent=money(sum(ok,x=>x.amount));
@@ -1155,7 +1161,7 @@ $("#rf").addEventListener("submit",e=>{e.preventDefault();
 function dl(name,obj){const a=h("a",{href:URL.createObjectURL(new Blob([JSON.stringify(obj,null,1)],{type:"application/json"})),download:name});document.body.append(a);a.click();a.remove()}
 $("#gp").onclick=()=>{let n=0;D.members.forEach(m=>{if(!m.pin){m.pin=rndPin();n++}});save();const g=$("#gpe");g.className="err ok";g.textContent=n?n+" PIN(s) created. Use Send PIN to message each member.":"Every member already has a PIN.";renderAdmin()};
 /* data.json: names plus one locked record per member (only the right PIN opens it) */
-async function buildPub(){const out=[];for(const m of D.members){if(!m.pin){out.push({name:m.name});continue}out.push({name:m.name,...await seal(m.pin,forMember(m.name))})}return{v:2,at:new Date().toISOString(),members:out}}
+async function buildPub(){const out=[];for(const m of D.members){if(!m.pin){out.push({name:m.name});continue}out.push({name:m.name,...await seal(m.pin,forMember(m.name))})}return{v:2,at:new Date().toISOString(),members:out,news:(D.notices||[]).filter(n=>n.home).slice(-5).reverse().map(n=>({date:n.date,text:n.text}))}}
 async function livePublish(manual){if(!sy||!(window.crypto&&crypto.subtle))return;
  try{const o=await buildPub(),r=await fetch(sy.db.replace(/\/+$/,"")+"/public.json?auth="+encodeURIComponent(await syTok()),{method:"PUT",body:JSON.stringify(o)});
   if(!r.ok)throw Error("Could not publish to members ("+r.status+"). Add the public rules in Firebase.");
@@ -1362,7 +1368,7 @@ function swNode(n){if(swSkip(n))return;let rec=swOrig.get(n);
 function swWalk(root){if(root.nodeType===3){swNode(root);return}if(root.nodeType!==1)return;const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);let n;while(n=w.nextNode())swNode(n)}
 function setLang(on,keep){swOn=on;words.splice(0,words.length,...(on?SWD.words:ENW));
  $("#lang").textContent=on?"EN":"SW";$("#lang").setAttribute("aria-label",on?"Switch to English":"Badilisha kwenda Kiswahili");document.documentElement.lang=on?"sw":"en";
- swWalk(document.querySelector("nav"));swWalk(document.getElementById("home"));document.querySelectorAll("section:not(#admin), footer").forEach(swWalk);
+ swWalk(document.querySelector("nav"));swWalk(document.getElementById("tickw"));swWalk(document.getElementById("home"));document.querySelectorAll("section:not(#admin), footer").forEach(swWalk);
  if(keep!==false)try{localStorage.setItem("bis-lang",on?"sw":"en")}catch(e){}}
 new MutationObserver(ms=>{if(!swOn)return;for(const m of ms){if(m.type==="characterData")swNode(m.target);else m.addedNodes.forEach(swWalk)}}).observe(document.body,{childList:true,subtree:true,characterData:true});
 $("#lang").onclick=()=>setLang(!swOn);
@@ -1370,7 +1376,7 @@ try{if(localStorage.getItem("bis-lang")==="sw")setLang(true,false)}catch(e){}
 
 /* ---------- Start ---------- */
 pinUi();
-load().then(()=>{$("#stM").dataset.count=D.members.length;fillSel($("#pm"));fillSel($("#sm"));fillSel($("#nb"));fillSel($("#nr"))});
+load().then(()=>{renderTick();$("#stM").dataset.count=D.members.length;fillSel($("#pm"));fillSel($("#sm"));fillSel($("#nb"));fillSel($("#nr"))});
 </script>
 </body>
 </html>

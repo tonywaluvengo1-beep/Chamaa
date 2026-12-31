@@ -170,14 +170,22 @@ footer a:hover{color:var(--acc)}
 .pill.overdue{color:#fff;background:#dc2626;border-color:#dc2626}
 .pr-only{display:none}
 /* Printing: only the member's account is printed, in black on white */
+@page{size:A4 landscape;margin:10mm}
 @media print{
- nav,header,section:not(#portal),footer,#portal .rv,#pf,#lf,#grpw,.btn,#lsend,#pPin,#pNotices,#pRole{display:none!important}
+ #tickw,nav,header,section:not(#portal),footer,#portal .rv,#pf,#lf,#grpw,.btn,#lsend,#pPin,#pNotices,#pRole{display:none!important}
  body,#portal{background:#fff!important;color:#000!important}
  #portal{padding:0!important}
  #acct{margin-top:0!important}
  #acct *{color:#000!important;background:none!important;box-shadow:none!important;transform:none!important;backdrop-filter:none!important}
  #acct .card,#acct .tw{border:1px solid #888!important}
  .pr-only{display:block!important}
+ #acct{font-size:11pt!important}
+ #acct .tw{overflow:visible!important;max-width:none!important}
+ #acct table{width:100%!important;min-width:0!important;table-layout:auto}
+ #acct th,#acct td{white-space:normal!important;padding:5px 8px!important;font-size:10pt!important}
+ #acct tr{break-inside:avoid}
+ #acct thead{display:table-header-group}
+ #acct .wrap,#portal .wrap{max-width:none!important;width:100%!important;padding:0!important}
 }
 [hidden]{display:none!important}
 /* ===== Reduced motion: switch big animations off ===== */
